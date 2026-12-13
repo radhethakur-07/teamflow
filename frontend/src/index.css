@@ -1,101 +1,52 @@
-/* Self-hosted Maximalist Brutalist Editorial Typography: Playfair Display + Instrument Serif + Plus Jakarta Sans + JetBrains Mono */
+/* Self-hosted Studio Typography: Syne (Display) + Instrument Sans (UI) + Spline Sans Mono (Telemetry) */
 @font-face {
-  font-family: "Playfair Display";
+  font-family: "Syne";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 600 800;
   font-display: swap;
-  src: url("/assets/fonts/playfair-display-latin-ext.woff2") format("woff2");
+  src: url("/assets/fonts/syne-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Playfair Display";
+  font-family: "Syne";
   font-style: normal;
-  font-weight: 400 800;
+  font-weight: 600 800;
   font-display: swap;
-  src: url("/assets/fonts/playfair-display-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Playfair Display";
-  font-style: italic;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/assets/fonts/playfair-display-italic-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Playfair Display";
-  font-style: italic;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/assets/fonts/playfair-display-italic-latin.woff2") format("woff2");
+  src: url("/assets/fonts/syne-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Instrument Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/instrument-serif-400-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/instrument-serif-400-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/instrument-serif-400-italic-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Instrument Serif";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/assets/fonts/instrument-serif-400-italic-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/assets/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
+  font-family: "Instrument Sans";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  src: url("/assets/fonts/instrument-sans-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "JetBrains Mono";
+  font-family: "Instrument Sans";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  src: url("/assets/fonts/instrument-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Spline Sans Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/spline-sans-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spline Sans Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/spline-sans-mono-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -105,7 +56,7 @@
 
 @layer base {
   * {
-    border-color: #163D32;
+    border-color: #D5CBB8;
   }
 
   html {
@@ -119,25 +70,22 @@
   }
 
   body {
-    background-color: #FAF3E7;
-    background-image:
-      radial-gradient(ellipse 68% 48% at 0% 0%, rgba(239, 195, 164, 0.36) 0%, transparent 58%),
-      radial-gradient(ellipse 58% 46% at 100% 10%, rgba(242, 184, 198, 0.34) 0%, transparent 60%),
-      radial-gradient(ellipse 55% 45% at 75% 100%, rgba(168, 191, 165, 0.28) 0%, transparent 58%);
-    color: #252B29;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    caret-color: #163D32;
+    background-color: #F7F2EB;
+    color: #141210;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    caret-color: #93000B;
     -webkit-font-smoothing: antialiased;
-    -webkit-tap-highlight-color: rgba(242, 184, 198, 0.30);
+    -webkit-tap-highlight-color: rgba(147, 0, 11, 0.14);
   }
 
   h1, h2 {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: 'Syne', system-ui, sans-serif;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
   h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     text-wrap: balance;
   }
 
@@ -146,87 +94,87 @@
   }
 
   code, pre, kbd {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'Spline Sans Mono', monospace;
   }
 
   :focus-visible {
-    outline: 2.5px solid #163D32;
+    outline: 2px solid #0F4C5C;
     outline-offset: 2px;
   }
 
   button, a, select, input, textarea {
     touch-action: manipulation;
   }
+
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: rgba(15, 76, 92, 0.45);
+  }
 }
 
-/* Tactile Architectural Materials (Light, Crisp, Zero Image Weight) */
-.mat-washi {
-  background-color: #FAF3E7;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
+@keyframes studioSettle {
+  from {
+    opacity: 0.85;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.mat-forest-lacquer {
-  background: linear-gradient(155deg, #0A1E18 0%, #163D32 58%, #236B50 100%);
-  background-image:
-    url("data:image/svg+xml,%3Csvg width='56' height='28' viewBox='0 0 56 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 28a28 28 0 0 1 56 0M10 28a18 18 0 0 1 36 0' fill='none' stroke='%23FAF3E7' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E"),
-    linear-gradient(155deg, #0A1E18 0%, #163D32 58%, #236B50 100%);
+@keyframes tourPanelReveal {
+  from {
+    opacity: 0.72;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.mat-sakura-petal {
-  background: linear-gradient(140deg, #F9E5E9 0%, #F2B8C6 56%, #EFC3A4 100%);
+.studio-settle {
+  animation: studioSettle 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.mat-peach-plaster {
-  background: linear-gradient(145deg, #FDF1E6 0%, #F7DBBF 46%, #EFC3A4 100%);
+.tour-panel-enter {
+  animation: tourPanelReveal 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.mat-moss-stone {
-  background: linear-gradient(145deg, #A8BFA5 0%, #8CA786 58%, #748C65 100%);
+/* Stepped Architectural Surfaces */
+.surface-bone {
+  background-color: #F7F2EB;
 }
 
-.mat-deep-moss {
-  background: linear-gradient(145deg, #236B50 0%, #3E5D47 55%, #526745 100%);
+.surface-stone-1 {
+  background-color: #F1EAE0;
 }
 
-.mat-rose-quartz {
-  background: linear-gradient(145deg, #F9E5E9 0%, #E5A1B4 52%, #D98FA5 100%);
+.surface-stone-2 {
+  background-color: #EAE1D5;
 }
 
-.mat-blush-vellum {
-  background: linear-gradient(150deg, #FFF4F6 0%, #F9E5E9 65%, #F7DBBF 100%);
+.surface-paper {
+  background-color: #FAF7F2;
 }
 
-/* Sculptural Brutalist Silhouettes — Distinct Beyond Rectangular Boxes */
-.shape-arch {
-  border-radius: 9999px 9999px 0 0;
+.surface-obsidian {
+  background-color: #141210;
+  color: #F7F2EB;
 }
 
-.shape-leaf {
-  border-radius: 0 42px 0 42px;
-}
-
-.shape-leaf-flip {
-  border-radius: 42px 0 42px 0;
-}
-
-.shape-scallop {
-  border-radius: 44px 4px 44px 4px;
-}
-
-.shape-chamfer {
-  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
-}
-
-.shape-wedge {
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background-color: #F2B8C6;
-  color: #163D32;
+  background-color: #93000B;
+  color: #F7F2EB;
 }
 
-/* Botanical Scrollbars */
+/* Refined Stone Scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -237,19 +185,12 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #A8BFA5;
+  background: #C5B8A5;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #748C65;
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb {
-  background: rgba(242, 184, 198, 0.35);
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(242, 184, 198, 0.65);
+  background: #857B70;
 }
 
 @media (prefers-reduced-motion: reduce) {

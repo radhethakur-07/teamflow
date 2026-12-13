@@ -19,10 +19,10 @@ export const ConfirmDialog = ({
       <div className="flex flex-col items-start text-left space-y-4">
         <div className="flex items-center gap-3.5">
           <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+            className={`w-10 h-10 rounded-[8px] border flex items-center justify-center shrink-0 ${
               variant === 'danger'
-                ? 'bg-crimson-50 text-crimson-600'
-                : 'bg-sakura-100 text-sakura-700'
+                ? 'bg-vermilion-100 border-vermilion/30 text-vermilion'
+                : 'bg-ochre-100 border-ochre-500/35 text-ochre-700'
             }`}
           >
             {variant === 'danger' ? (
@@ -31,7 +31,7 @@ export const ConfirmDialog = ({
               <AlertTriangle className="w-5 h-5 stroke-[1.85]" aria-hidden="true" />
             )}
           </div>
-          <h4 className="font-display font-semibold text-base text-forest-900 leading-snug">
+          <h4 className="font-display font-bold text-base text-ink leading-snug">
             {title}
           </h4>
         </div>

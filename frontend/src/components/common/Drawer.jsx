@@ -39,7 +39,7 @@ export const Drawer = ({
     <div className="fixed inset-0 z-[9998] overflow-hidden">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-forest-950/45 backdrop-blur-[3px] transition-opacity duration-200 ease-botanical"
+        className="fixed inset-0 bg-ink/50 backdrop-blur-[2px] transition-opacity duration-150 ease-studio"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -47,32 +47,33 @@ export const Drawer = ({
       <div className="fixed inset-y-0 right-0 flex pl-8 max-w-full">
         <div
           className={cn(
-            'w-screen mat-washi flex flex-col border-l-2 border-forest-900 shadow-modal',
+            'w-screen bg-bone flex flex-col border-l border-stone-400 shadow-modal',
             resolvedWidth
           )}
           role="dialog"
           aria-modal="true"
         >
-          {/* Decorative Accent Edge */}
-          <div className="h-1.5 w-full bg-gradient-to-r from-forest-900 via-sakura-200 to-peach-200" />
+          <div className="h-1 w-full bg-petrol" />
 
           {/* Header */}
-          <div className="px-6 py-4 mat-peach-plaster border-b border-forest-900/20 flex items-start justify-between gap-4">
+          <div className="px-6 py-4 bg-stone-100 border-b border-stone-300 flex items-start justify-between gap-4">
             <div className="text-left min-w-0">
               {title && (
-                <h3 className="text-2xl font-display font-bold text-forest-900 truncate">
+                <h3 className="text-xl font-display font-bold text-ink truncate">
                   {title}
                 </h3>
               )}
               {resolvedSubtitle && (
-                <p className="text-xs font-mono font-bold text-sakura-700 uppercase mt-0.5">{resolvedSubtitle}</p>
+                <p className="text-xs font-mono font-medium text-petrol uppercase tracking-[0.08em] mt-0.5">
+                  {resolvedSubtitle}
+                </p>
               )}
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="text-forest-900 hover:bg-sakura-200 border border-forest-900/25 rounded-[2px] p-1.5 transition-colors focus-visible:outline-none shrink-0"
+              className="text-ink-500 hover:text-ink hover:bg-stone-200 border border-stone-300 rounded-[6px] p-1.5 transition-colors focus-visible:outline-none shrink-0"
               aria-label="Close drawer"
             >
               <X className="w-4 h-4 stroke-[2]" aria-hidden="true" />
@@ -84,9 +85,8 @@ export const Drawer = ({
             {children}
           </div>
 
-          {/* Footer */}
           {footer && (
-            <div className="p-4 border-t border-cream-300 bg-cream-200/70">
+            <div className="px-6 py-4 border-t border-stone-300 bg-stone-100 flex items-center justify-end gap-3">
               {footer}
             </div>
           )}
@@ -95,9 +95,7 @@ export const Drawer = ({
     </div>
   );
 
-  return typeof document !== 'undefined'
-    ? createPortal(drawerContent, document.body)
-    : drawerContent;
+  return createPortal(drawerContent, document.body);
 };
 
 export default Drawer;

@@ -5,12 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import Button from '../components/common/Button.jsx';
 import Input from '../components/common/Input.jsx';
-import {
-  BrandMark,
-  SakuraCrest,
-  BotanicalCanopyScene,
-  CanopySealStamp,
-} from '../components/common/BotanicalMotifs.jsx';
+import { BrandEmblem } from '../components/common/BrandEmblem.jsx';
 
 export const LoginPage = () => {
   const { login, verifyLoginOtp } = useAuth();
@@ -19,7 +14,7 @@ export const LoginPage = () => {
   const location = useLocation();
   const from = location.state?.from?.pathname || '/dashboard';
 
-  const [step, setStep] = useState('credentials'); // 'credentials' | 'otp'
+  const [step, setStep] = useState('credentials');
   const [email, setEmail] = useState('alice@teamflow.app');
   const [password, setPassword] = useState('SecurePassword123!');
   const [showPassword, setShowPassword] = useState(false);
@@ -41,7 +36,7 @@ export const LoginPage = () => {
     e.preventDefault();
     setError('');
     if (!email.trim() || !password) {
-      setError('Please enter both your email address and password.');
+      setError('Enter both your email address and password.');
       return;
     }
 
@@ -51,13 +46,13 @@ export const LoginPage = () => {
       if (res?.requireOtp) {
         setStep('otp');
         setResendCooldown(60);
-        toast.info('We sent a 6-digit verification code to your inbox.');
+        toast.info('We sent a 6-digit verification code to your email.');
         return;
       }
-      toast.success('Welcome back to TeamFlow.');
+      toast.success('Signed in to TeamFlow.');
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err?.message || 'Unable to sign in. Please verify your credentials.');
+      setError(err?.message || 'Unable to sign in. Check your credentials.');
     } finally {
       setLoading(false);
     }
@@ -74,10 +69,10 @@ export const LoginPage = () => {
     setLoading(true);
     try {
       await verifyLoginOtp({ email: email.trim(), otp: otp.trim() });
-      toast.success('Verification complete. Welcome back.');
+      toast.success('Verification complete.');
       navigate(from, { replace: true });
     } catch (err) {
-      setError(err?.message || 'Verification code invalid or expired.');
+      setError(err?.message || 'Verification code is invalid or expired.');
     } finally {
       setLoading(false);
     }
@@ -90,7 +85,7 @@ export const LoginPage = () => {
     try {
       await login({ email: email.trim(), password });
       setResendCooldown(60);
-      toast.success('A fresh sign-in code has been emailed to you.');
+      toast.success('A new verification code was sent to your inbox.');
     } catch (err) {
       setError(err?.message || 'Could not resend verification code.');
     } finally {
@@ -99,89 +94,74 @@ export const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 mat-washi text-charcoal">
-      {/* Left Botanical Brutalist Sanctuary Slab */}
-      <aside className="lg:col-span-5 mat-forest-lacquer text-cream p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-forest-950 relative overflow-hidden">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-bone text-ink">
+      {/* Left Architectural Dark Summary Panel */}
+      <aside className="lg:col-span-5 bg-ink text-bone p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-400">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 group">
-            <BrandMark size={36} variant="sakura" />
-            <span className="font-display font-bold text-2xl tracking-tight text-cream">
+            <BrandEmblem size={44} variant="light" />
+            <span className="font-display font-bold text-2xl tracking-tight text-bone">
               TeamFlow
             </span>
           </Link>
-          <CanopySealStamp size={80} label="STUDIO 01" className="hidden sm:block text-cream" />
         </div>
 
-        {/* Sculptural Arch Showcase Replacing Raster Image */}
-        <div className="my-10 max-w-sm mx-auto w-full">
-          <div className="shape-arch border-2 border-cream/30 bg-forest-950/60 overflow-hidden aspect-[4/4.2]">
-            <BotanicalCanopyScene className="w-full h-full object-cover" />
-          </div>
-          <div className="-mt-8 mx-4 relative z-10 mat-peach-plaster border-2 border-forest-950 p-4 text-forest-900">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] font-bold">
-              Studio Workspace
-            </p>
-            <p className="font-display font-bold text-lg mt-0.5 leading-snug">
-              Calm focus for modern project teams.
+        <div className="my-10 space-y-6">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol-200 block">
+            Studio Workspace Access
+          </span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-bone tracking-[-0.03em] leading-[1.06]">
+            Pick up open sprint cards and project conversations right where your team left them.
+          </h2>
+
+          <div className="bg-ink-800 border border-stone-500/35 rounded-[10px] p-4 space-y-2.5 text-xs">
+            <div className="flex items-center justify-between text-stone-300 font-mono text-[11px]">
+              <span>ACTIVE WORKFLOW</span>
+              <span className="text-petrol-200">KANBAN · CHAT · CALENDAR</span>
+            </div>
+            <p className="text-stone-300 leading-relaxed">
+              Verified workspace sessions keep isolated project boards, schedules, and file uploads private to invited team members.
             </p>
           </div>
         </div>
 
-        <div className="border-t border-cream/20 pt-5 flex items-center justify-between gap-4 text-xs">
-          <span className="font-editorial italic text-lg text-sakura-200">
-            Structured clarity every morning
-          </span>
-          <span className="font-mono uppercase tracking-[0.14em] text-cream/70">
-            Edition 01
-          </span>
+        <div className="border-t border-stone-500/30 pt-5 flex items-center justify-between text-xs text-stone-400 font-mono">
+          <span>TeamFlow Workspace</span>
+          <span>v2.4</span>
         </div>
       </aside>
 
-      {/* Right Crisp Editorial Form Panel */}
+      {/* Right Sign-In Form */}
       <main className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-12">
-        <div className="w-full max-w-md mx-auto space-y-8">
-          <div className="flex items-center justify-between border-b border-forest-900/20 pb-4">
+        <div className="w-full max-w-md mx-auto space-y-7">
+          <div className="flex items-center justify-between border-b border-stone-300 pb-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-forest-700 hover:text-forest-900 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol hover:text-ink transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Home</span>
+              <span>Back to Home</span>
             </Link>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sakura-700 font-bold">
-              {step === 'credentials' ? '01 · Sign In' : '02 · Confirm Code'}
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-500 font-medium">
+              {step === 'credentials' ? 'Step 01 · Sign In' : 'Step 02 · Confirm Code'}
             </span>
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <SakuraCrest size={18} />
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest-700 font-bold">
-                Member Access
-              </span>
-            </div>
-            <h1 className="font-display font-bold text-3xl sm:text-4xl text-forest-900 leading-tight">
-              {step === 'credentials' ? (
-                <>
-                  Welcome back <em className="font-editorial italic font-normal text-sakura-700">to your studio</em>
-                </>
-              ) : (
-                <>
-                  Check your inbox <em className="font-editorial italic font-normal text-sakura-700">for a code</em>
-                </>
-              )}
+            <h1 className="font-display font-bold text-3xl sm:text-4xl text-ink tracking-[-0.03em]">
+              {step === 'credentials' ? 'Sign in to TeamFlow' : 'Enter verification code'}
             </h1>
             <p className="text-sm text-ink-600">
               {step === 'credentials'
-                ? 'Sign in with your account credentials to pick up active projects and conversations.'
-                : `Enter the 6-digit security code we just emailed to ${email}.`}
+                ? 'Enter your credentials below to open your workspace dashboard.'
+                : `Enter the 6-digit confirmation code sent to ${email}.`}
             </p>
           </div>
 
           {error && (
             <div
               role="alert"
-              className="border-2 border-crimson bg-sakura-100 p-3.5 text-xs font-semibold text-crimson"
+              className="border border-vermilion/40 bg-vermilion-50 rounded-[8px] p-3.5 text-xs font-medium text-vermilion-800"
             >
               {error}
             </div>
@@ -212,7 +192,7 @@ export const LoginPage = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="text-ink-500 hover:text-forest-900 p-1"
+                      className="text-ink-500 hover:text-ink p-1"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -227,13 +207,13 @@ export const LoginPage = () => {
                       type="checkbox"
                       checked={rememberMe}
                       onChange={(e) => setRememberMe(e.target.checked)}
-                      className="w-4 h-4 accent-forest-900 rounded-none border-forest-900"
+                      className="w-4 h-4 accent-vermilion rounded-[4px] border-stone-400"
                     />
                     <span>Keep me signed in</span>
                   </label>
                   <Link
                     to="/forgot-password"
-                    className="text-xs font-bold text-sakura-700 hover:text-forest-900 transition-colors"
+                    className="text-xs font-semibold text-vermilion hover:text-ink transition-colors"
                   >
                     Forgot password?
                   </Link>
@@ -242,17 +222,17 @@ export const LoginPage = () => {
 
               <Button
                 type="submit"
-                variant="forest"
+                variant="primary"
                 size="lg"
                 fullWidth
                 isLoading={loading}
                 endIcon={<ArrowRight className="w-4 h-4" />}
               >
-                Enter Workspace
+                Open Workspace
               </Button>
 
-              <div className="border-l-2 border-peach-500 bg-peach-50 p-3 text-xs text-ink-700">
-                Sample demo account credentials are pre-filled so you can test the studio right away or replace them with your own email.
+              <div className="border border-stone-300 bg-stone-100 rounded-[8px] p-3.5 text-xs text-ink-600">
+                Sample account credentials are pre-filled so you can test the studio right away or replace them with your own login.
               </div>
             </form>
           ) : (
@@ -266,7 +246,7 @@ export const LoginPage = () => {
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                 placeholder="000000"
                 leadingIcon={<ShieldCheck className="w-4 h-4" />}
-                className="font-mono tracking-[0.28em] text-base font-bold"
+                className="font-mono tracking-[0.26em] text-base font-bold"
                 required
               />
 
@@ -278,15 +258,15 @@ export const LoginPage = () => {
                     setOtp('');
                     setError('');
                   }}
-                  className="font-bold text-ink-600 hover:text-forest-900"
+                  className="font-semibold text-ink-600 hover:text-ink"
                 >
-                  Change email address
+                  Change email
                 </button>
                 <button
                   type="button"
                   disabled={resendCooldown > 0 || loading}
                   onClick={handleResendOtp}
-                  className="font-bold text-sakura-700 hover:text-forest-900 disabled:text-ink-400"
+                  className="font-semibold text-petrol hover:text-ink disabled:text-ink-400"
                 >
                   {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Send new code'}
                 </button>
@@ -294,7 +274,7 @@ export const LoginPage = () => {
 
               <Button
                 type="submit"
-                variant="forest"
+                variant="primary"
                 size="lg"
                 fullWidth
                 isLoading={loading}
@@ -305,9 +285,9 @@ export const LoginPage = () => {
             </form>
           )}
 
-          <p className="text-xs text-ink-600 border-t border-forest-900/20 pt-5">
+          <p className="text-xs text-ink-600 border-t border-stone-300 pt-5">
             New to TeamFlow?{' '}
-            <Link to="/register" className="font-bold text-forest-900 underline decoration-sakura-500 decoration-2 underline-offset-4 hover:text-sakura-700">
+            <Link to="/register" className="font-semibold text-vermilion hover:underline">
               Create your studio account
             </Link>
           </p>

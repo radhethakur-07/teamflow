@@ -33,9 +33,9 @@ export const Modal = ({
 
   const modalContent = (
     <div className="fixed inset-0 z-[9999] overflow-y-auto overscroll-contain">
-      {/* Enchanted Canopy Scrim */}
+      {/* Warm Backdrop */}
       <div
-        className="fixed inset-0 bg-forest-950/50 backdrop-blur-[3px] transition-opacity duration-200 ease-botanical"
+        className="fixed inset-0 bg-ink/55 backdrop-blur-[2px] transition-opacity duration-150 ease-studio"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -44,26 +44,26 @@ export const Modal = ({
       <div className="flex min-h-full items-center justify-center p-4 text-center">
         <div
           className={cn(
-            'relative z-10 w-full mat-washi text-left align-middle border-2 border-forest-900 rounded-none shadow-modal overflow-hidden',
+            'relative z-10 w-full bg-bone text-left align-middle border border-stone-400 rounded-[12px] shadow-modal overflow-hidden',
             maxWidths[maxWidth] || maxWidths.md
           )}
           role="dialog"
           aria-modal="true"
         >
-          {/* Accent Ribbon */}
-          <div className="h-1.5 w-full bg-gradient-to-r from-forest-900 via-sakura-200 to-peach-200" />
+          {/* Solid Architectural Accent Rule */}
+          <div className="h-1 w-full bg-vermilion" />
 
           {/* Header */}
           {(title || showClose) && (
-            <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-forest-900/20 mat-peach-plaster">
+            <div className="flex items-start justify-between gap-4 px-6 py-4 border-b border-stone-300 bg-stone-100">
               <div>
                 {title && (
-                  <h3 className="text-2xl font-display font-bold text-forest-900 leading-snug">
+                  <h3 className="text-xl font-display font-bold text-ink leading-snug">
                     {title}
                   </h3>
                 )}
                 {description && (
-                  <p className="text-xs text-forest-900/75 mt-1 leading-relaxed font-medium">
+                  <p className="text-xs text-ink-600 mt-1 leading-relaxed font-medium">
                     {description}
                   </p>
                 )}
@@ -73,7 +73,7 @@ export const Modal = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-forest-900 hover:bg-sakura-200 border border-forest-900/25 rounded-[2px] p-1.5 transition-colors focus-visible:outline-none min-w-[32px] min-h-[32px] flex items-center justify-center"
+                  className="text-ink-500 hover:text-ink hover:bg-stone-200 border border-stone-300 rounded-[6px] p-1.5 transition-colors focus-visible:outline-none shrink-0"
                   aria-label="Close modal"
                 >
                   <X className="w-4 h-4 stroke-[2]" aria-hidden="true" />
@@ -82,16 +82,14 @@ export const Modal = ({
             </div>
           )}
 
-          {/* Content */}
-          <div className="p-6">{children}</div>
+          {/* Body */}
+          <div className="p-6 text-sm text-ink-700 leading-relaxed">{children}</div>
         </div>
       </div>
     </div>
   );
 
-  return typeof document !== 'undefined'
-    ? createPortal(modalContent, document.body)
-    : modalContent;
+  return createPortal(modalContent, document.body);
 };
 
 export default Modal;

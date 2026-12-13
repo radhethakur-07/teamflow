@@ -18,7 +18,7 @@ export class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     this.setState({ errorInfo });
-    console.error('[TeamFlow Application ErrorBoundary caught exception]:', error, errorInfo);
+    console.error('[TeamFlow ErrorBoundary]:', error, errorInfo);
   }
 
   handleReset = () => {
@@ -44,56 +44,55 @@ export class ErrorBoundary extends React.Component {
       }
 
       return (
-        <div className="min-h-[400px] w-full flex items-center justify-center p-6 mat-washi text-left">
-          <div className="w-full max-w-lg bg-cream-50 border-2 border-forest-900 rounded-none p-6 sm:p-8 space-y-5">
-            <div className="flex items-center gap-3.5 pb-4 border-b border-forest-900/15">
-              <div className="w-11 h-11 mat-sakura-petal border-[1.5px] border-forest-900 text-sakura-700 shape-chamfer flex items-center justify-center shrink-0">
+        <div className="min-h-[420px] w-full flex items-center justify-center p-6 bg-bone text-left">
+          <div className="w-full max-w-lg bg-stone-50 border border-stone-400 rounded-[12px] shadow-soft p-6 sm:p-8 space-y-5">
+            <div className="flex items-center gap-3.5 pb-4 border-b border-stone-300">
+              <div className="w-10 h-10 bg-vermilion-100 border border-vermilion/30 text-vermilion rounded-[8px] flex items-center justify-center shrink-0">
                 <AlertTriangle className="w-5 h-5 stroke-[1.9]" aria-hidden="true" />
               </div>
-              <h2 className="text-xl font-display font-bold text-forest-900">
-                Something went wrong displaying this view
+              <h2 className="text-xl font-display font-bold text-ink">
+                Unable to render this view
               </h2>
             </div>
 
             <p className="text-sm text-ink-600 leading-relaxed">
-              We ran into an unexpected display issue while rendering this section. Your workspace data and active session remain safe.
+              An unexpected error interrupted this screen. Your workspace records and session are still intact.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] bg-forest-900 hover:bg-forest-700 text-cream font-sans font-bold text-xs uppercase tracking-[0.06em] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] bg-vermilion hover:bg-vermilion-700 text-bone font-sans font-semibold text-xs shadow-xs transition-colors"
               >
                 <RefreshCw className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
-                <span>Try Again</span>
+                <span>Retry View</span>
               </button>
 
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] border-[1.5px] border-forest-900 bg-cream-50 hover:bg-peach-100 text-forest-900 font-sans font-bold text-xs uppercase tracking-[0.06em] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[8px] border border-stone-400 bg-stone-100 hover:bg-stone-200 text-ink font-sans font-semibold text-xs transition-colors"
               >
-                <span>Reload Studio</span>
+                <span>Reload Application</span>
               </button>
 
               <a
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold uppercase tracking-[0.06em] text-forest-700 hover:text-forest-900 transition-colors ml-auto"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-petrol hover:text-ink transition-colors ml-auto"
               >
                 <Home className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
-                <span>Back to Dashboard</span>
+                <span>Dashboard</span>
               </a>
             </div>
 
-            {/* Collapsible Error Diagnostics */}
-            <div className="pt-3 border-t border-forest-900/15">
+            <div className="pt-3 border-t border-stone-300">
               <button
                 type="button"
                 onClick={() => this.setState((prev) => ({ showDetails: !prev.showDetails }))}
-                className="flex items-center justify-between w-full text-xs font-medium text-ink-500 hover:text-forest-900 py-1 transition-colors"
+                className="flex items-center justify-between w-full text-xs font-medium text-ink-500 hover:text-ink py-1 transition-colors"
               >
-                <span>Diagnostic details</span>
+                <span>Error summary</span>
                 {this.state.showDetails ? (
                   <ChevronUp className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                 ) : (
@@ -102,7 +101,7 @@ export class ErrorBoundary extends React.Component {
               </button>
 
               {this.state.showDetails && this.state.error && (
-                <pre className="mt-2 p-3 bg-forest-950 text-cream rounded-none text-xs font-mono overflow-x-auto leading-relaxed">
+                <pre className="mt-2 p-3 bg-ink text-bone rounded-[8px] text-xs font-mono overflow-x-auto leading-relaxed">
                   {this.state.error.toString()}
                 </pre>
               )}

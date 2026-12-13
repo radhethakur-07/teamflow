@@ -130,10 +130,10 @@ export const ProjectDetailsPage = () => {
         ]}
       />
 
-      {/* Project Overview Card — Botanical Framed Monolith */}
-      <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
+      {/* Project Overview Card — Stepped Architectural Header */}
+      <div className="bg-stone-50 border border-stone-400 rounded-[12px] shadow-xs overflow-hidden">
         {currentProject?.coverImage && (
-          <div className="h-48 w-full bg-cream-200 border-b-2 border-forest-900 overflow-hidden">
+          <div className="h-48 w-full bg-stone-200 border-b border-stone-300 overflow-hidden">
             <img
               src={currentProject.coverImage}
               alt={currentProject.name}
@@ -142,24 +142,24 @@ export const ProjectDetailsPage = () => {
           </div>
         )}
 
-        <div className="mat-forest-lacquer text-cream p-6 sm:p-7 space-y-6">
+        <div className="bg-ink text-bone p-6 sm:p-7 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
                 <span
-                  className="w-4 h-4 rounded-none border border-cream flex-shrink-0"
-                  style={{ backgroundColor: currentProject?.color || '#F2B8C6' }}
+                  className="w-4 h-4 rounded-[4px] border border-bone/40 flex-shrink-0"
+                  style={{ backgroundColor: currentProject?.color || '#0F4C5C' }}
                 />
-                <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
+                <h1 className="text-3xl md:text-4xl font-display font-bold text-bone tracking-[-0.03em]">
                   {currentProject?.name}
                 </h1>
                 <Badge
                   variant={
                     currentProject?.status === 'completed'
-                      ? 'peach'
+                      ? 'petrol'
                       : currentProject?.status === 'active'
-                      ? 'sakura'
-                      : 'ink'
+                      ? 'vermilion'
+                      : 'stone'
                   }
                   size="sm"
                   className="capitalize"
@@ -168,7 +168,7 @@ export const ProjectDetailsPage = () => {
                 </Badge>
               </div>
 
-              <p className="text-sm text-peach-100/90 max-w-2xl leading-relaxed font-medium">
+              <p className="text-sm text-stone-300 max-w-2xl leading-relaxed font-medium">
                 {currentProject?.description || 'No description provided.'}
               </p>
             </div>
@@ -193,45 +193,45 @@ export const ProjectDetailsPage = () => {
               </Button>
 
               <Link to={`/board?project=${pId}`}>
-                <Button variant="sakura" size="sm" leftIcon={Kanban}>
+                <Button variant="petrol" size="sm" leftIcon={Kanban}>
                   Open Board
                 </Button>
               </Link>
             </div>
           </div>
 
-          {/* 4 Distinct Sculpted Material Metrics */}
+          {/* 4 Stepped Metric Wells */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div className="p-4 mat-sakura-petal text-forest-900 border-[1.5px] border-forest-950 shape-leaf space-y-1">
-              <p className="text-xs font-bold text-forest-900/80">Completion</p>
-              <p className="text-3xl font-display font-bold text-forest-900 tabular-nums leading-none">
+            <div className="p-4 bg-stone-100 text-ink border border-stone-400 rounded-[10px] space-y-1">
+              <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-ink-600">Completion</p>
+              <p className="text-3xl font-display font-bold text-ink tabular-nums leading-none">
                 {progressPercent}%
               </p>
             </div>
 
-            <div className="p-4 mat-moss-stone text-forest-950 border-[1.5px] border-forest-950 shape-leaf-flip space-y-1">
-              <p className="text-xs font-bold text-forest-950/80">Task Ratio</p>
-              <p className="text-3xl font-display font-bold text-forest-950 tabular-nums leading-none">
+            <div className="p-4 bg-petrol-100 text-petrol-900 border border-petrol/25 rounded-[10px] space-y-1">
+              <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-petrol-800">Task Ratio</p>
+              <p className="text-3xl font-display font-bold text-petrol-900 tabular-nums leading-none">
                 {currentProject?.completedCount || 0}/{currentProject?.taskCount || 0}
               </p>
             </div>
 
-            <div className="p-4 mat-peach-plaster text-forest-900 border-[1.5px] border-forest-950 shape-chamfer space-y-1">
-              <p className="text-xs font-bold text-peach-800">Target Due</p>
-              <p className="text-sm font-mono font-bold text-forest-900 pt-1.5">
+            <div className="p-4 bg-stone-200 text-ink border border-stone-400 rounded-[10px] space-y-1">
+              <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-vermilion font-medium">Target Due</p>
+              <p className="text-sm font-mono font-semibold text-ink pt-1.5">
                 {currentProject?.dueDate
                   ? new Date(currentProject.dueDate).toLocaleDateString()
                   : 'Flexible'}
               </p>
             </div>
 
-            <div className="p-4 bg-forest-950/85 text-cream border border-sakura-200/35 rounded-none space-y-1.5">
-              <p className="text-xs font-bold text-sakura-200">Assignees</p>
+            <div className="p-4 bg-ink-800 text-bone border border-stone-500/35 rounded-[10px] space-y-1.5">
+              <p className="text-[11px] font-mono uppercase tracking-[0.08em] text-petrol-200">Assignees</p>
               <div>
                 {memberList.length > 0 ? (
                   <AvatarGroup users={memberList} max={4} size="xs" />
                 ) : (
-                  <span className="text-xs text-cream/70">Unassigned</span>
+                  <span className="text-xs text-stone-400">Unassigned</span>
                 )}
               </div>
             </div>
@@ -251,12 +251,12 @@ export const ProjectDetailsPage = () => {
 
       {/* TAB 1: TASKS */}
       <TabPanel id="overview" activeTab={activeTab}>
-        <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
-          <div className="divide-y divide-cream-300">
+        <div className="bg-stone-50 border border-stone-300 rounded-[12px] overflow-hidden shadow-xs">
+          <div className="divide-y divide-stone-300">
             {projectTasks.map((t) => (
               <div
                 key={t._id || t.id}
-                className="p-4 px-5 flex items-center justify-between gap-4 hover:bg-peach-50/70 transition-colors"
+                className="p-4 px-5 flex items-center justify-between gap-4 hover:bg-stone-100 transition-colors"
               >
                 <div className="space-y-0.5 min-w-0">
                   <h4 className="text-sm font-heading font-semibold text-ink truncate">
@@ -269,13 +269,13 @@ export const ProjectDetailsPage = () => {
 
                 <div className="flex items-center gap-2 shrink-0">
                   <Badge
-                    variant={t.priority === 'urgent' ? 'crimson' : 'sakura'}
+                    variant={t.priority === 'urgent' ? 'vermilion' : 'ochre'}
                     size="sm"
                     className="capitalize"
                   >
                     {t.priority}
                   </Badge>
-                  <Badge variant="ink" size="sm" className="capitalize">
+                  <Badge variant="stone" size="sm" className="capitalize">
                     {t.column}
                   </Badge>
                 </div>
@@ -293,19 +293,19 @@ export const ProjectDetailsPage = () => {
 
       {/* TAB 2: AUDIT ACTIVITY HISTORY */}
       <TabPanel id="activities" activeTab={activeTab}>
-        <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-forest-900/20 mat-peach-plaster flex items-center gap-2">
-            <Activity className="w-4 h-4 text-forest-700 stroke-[2]" />
-            <h3 className="font-display font-bold text-sm text-forest-900">
+        <div className="bg-stone-50 border border-stone-300 rounded-[12px] overflow-hidden shadow-xs">
+          <div className="px-5 py-3.5 border-b border-stone-300 bg-stone-100 flex items-center gap-2">
+            <Activity className="w-4 h-4 text-petrol stroke-[2]" />
+            <h3 className="font-display font-bold text-sm text-ink">
               Project Activity Log
             </h3>
           </div>
 
-          <div className="divide-y divide-cream-300">
+          <div className="divide-y divide-stone-300">
             {activities.map((act) => (
               <div
                 key={act._id}
-                className="flex items-start gap-3 p-4 hover:bg-peach-50/60 text-xs transition-colors"
+                className="flex items-start gap-3 p-4 hover:bg-stone-100 text-xs transition-colors"
               >
                 <Avatar
                   src={act.actorId?.avatarUrl}
@@ -318,7 +318,7 @@ export const ProjectDetailsPage = () => {
                       {act.actorId?.name || 'User'}
                     </strong>{' '}
                     performed{' '}
-                    <span className="font-mono bg-forest-50 border border-forest-200 rounded px-1.5 py-0.5 text-forest-900 text-[11px] font-medium">
+                    <span className="font-mono bg-stone-200 border border-stone-300 rounded-[6px] px-1.5 py-0.5 text-ink text-[11px] font-medium">
                       {act.action}
                     </span>
                   </p>
@@ -386,7 +386,7 @@ export const ProjectDetailsPage = () => {
             ]}
           />
 
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-paper-200">
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-stone-300">
             <Button
               type="button"
               variant="secondary"

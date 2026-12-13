@@ -1,68 +1,232 @@
 {
-  "name": "TeamFlow Botanical Brutalism",
-  "version": "4.0.0",
-  "theme": "light",
-  "direction": "Architectural Brutalism × Botanical Maximalism (Lush Forest Canopy & Cherry Blossom)",
-  "palette": {
-    "ground": {
-      "cream": "#FAF3E7",
-      "ivory": "#F5EFE4",
-      "paper": "#FCF9F4",
-      "border": "#163D32"
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T17:45:00Z",
+  "title": "Design System: TeamFlow",
+  "extensions": {
+    "colorMeta": {
+      "vermilion-primary": {
+        "role": "primary",
+        "displayName": "Crimson Vermilion",
+        "canonical": "oklch(38% 0.16 26)",
+        "tonalRamp": ["#470004", "#5E0006", "#720008", "#93000B", "#B51A24", "#EBC2BE", "#F6E1DF", "#FCF1F0"]
+      },
+      "petrol-secondary": {
+        "role": "secondary",
+        "displayName": "Petrol Teal",
+        "canonical": "oklch(39% 0.07 216)",
+        "tonalRamp": ["#072A33", "#0A3844", "#0F4C5C", "#166073", "#1F7A91", "#B7D5DD", "#E1ECEF", "#F1F7F8"]
+      },
+      "moss-success": {
+        "role": "tertiary",
+        "displayName": "Moss Green",
+        "canonical": "oklch(37% 0.06 155)",
+        "tonalRamp": ["#0F261A", "#1F4430", "#2E5B42", "#47755A", "#689278", "#9BB9A7", "#C5D9CD", "#E4ECE5"]
+      },
+      "ochre-warning": {
+        "role": "tertiary",
+        "displayName": "Ochre Amber",
+        "canonical": "oklch(44% 0.10 72)",
+        "tonalRamp": ["#3B2503", "#543605", "#6D4607", "#8A590B", "#A46D0E", "#C99B44", "#E5C686", "#F5E7C8"]
+      },
+      "warm-bone": {
+        "role": "neutral",
+        "displayName": "Warm Bone",
+        "canonical": "oklch(96% 0.012 80)",
+        "tonalRamp": ["#A49684", "#C5B8A5", "#DED2C2", "#EAE1D5", "#EFE7DC", "#F1EAE0", "#F7F2EB", "#FAF7F2"]
+      },
+      "obsidian-ink": {
+        "role": "neutral",
+        "displayName": "Obsidian Ink",
+        "canonical": "oklch(18% 0.008 65)",
+        "tonalRamp": ["#0C0B09", "#141210", "#211E1A", "#312C26", "#4A433B", "#635B52", "#857B70", "#A49684"]
+      }
     },
-    "forest": {
-      "deepest": "#0B221B",
-      "deep": "#163D32",
-      "hover": "#1C4D3F",
-      "emerald": "#236B50",
-      "moss": "#748C65",
-      "sage": "#A8BFA5",
-      "mint": "#DCEAD9"
+    "typographyMeta": {
+      "display": {
+        "displayName": "Syne ExtraBold Display",
+        "purpose": "Landing hero H1 and focal brand impact headings."
+      },
+      "headline": {
+        "displayName": "Syne Section Headline",
+        "purpose": "Section headings, auth greetings, and brand wordmarks."
+      },
+      "title": {
+        "displayName": "Instrument Sans Card Title",
+        "purpose": "Card titles, Kanban lane headers, and dialog headers."
+      },
+      "body": {
+        "displayName": "Instrument Sans UI & Copy",
+        "purpose": "Body paragraphs, buttons, inputs, and chat messages."
+      },
+      "mono": {
+        "displayName": "Spline Sans Mono Telemetry",
+        "purpose": "Tabular metrics, deadlines, timestamps, file sizes, and shortcut keys."
+      },
+      "telemetry": {
+        "displayName": "Telemetry 11px",
+        "purpose": "Stage counts, timestamps, status labels, and alert timestamps."
+      },
+      "telemetry-sm": {
+        "displayName": "Telemetry Compact 10.5px",
+        "purpose": "Compact card indicators, avatar status labels, and mobile tab badges."
+      },
+      "telemetry-xs": {
+        "displayName": "Micro Indicator 10px",
+        "purpose": "Dense stage ledger headers inside summary widgets."
+      },
+      "wordmark-sm": {
+        "displayName": "Mobile Brand Wordmark",
+        "purpose": "Compact 17px Syne wordmark in narrow 390px sticky mastheads."
+      }
     },
-    "sakura": {
-      "pink": "#F2B8C6",
-      "blush": "#F9E5E9",
-      "dustyRose": "#D98FA5",
-      "mulberryInk": "#6B213B"
-    },
-    "peach": {
-      "plaster": "#EFC3A4",
-      "warm": "#F8DEC9"
-    },
-    "ink": {
-      "charcoal": "#252B29",
-      "secondary": "#3D4542",
-      "muted": "#5E6864"
-    }
-  },
-  "typography": {
-    "display": "Playfair Display",
-    "editorial": "Instrument Serif",
-    "sans": "Plus Jakarta Sans",
-    "mono": "JetBrains Mono",
-    "hosting": "self-hosted woff2 under /assets/fonts/"
-  },
-  "layout": {
-    "shell": "Matte Forest Lacquer Sidebar (#163D32) + Warm Washi Cream Canvas (#FAF3E7)",
-    "radius": {
-      "monolith": "0px",
-      "control": "2px",
-      "arch": "9999px 9999px 0 0",
-      "leaf": "0 42px 0 42px"
-    },
-    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
-  },
-  "motifs": {
-    "module": "src/components/common/BotanicalMotifs.jsx",
-    "exports": [
-      "BrandMark",
-      "SakuraCrest",
-      "BotanicalDivider",
-      "BotanicalCanopyScene",
-      "CherryBranchCorner",
-      "CanopySealStamp",
-      "KaresansuiWaveStrip"
+    "shadows": [
+      {
+        "name": "xs",
+        "value": "0 1px 2px 0 rgba(20, 18, 16, 0.06)",
+        "purpose": "Subtle anchoring under primary buttons, active tabs, and light cards."
+      },
+      {
+        "name": "soft",
+        "value": "0 8px 24px -8px rgba(20, 18, 16, 0.10)",
+        "purpose": "Elevation for the hero pulse card, workspace tour viewport, and drawers."
+      },
+      {
+        "name": "elevated",
+        "value": "0 18px 42px -12px rgba(20, 18, 16, 0.18)",
+        "purpose": "Workspace switcher menus, header popovers, and skip-link focus banners."
+      },
+      {
+        "name": "modal",
+        "value": "0 24px 56px -14px rgba(20, 18, 16, 0.28)",
+        "purpose": "Modal dialogs, Ctrl K command search, and confirmation prompts."
+      }
     ],
-    "scope": "Landing, Auth Sanctuary, Onboarding, Dashboard & Empty States"
+    "motion": [
+      {
+        "name": "ease-studio",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Primary exponential settle easing across buttons, cards, and interactive panels."
+      },
+      {
+        "name": "studio-settle",
+        "value": "studioSettle 460ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "purpose": "First-viewport pulse card arrival from visible resting state."
+      },
+      {
+        "name": "tour-panel-enter",
+        "value": "tourPanelReveal 340ms cubic-bezier(0.16, 1, 0.3, 1) both",
+        "purpose": "Module transition when switching Kanban, Chat, and Calendar tour tabs."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Crimson Vermilion commit action across landing and workspace creation flows.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Create Free Workspace <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; padding: 10px 20px; min-height: 42px; border-radius: 8px; border: 1px solid #93000B; background-color: #93000B; color: #F7F2EB; box-shadow: 0 1px 2px 0 rgba(20, 18, 16, 0.06); cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background-color: #720008; border-color: #720008; } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid #0F4C5C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Petrol Secondary Button",
+      "kind": "button",
+      "refersTo": "button-petrol",
+      "description": "Petrol Teal secondary CTA for demo entry and supportive workspace actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-petrol\">Open Live Demo</button>",
+      "css": ".ds-btn-petrol { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; padding: 10px 20px; min-height: 42px; border-radius: 8px; border: 1px solid #0F4C5C; background-color: #0F4C5C; color: #F7F2EB; box-shadow: 0 1px 2px 0 rgba(20, 18, 16, 0.06); cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-petrol:hover { background-color: #0A3844; border-color: #0A3844; } .ds-btn-petrol:active { transform: translateY(1px); } .ds-btn-petrol:focus-visible { outline: 2px solid #0F4C5C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Stone Surface Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Low-glare warm stone action for modals, filters, and toolbar toggles.",
+      "html": "<button type=\"button\" class=\"ds-btn-stone\">Switch Project</button>",
+      "css": ".ds-btn-stone { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; padding: 10px 20px; min-height: 42px; border-radius: 8px; border: 1px solid #C5B8A5; background-color: #F1EAE0; color: #141210; cursor: pointer; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-stone:hover { background-color: #EAE1D5; border-color: #4A433B; } .ds-btn-stone:active { transform: translateY(1px); } .ds-btn-stone:focus-visible { outline: 2px solid #0F4C5C; outline-offset: 2px; }"
+    },
+    {
+      "name": "Architectural Status Tag",
+      "kind": "chip",
+      "refersTo": "tag-petrol",
+      "description": "Zero-pill 6px corner mono tag with optional square status dot for sprint states and priorities.",
+      "html": "<span class=\"ds-tag-petrol\"><span class=\"ds-tag-dot\" aria-hidden=\"true\"></span>On Track</span>",
+      "css": ".ds-tag-petrol { display: inline-flex; align-items: center; gap: 6px; font-family: 'Spline Sans Mono', monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(15, 76, 92, 0.3); background-color: #E1ECEF; color: #0A3844; } .ds-tag-dot { width: 6px; height: 6px; border-radius: 2px; background-color: #0F4C5C; display: inline-block; }"
+    },
+    {
+      "name": "Studio Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Warm light-paper field with stone rule and Petrol Teal focus state.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-field-label\" for=\"ds-task-input\">Task title</label><input id=\"ds-task-input\" class=\"ds-input\" type=\"text\" placeholder=\"Audit webhook retries\" /></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; text-align: left; } .ds-field-label { font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 12px; font-weight: 600; color: #312C26; } .ds-input { font-family: 'Instrument Sans', system-ui, sans-serif; font-size: 14px; color: #141210; background-color: #FAF7F2; border: 1px solid #C5B8A5; border-radius: 8px; padding: 10px 14px; caret-color: #93000B; transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-input::placeholder { color: #857B70; } .ds-input:hover { border-color: #4A433B; } .ds-input:focus { outline: none; background-color: #F7F2EB; border-color: #0F4C5C; box-shadow: 0 0 0 2px rgba(15, 76, 92, 0.15); }"
+    },
+    {
+      "name": "Stepped Stone Card",
+      "kind": "card",
+      "refersTo": "card-stone",
+      "description": "Flattened architectural container using stepped mineral tone, hairline dividers, and soft warm elevation.",
+      "html": "<article class=\"ds-card-stone\"><div class=\"ds-card-head\"><div><h3 class=\"ds-card-title\">Q4 Release Cycle</h3><p class=\"ds-card-sub\">Sample sprint pulse · 24 tracked cards</p></div><span class=\"ds-tag-on-track\">On Track</span></div><div class=\"ds-card-row\"><span>Completed deliverables</span><strong class=\"ds-mono-stat\">15 of 24 done</strong></div></article>",
+      "css": ".ds-card-stone { background-color: #F1EAE0; color: #141210; border: 1px solid #C5B8A5; border-radius: 12px; padding: 20px; box-shadow: 0 8px 24px -8px rgba(20, 18, 16, 0.10); font-family: 'Instrument Sans', system-ui, sans-serif; } .ds-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #DED2C2; margin-bottom: 12px; } .ds-card-title { font-family: 'Syne', system-ui, sans-serif; font-size: 18px; font-weight: 700; margin: 0; color: #141210; } .ds-card-sub { font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: #635B52; margin: 2px 0 0; } .ds-tag-on-track { font-family: 'Spline Sans Mono', monospace; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background-color: #E1ECEF; color: #0A3844; border: 1px solid rgba(15, 76, 92, 0.25); } .ds-card-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: #141210; } .ds-mono-stat { font-family: 'Spline Sans Mono', monospace; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Sidebar Navigation Rail Item",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Active Obsidian Ink navigation bar with unread Vermilion square count and quiet default hover row.",
+      "html": "<nav class=\"ds-nav-rail\" aria-label=\"Preview navigation\"><a href=\"#board\" class=\"ds-nav-link is-active\">Kanban Board</a><a href=\"#chat\" class=\"ds-nav-link\">Team Chat<span class=\"ds-nav-count\">3</span></a></nav>",
+      "css": ".ds-nav-rail { display: flex; flex-direction: column; gap: 4px; width: 220px; padding: 10px; background-color: #F1EAE0; border: 1px solid #DED2C2; border-radius: 10px; font-family: 'Instrument Sans', system-ui, sans-serif; } .ds-nav-link { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; color: #312C26; text-decoration: none; transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav-link:hover { background-color: #EAE1D5; color: #141210; } .ds-nav-link.is-active { background-color: #141210; color: #F7F2EB; box-shadow: 0 1px 2px 0 rgba(20, 18, 16, 0.06); } .ds-nav-link:focus-visible { outline: 2px solid #0F4C5C; outline-offset: 2px; } .ds-nav-count { font-family: 'Spline Sans Mono', monospace; font-size: 10.5px; font-weight: 600; padding: 2px 6px; border-radius: 6px; background-color: #F6E1DF; color: #720008; border: 1px solid rgba(147, 0, 11, 0.25); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Architectural Studio Ledger",
+    "overview": "TeamFlow rejects clinical pure-white dashboards, dark-mode neon gradients, and decorative pill clutter in favor of a warm architectural ledger built for software and product delivery teams. Every view sits on Warm Bone paper (#F7F2EB) partitioned by stepped mineral stone surfaces (#F1EAE0 and #EAE1D5), hairline stone rules, and deliberate high-contrast Deep Ink (#141210) bands where comparison clarity or urgency demands authority.\n\nActions carry unmistakable typographic and chromatic weight: Crimson Vermilion (#93000B) stamps primary commits and overdue deadlines, while Petrol Teal (#0F4C5C) anchors secondary navigation, focus indicators, and technical telemetry. Headings lock in self-hosted geometric Syne, working controls read smoothly in Instrument Sans, and tabular counts, sprint telemetry, and command hints render crisply in Spline Sans Mono.",
+    "keyCharacteristics": [
+      "Tactile Warm Bone (#F7F2EB) ground with stepped #F1EAE0 / #EAE1D5 mineral stone depth layers instead of #FFFFFF cards or blurry glass backdrops.",
+      "Oversized modular geometric BrandEmblem (40px mobile / 44px desktop) paired with a bold Syne wordmark in a sticky masthead and collapsible sidebar rail.",
+      "Architectural 6px-12px corner discipline across buttons (8px), micro-labels (6px), segmented tracks (10px), and cards (12px), banning ornamental rounded-full pills.",
+      "Orchestrated studio transitions (cubic-bezier(0.16, 1, 0.3, 1)) keeping elements visible from rest and honoring prefers-reduced-motion: reduce."
+    ],
+    "rules": [
+      {
+        "name": "The Warm Ground Rule",
+        "section": "colors",
+        "body": "Pure #FFFFFF surfaces and cool blue-gray neutrals never appear anywhere in the interface; light elevation steps from #F7F2EB to #FAF7F2 (50), while recessed compartments step down to #F1EAE0 (100) and #EAE1D5 (200)."
+      },
+      {
+        "name": "The High-Contrast Band Rule",
+        "section": "colors",
+        "body": "Obsidian Ink (#141210) with Warm Bone text is reserved strictly for purposeful architectural contrast (dark comparison tables, active sidebar links, primary dark BrandEmblem, and urgent priority queues) so it anchors hierarchy without turning TeamFlow into a dark-mode template."
+      },
+      {
+        "name": "The Direct Heading Rule",
+        "section": "typography",
+        "body": "Headings speak directly without pre-heading kickers, decorative section numbers (01 /), or uppercase eyebrow labels placed above titles; contextual cues sit directly underneath the heading as calm metadata."
+      },
+      {
+        "name": "The Tonal Stepping First Rule",
+        "section": "elevation",
+        "body": "Containers separate from the page through background tone shifts (#F7F2EB vs #F1EAE0 / #EAE1D5) and 1px warm borders at rest; nested sub-cards inside already bordered cards are flattened into direct hairline-divided rows."
+      }
+    ],
+    "dos": [
+      "Do use Warm Bone (#F7F2EB) as the base page ground and step containers cleanly through #FAF7F2, #F1EAE0, and #EAE1D5.",
+      "Do reserve Crimson Vermilion (#93000B) strictly for primary actions, urgent indicators, active notifications, and text selection highlights (<=10% of viewport surface).",
+      "Do enforce 6px-12px architectural corners across all buttons, badges, tabs, inputs, and cards.",
+      "Do render tabular metrics, timestamps, and counters with Spline Sans Mono and .tabular-nums so numbers never jitter or misalign.",
+      "Do keep 40px-44px BrandEmblem prominence and high contrast (>=4.5:1 body, >=3:1 large text) across light Stone, Petrol Tint, and Deep Ink bands."
+    ],
+    "donts": [
+      "Don't apply rounded-full pill radii to buttons, status badges, or eyebrow chips anywhere in the UI (only user avatar photos may remain circular where appropriate, or architectural rounded).",
+      "Don't place uppercase kickers, section numbers (01 /), or eyebrow labels above headings; place concise context beneath headings or let headlines stand alone.",
+      "Don't nest multi-level bordered boxes or hero-metric mini-tile grids inside already framed cards; flatten metrics into direct hairline-separated rows.",
+      "Don't introduce #FFFFFF backgrounds, purple/indigo neon gradients, glowing blurs, gradient text, or generic SaaS filler copy (\"Seamlessly\", \"Elevate\", \"Reimagine\").",
+      "Don't add motion, breakpoints, or shadows keys outside the permitted YAML frontmatter schema; keep extended metadata cleanly inside .impeccable/design.json."
+    ]
   }
 }

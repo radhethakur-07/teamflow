@@ -28,7 +28,7 @@ export const ProfileDropdown = ({ isOpen, onClose }) => {
       setShowLogoutConfirm(false);
       onClose();
       navigate('/login');
-    } catch (err) {
+    } catch {
       toast.error('Error signing out. Redirecting to sign in…');
       navigate('/login');
     } finally {
@@ -39,9 +39,8 @@ export const ProfileDropdown = ({ isOpen, onClose }) => {
   return (
     <>
       {isOpen && (
-        <div className="absolute right-0 mt-1.5 w-72 bg-cream-50 border-2 border-forest-900 rounded-none shadow-elevated overflow-hidden z-50 text-left">
-          {/* Profile Header */}
-          <div className="p-4 border-b border-forest-900/20 mat-peach-plaster flex items-center gap-3">
+        <div className="absolute right-0 mt-1.5 w-72 bg-stone-50 border border-stone-400 rounded-[12px] shadow-elevated overflow-hidden z-50 text-left">
+          <div className="p-4 border-b border-stone-300 bg-stone-100 flex items-center gap-3">
             <Avatar
               src={user?.avatarUrl}
               name={displayName}
@@ -49,24 +48,23 @@ export const ProfileDropdown = ({ isOpen, onClose }) => {
               status="online"
             />
             <div className="overflow-hidden min-w-0">
-              <p className="text-sm font-sans font-semibold text-forest-900 truncate">
+              <p className="text-sm font-sans font-semibold text-ink truncate">
                 {displayName}
               </p>
               <p className="text-xs text-ink-500 truncate mb-1.5">
                 {displayEmail}
               </p>
-              <Badge variant="mint" size="sm">
+              <Badge variant="petrol" size="sm">
                 {displayRole}
               </Badge>
             </div>
           </div>
 
-          {/* Links */}
-          <div className="p-1.5 space-y-0.5 text-xs font-semibold text-forest-900/80">
+          <div className="p-1.5 space-y-0.5 text-xs font-medium text-ink-700">
             <Link
               to="/settings/profile"
               onClick={onClose}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-peach-100 hover:text-forest-900 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-[6px] hover:bg-stone-200 hover:text-ink transition-colors"
             >
               <User className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
               <span>Profile Settings</span>
@@ -75,7 +73,7 @@ export const ProfileDropdown = ({ isOpen, onClose }) => {
             <Link
               to="/settings/workspace"
               onClick={onClose}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-peach-100 hover:text-forest-900 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-[6px] hover:bg-stone-200 hover:text-ink transition-colors"
             >
               <Settings className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
               <span>Workspace Settings</span>
@@ -84,22 +82,21 @@ export const ProfileDropdown = ({ isOpen, onClose }) => {
             <Link
               to="/status"
               onClick={onClose}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-peach-100 hover:text-forest-900 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-[6px] hover:bg-stone-200 hover:text-ink transition-colors"
             >
-              <Activity className="w-4 h-4 text-forest-700 stroke-[2]" aria-hidden="true" />
-              <span>Infrastructure Status</span>
+              <Activity className="w-4 h-4 text-petrol stroke-[2]" aria-hidden="true" />
+              <span>System Health</span>
             </Link>
           </div>
 
-          {/* Logout */}
-          <div className="p-1.5 border-t border-cream-300 bg-cream-200/50">
+          <div className="p-1.5 border-t border-stone-300 bg-stone-100">
             <button
               type="button"
               onClick={() => {
                 setShowLogoutConfirm(true);
                 onClose && onClose();
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-crimson-600 hover:bg-crimson-50 transition-colors text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-xs font-semibold text-vermilion hover:bg-vermilion-50 transition-colors text-left"
             >
               <LogOut className="w-4 h-4 stroke-[1.85]" aria-hidden="true" />
               <span>Sign Out</span>
@@ -108,16 +105,14 @@ export const ProfileDropdown = ({ isOpen, onClose }) => {
         </div>
       )}
 
-      {/* Portaled Logout Confirmation Dialog */}
       <ConfirmDialog
         isOpen={showLogoutConfirm}
         onClose={() => setShowLogoutConfirm(false)}
         onConfirm={handleConfirmLogout}
-        title="Sign Out of TeamFlow?"
-        message="Confirm ending your current session. Re-authentication will be required to access private boards."
+        title="Sign out of TeamFlow?"
+        message="You will be returned to the sign-in screen. Unsaved edits stay local only."
         confirmText="Sign Out"
-        cancelText="Stay Signed In"
-        variant="warning"
+        variant="danger"
         isLoading={isLoggingOut}
       />
     </>

@@ -11,7 +11,7 @@ export const Avatar = ({
   const [imgError, setImgError] = useState(false);
 
   const sizes = {
-    xs: 'w-6 h-6 text-[11px]',
+    xs: 'w-6 h-6 text-[10.5px]',
     sm: 'w-8 h-8 text-xs',
     md: 'w-9 h-9 text-xs',
     lg: 'w-11 h-11 text-sm',
@@ -35,14 +35,14 @@ export const Avatar = ({
           alt={name || 'User avatar'}
           onError={() => setImgError(true)}
           className={cn(
-            'rounded-full object-cover ring-1 ring-forest-300/60 bg-ivory',
+            'rounded-[8px] object-cover border border-stone-400 bg-stone-100',
             sizes[size] || sizes.md
           )}
         />
       ) : (
         <div
           className={cn(
-            'rounded-full bg-sakura-100 text-sakura-700 font-sans font-bold flex items-center justify-center ring-1 ring-sakura-200',
+            'rounded-[8px] bg-stone-200 text-ink border border-stone-400 font-mono font-semibold flex items-center justify-center',
             sizes[size] || sizes.md
           )}
         >
@@ -53,10 +53,10 @@ export const Avatar = ({
       {status && (
         <span
           className={cn(
-            'absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ring-white',
-            status === 'online' && 'bg-forest-700',
-            status === 'busy' && 'bg-sakura-400',
-            status === 'offline' && 'bg-ink-400'
+            'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-[3px] ring-2 ring-bone',
+            status === 'online' && 'bg-petrol',
+            status === 'busy' && 'bg-vermilion',
+            status === 'offline' && 'bg-stone-500'
           )}
           aria-hidden="true"
         />
@@ -75,21 +75,21 @@ export const AvatarGroup = ({
   const remainingCount = users.length - max;
 
   return (
-    <div className={cn('flex items-center -space-x-2 overflow-hidden p-0.5', className)}>
+    <div className={cn('flex items-center -space-x-1.5 overflow-hidden p-0.5', className)}>
       {visibleUsers.map((user, idx) => (
         <div key={user.id || user._id || idx} className="relative">
           <Avatar
             src={user.avatar || user.avatarUrl}
             name={user.name}
             size={size}
-            className="ring-2 ring-white rounded-full"
+            className="ring-2 ring-bone rounded-[8px]"
           />
         </div>
       ))}
       {remainingCount > 0 && (
         <div
           className={cn(
-            'rounded-full bg-forest-100 text-forest-900 font-mono font-semibold flex items-center justify-center ring-2 ring-white text-[11px] tabular-nums',
+            'rounded-[8px] bg-stone-200 border border-stone-400 text-ink font-mono font-semibold flex items-center justify-center ring-2 ring-bone text-[11px] tabular-nums',
             size === 'xs' ? 'w-6 h-6' : size === 'sm' ? 'w-8 h-8' : 'w-9 h-9'
           )}
         >

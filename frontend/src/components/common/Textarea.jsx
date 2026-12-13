@@ -23,7 +23,7 @@ export const Textarea = React.forwardRef(
         {label && (
           <label
             htmlFor={textareaId}
-            className="block text-xs font-sans font-semibold text-charcoal-800"
+            className="block text-xs font-sans font-semibold text-ink-700"
           >
             {label}
           </label>
@@ -35,17 +35,17 @@ export const Textarea = React.forwardRef(
           rows={rows}
           disabled={disabled}
           className={cn(
-            'w-full rounded-[2px] bg-cream-50 text-charcoal border-[1.5px] py-2.5 px-3.5 text-sm transition-colors duration-150 ease-botanical placeholder:text-ink-400 focus:bg-cream focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed resize-none',
+            'w-full rounded-[8px] bg-stone-50 text-ink border py-2.5 px-3.5 text-sm transition-colors duration-150 ease-studio placeholder:text-ink-400 focus:bg-bone focus:outline-none disabled:bg-stone-200 disabled:text-ink-500 disabled:cursor-not-allowed resize-none',
             error
-              ? 'border-crimson-600 focus:ring-2 focus:ring-crimson-500/25'
-              : 'border-forest-900/35 hover:border-forest-900 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/80',
+              ? 'border-vermilion focus:ring-2 focus:ring-vermilion/20'
+              : 'border-stone-400 hover:border-ink-600 focus:border-petrol focus:ring-2 focus:ring-petrol/15',
             className
           )}
           {...props}
         />
 
         {error ? (
-          <p className="text-xs font-medium text-crimson-600">{error}</p>
+          <p className="text-xs font-medium text-vermilion">{error}</p>
         ) : helperText ? (
           <p className="text-xs text-ink-500">{helperText}</p>
         ) : null}

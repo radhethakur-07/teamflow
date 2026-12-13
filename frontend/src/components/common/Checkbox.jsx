@@ -41,10 +41,10 @@ export const Checkbox = React.forwardRef(
           />
           <div
             className={cn(
-              'w-4 h-4 rounded-md border transition-colors duration-200 ease-botanical flex items-center justify-center',
+              'w-4 h-4 rounded-[6px] border transition-colors duration-150 ease-studio flex items-center justify-center',
               checked
-                ? 'bg-forest-900 border-forest-900 text-sakura-200 shadow-xs'
-                : 'bg-cream-50 border-cream-400 group-hover:border-forest-700 peer-focus-visible:ring-2 peer-focus-visible:ring-forest-700/30'
+                ? 'bg-vermilion border-vermilion text-bone shadow-xs'
+                : 'bg-stone-50 border-stone-400 group-hover:border-ink-600 peer-focus-visible:ring-2 peer-focus-visible:ring-petrol/30'
             )}
           >
             {checked && <Check className="w-3 h-3 stroke-[2.75]" aria-hidden="true" />}
@@ -54,7 +54,7 @@ export const Checkbox = React.forwardRef(
         {(label || description) && (
           <div className="text-left">
             {label && (
-              <span className="text-sm font-medium text-charcoal leading-snug block">
+              <span className="text-sm font-medium text-ink leading-snug block">
                 {label}
               </span>
             )}
@@ -85,7 +85,7 @@ export const Toggle = ({
         className
       )}
     >
-      {label && <span className="text-sm font-medium text-charcoal">{label}</span>}
+      {label && <span className="text-sm font-medium text-ink">{label}</span>}
       <button
         type="button"
         role="switch"
@@ -93,15 +93,15 @@ export const Toggle = ({
         disabled={disabled}
         onClick={() => onChange && onChange(!checked)}
         className={cn(
-          'w-11 h-6 rounded-full border transition-colors duration-200 ease-botanical relative p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-700/40',
+          'w-11 h-6 rounded-[6px] border transition-colors duration-150 ease-studio relative p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-petrol/40',
           checked
-            ? 'bg-forest-700 border-forest-700'
-            : 'bg-ivory border-paper-300'
+            ? 'bg-petrol border-petrol'
+            : 'bg-stone-200 border-stone-400'
         )}
       >
         <span
           className={cn(
-            'w-4 h-4 rounded-full bg-white shadow-xs block transition-transform duration-200 ease-botanical mt-[1px]',
+            'w-4 h-4 rounded-[4px] bg-bone shadow-xs block transition-transform duration-150 ease-studio mt-[1px]',
             checked ? 'translate-x-5' : 'translate-x-0.5'
           )}
         />

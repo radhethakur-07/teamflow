@@ -23,7 +23,7 @@ import Avatar from '../common/Avatar.jsx';
 import Modal from '../common/Modal.jsx';
 import Input from '../common/Input.jsx';
 import Button from '../common/Button.jsx';
-import { BrandMark } from '../common/BotanicalMotifs.jsx';
+import { BrandEmblem } from '../common/BrandEmblem.jsx';
 import { cn } from '../../utils/cn.js';
 
 export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMobile }) => {
@@ -64,8 +64,8 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
       setNewWsDesc('');
       setIsCreateWsOpen(false);
       setIsWorkspaceMenuOpen(false);
-    } catch (err) {
-      // Handled in context
+    } catch {
+      // Error surfaced via toast context
     } finally {
       setIsCreatingWs(false);
     }
@@ -74,40 +74,38 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
   const currentWsId = workspace?._id || workspace?.id;
 
   const sidebarContent = (
-    <div className="h-full flex flex-col justify-between mat-forest-lacquer border-r-2 border-forest-950 text-cream select-none overflow-y-auto sidebar-scroll">
-      {/* Top Section */}
+    <div className="h-full flex flex-col justify-between bg-stone-100 border-r border-stone-300 text-ink select-none overflow-y-auto">
       <div className="space-y-4">
-        {/* Workspace Brand / Switcher Header */}
-        <div className="p-3.5 border-b border-sakura-200/20 bg-forest-950/50 relative">
+        {/* Stepped Workspace Identity Header */}
+        <div className="p-3.5 border-b border-stone-300 bg-stone-200/70 relative">
           <div className="flex items-center justify-between gap-1.5">
             <button
               type="button"
               onClick={() => setIsWorkspaceMenuOpen(!isWorkspaceMenuOpen)}
-              className="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none hover:bg-forest-800/75 rounded-[2px] p-1.5 transition-colors text-left w-full"
+              className="flex items-center gap-3 overflow-hidden focus-visible:outline-none hover:bg-stone-200 rounded-[8px] p-1 transition-colors text-left w-full"
               aria-expanded={isWorkspaceMenuOpen}
               aria-label="Switch workspace"
             >
-              <BrandMark size={34} variant="sakura" />
+              <BrandEmblem size={40} />
               {!isCollapsed && (
                 <div className="overflow-hidden flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <h2 className="font-display text-sm font-bold text-cream truncate leading-tight">
-                      {workspace?.name || 'TeamFlow Workspace'}
+                    <h2 className="font-display text-sm font-bold text-ink truncate leading-tight">
+                      {workspace?.name || 'TeamFlow Studio'}
                     </h2>
-                    <ChevronDown className="w-3.5 h-3.5 text-sakura-200 shrink-0" aria-hidden="true" />
+                    <ChevronDown className="w-3.5 h-3.5 text-ink-500 shrink-0" aria-hidden="true" />
                   </div>
-                  <p className="font-editorial italic text-sm text-sakura-200 truncate capitalize leading-none mt-0.5">
-                    {workspace?.plan || 'starter'} sanctuary
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-petrol font-medium truncate mt-0.5">
+                    {workspace?.plan || 'starter'} plan
                   </p>
                 </div>
               )}
             </button>
 
-            {/* Desktop Collapse Toggle */}
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="hidden md:flex text-sakura-200/80 hover:text-cream hover:bg-forest-800 rounded-[2px] p-1.5 transition-colors shrink-0"
+              className="hidden md:flex text-ink-500 hover:text-ink hover:bg-stone-300/70 rounded-[6px] p-1.5 transition-colors shrink-0"
               aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               {isCollapsed ? (
@@ -118,11 +116,10 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
             </button>
           </div>
 
-          {/* Workspace Switcher Dropdown */}
           {isWorkspaceMenuOpen && !isCollapsed && (
-            <div className="absolute top-full left-2 right-2 mt-2 bg-cream-50 text-charcoal border-2 border-forest-900 rounded-none shadow-elevated p-2 z-50 text-left">
-              <div className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-forest-900/70 px-2.5 py-1 mb-1">
-                Switch workspace
+            <div className="absolute top-full left-2 right-2 mt-2 bg-stone-50 text-ink border border-stone-400 rounded-[10px] shadow-elevated p-2 z-50 text-left">
+              <div className="text-[10.5px] font-mono font-medium uppercase tracking-[0.1em] text-ink-500 px-2.5 py-1 mb-1">
+                Workspaces
               </div>
               <div className="max-h-48 overflow-y-auto space-y-0.5">
                 {workspaces.map((wsItem) => {
@@ -139,27 +136,27 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                         setIsWorkspaceMenuOpen(false);
                       }}
                       className={cn(
-                        'w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] text-xs font-semibold transition-colors text-left',
+                        'w-full flex items-center justify-between px-2.5 py-2 rounded-[6px] text-xs font-medium transition-colors text-left',
                         isCurrent
-                          ? 'bg-sakura-200 text-forest-900 font-bold'
-                          : 'text-charcoal hover:bg-cream-200'
+                          ? 'bg-ink text-bone font-semibold'
+                          : 'text-ink-700 hover:bg-stone-200'
                       )}
                     >
                       <span className="truncate">{ws.name}</span>
-                      {isCurrent && <Check className="w-3.5 h-3.5 stroke-[2.25] text-forest-900" aria-hidden="true" />}
+                      {isCurrent && <Check className="w-3.5 h-3.5 stroke-[2.25] text-petrol-200" aria-hidden="true" />}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="border-t border-cream-300 mt-1.5 pt-1.5">
+              <div className="border-t border-stone-300 mt-1.5 pt-1.5">
                 <button
                   type="button"
                   onClick={() => {
                     setIsWorkspaceMenuOpen(false);
                     setIsCreateWsOpen(true);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-[2px] text-xs font-bold text-forest-900 hover:bg-peach-100 transition-colors text-left"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-[6px] text-xs font-semibold text-vermilion hover:bg-vermilion-50 transition-colors text-left"
                 >
                   <Plus className="w-3.5 h-3.5 stroke-[2.25]" aria-hidden="true" />
                   <span>New Workspace</span>
@@ -169,7 +166,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
           )}
         </div>
 
-        {/* Main Nav Links */}
+        {/* Navigation Links */}
         <nav className="px-2.5 space-y-0.5" aria-label="Primary navigation">
           {navLinks.map((item) => {
             const Icon = item.icon;
@@ -180,10 +177,10 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                 onClick={onCloseMobile}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-2.5 px-3 py-2.5 rounded-none text-xs font-semibold transition-colors duration-150 ease-botanical border-l-[3px]',
+                    'flex items-center gap-2.5 px-3 py-2.5 rounded-[8px] text-xs font-semibold transition-colors duration-150 ease-studio',
                     isActive
-                      ? 'mat-sakura-petal text-forest-900 font-bold border-forest-950'
-                      : 'text-cream/90 hover:bg-forest-800/75 hover:text-sakura-200 border-transparent'
+                      ? 'bg-ink text-bone shadow-xs'
+                      : 'text-ink-700 hover:bg-stone-200 hover:text-ink'
                   )
                 }
                 title={isCollapsed ? item.label : undefined}
@@ -193,7 +190,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                     <Icon
                       className={cn(
                         'w-4 h-4 flex-shrink-0 stroke-[1.9]',
-                        isActive ? 'text-forest-900' : 'text-sakura-200/85'
+                        isActive ? 'text-bone' : 'text-ink-600'
                       )}
                       aria-hidden="true"
                     />
@@ -201,10 +198,10 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                     {!isCollapsed && item.badge ? (
                       <span
                         className={cn(
-                          'ml-auto text-[11px] px-1.5 py-0.5 font-mono font-bold tabular-nums',
+                          'ml-auto text-[10.5px] px-1.5 py-0.5 rounded-[6px] font-mono font-semibold tabular-nums',
                           isActive
-                            ? 'bg-forest-900 text-sakura-200'
-                            : 'bg-sakura-200 text-forest-900'
+                            ? 'bg-vermilion text-bone'
+                            : 'bg-vermilion-100 text-vermilion-700 border border-vermilion/25'
                         )}
                       >
                         {item.badge}
@@ -219,13 +216,13 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
 
         {/* Pinned Projects Section */}
         {!isCollapsed && (
-          <div className="px-3 space-y-2 pt-3 text-left border-t border-sakura-200/20 mx-2">
-            <div className="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-sakura-200/90">
+          <div className="px-3 space-y-2 pt-3 text-left border-t border-stone-300 mx-2">
+            <div className="flex items-center justify-between text-[11px] font-mono font-medium uppercase tracking-[0.1em] text-ink-500">
               <span>Projects</span>
               <Link
                 to="/projects"
                 onClick={onCloseMobile}
-                className="text-sakura-200 hover:text-cream hover:bg-forest-800 p-1 transition-colors"
+                className="text-ink-600 hover:text-vermilion hover:bg-stone-200 rounded-[6px] p-1 transition-colors"
                 aria-label="Manage or create projects"
                 title="Add Project"
               >
@@ -243,16 +240,16 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                     onClick={onCloseMobile}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center gap-2.5 px-2.5 py-2 text-xs transition-colors truncate',
+                        'flex items-center gap-2.5 px-2.5 py-2 rounded-[6px] text-xs transition-colors truncate',
                         isActive
-                          ? 'bg-forest-800/95 text-sakura-200 font-bold border-l-2 border-sakura-200'
-                          : 'text-cream/85 hover:text-cream hover:bg-forest-800/60'
+                          ? 'bg-stone-200 text-ink font-semibold'
+                          : 'text-ink-700 hover:text-ink hover:bg-stone-200/70'
                       )
                     }
                   >
                     <span
-                      className="w-2.5 h-2.5 flex-shrink-0"
-                      style={{ backgroundColor: p.color || '#F2B8C6' }}
+                      className="w-2.5 h-2.5 rounded-[3px] flex-shrink-0"
+                      style={{ backgroundColor: p.color || '#0F4C5C' }}
                       aria-hidden="true"
                     />
                     <span className="truncate">{p.name}</span>
@@ -261,8 +258,8 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
               })}
 
               {projects.length === 0 && (
-                <p className="text-[11px] text-forest-200/80 px-2 py-1">
-                  No projects yet
+                <p className="text-[11px] text-ink-500 px-2 py-1">
+                  No projects created yet
                 </p>
               )}
             </div>
@@ -271,26 +268,25 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
       </div>
 
       {/* Bottom Footer Section */}
-      <div className="p-3 border-t border-sakura-200/20 space-y-2 bg-forest-950/50">
+      <div className="p-3 border-t border-stone-300 space-y-2 bg-stone-200/70">
         <Link
           to="/status"
           onClick={onCloseMobile}
           className={cn(
-            'flex items-center gap-2 px-2.5 py-2 hover:bg-forest-800/80 text-xs font-semibold text-cream/90 hover:text-sakura-200 transition-colors',
+            'flex items-center gap-2 px-2.5 py-2 rounded-[6px] hover:bg-stone-300/60 text-xs font-medium text-ink-700 hover:text-ink transition-colors',
             isCollapsed && 'justify-center'
           )}
-          title="System Status"
+          title="System Health"
         >
-          <Activity className="w-3.5 h-3.5 text-sakura-200 flex-shrink-0 stroke-[2]" aria-hidden="true" />
-          {!isCollapsed && <span>System Status</span>}
+          <Activity className="w-3.5 h-3.5 text-petrol flex-shrink-0 stroke-[2]" aria-hidden="true" />
+          {!isCollapsed && <span>System Health</span>}
         </Link>
 
-        {/* User Card */}
         <Link
           to="/settings/profile"
           onClick={onCloseMobile}
           className={cn(
-            'flex items-center gap-2.5 p-2.5 bg-forest-900/90 border border-sakura-200/30 hover:border-sakura-200 hover:bg-forest-800 transition-colors',
+            'flex items-center gap-2.5 p-2 bg-stone-50 border border-stone-300 hover:border-ink-500 rounded-[8px] transition-colors',
             isCollapsed && 'justify-center p-1.5'
           )}
         >
@@ -302,10 +298,10 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
           />
           {!isCollapsed && (
             <div className="text-left overflow-hidden min-w-0">
-              <p className="text-xs font-sans font-bold text-cream truncate">
+              <p className="text-xs font-sans font-semibold text-ink truncate">
                 {currentUser?.name || 'Member'}
               </p>
-              <p className="text-[11px] text-peach-200/90 truncate">
+              <p className="text-[11px] text-ink-500 truncate">
                 {currentUser?.email}
               </p>
             </div>
@@ -318,13 +314,13 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
         isOpen={isCreateWsOpen}
         onClose={() => setIsCreateWsOpen(false)}
         title="Create New Workspace"
-        description="Set up a dedicated workspace for your team or initiative."
+        description="Set up a dedicated workspace for your team or studio group."
         maxWidth="sm"
       >
         <form onSubmit={handleCreateWorkspace} className="space-y-4 text-left">
           <Input
             label="Workspace Name"
-            placeholder="e.g. Botanical Engineering…"
+            placeholder="e.g. Core Product Studio…"
             value={newWsName}
             onChange={(e) => setNewWsName(e.target.value)}
             required
@@ -333,7 +329,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
 
           <Input
             label="Description (Optional)"
-            placeholder="e.g. Core design and platform delivery…"
+            placeholder="e.g. Design, engineering, and sprint tracking…"
             value={newWsDesc}
             onChange={(e) => setNewWsDesc(e.target.value)}
           />
@@ -363,21 +359,19 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
 
   return (
     <>
-      {/* Desktop Sidebar */}
       <aside
         className={cn(
-          'hidden md:block h-screen sticky top-0 transition-[width] duration-200 ease-botanical z-30 shrink-0',
+          'hidden md:block h-screen sticky top-0 transition-[width] duration-200 ease-studio z-30 shrink-0',
           isCollapsed ? 'w-16' : 'w-64'
         )}
       >
         {sidebarContent}
       </aside>
 
-      {/* Mobile Drawer Sidebar */}
       {isMobileOpen && (
         <div className="md:hidden fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-forest-950/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-ink/45 backdrop-blur-[2px]"
             onClick={onCloseMobile}
             aria-hidden="true"
           />

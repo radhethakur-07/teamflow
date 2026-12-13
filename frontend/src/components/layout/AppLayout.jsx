@@ -12,7 +12,6 @@ export const AppLayout = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isNewTaskOpen, setIsNewTaskOpen] = useState(false);
 
-  // Global Cmd/Ctrl+K command search shortcut
   useEffect(() => {
     const handleGlobalKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -25,15 +24,15 @@ export const AppLayout = () => {
   }, []);
 
   return (
-    <div className="min-h-screen mat-washi text-charcoal flex">
+    <div className="min-h-screen bg-bone text-ink flex">
       <a
         href="#main-workspace"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10001] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-forest-900 focus:text-cream focus:text-xs focus:font-semibold focus:shadow-elevated"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10001] focus:px-4 focus:py-2 focus:rounded-[8px] focus:bg-ink focus:text-bone focus:text-xs focus:font-semibold focus:shadow-elevated"
       >
         Skip to workspace content
       </a>
 
-      {/* Deep Forest Canopy Sidebar */}
+      {/* Stepped Warm Stone Sidebar Rail */}
       <Sidebar
         isCollapsed={isSidebarCollapsed}
         onToggleCollapse={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
@@ -41,16 +40,14 @@ export const AppLayout = () => {
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
       />
 
-      {/* Main Content Area */}
+      {/* Main Workspace Area */}
       <div className="flex-1 flex flex-col min-w-0 min-h-screen overflow-x-hidden">
-        {/* Global Sticky Header */}
         <Header
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
           onOpenSearch={() => setIsSearchOpen(true)}
           onOpenNewTask={() => setIsNewTaskOpen(true)}
         />
 
-        {/* Scrollable Page Body */}
         <main id="main-workspace" className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
           <ErrorBoundary>
             <Outlet context={{ onOpenNewTask: () => setIsNewTaskOpen(true) }} />
@@ -58,7 +55,6 @@ export const AppLayout = () => {
         </main>
       </div>
 
-      {/* Global Portaled Overlays */}
       <SearchModal
         isOpen={isSearchOpen}
         onClose={() => setIsSearchOpen(false)}

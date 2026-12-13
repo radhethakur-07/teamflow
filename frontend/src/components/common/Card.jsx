@@ -6,42 +6,40 @@ export const Card = ({
   className = '',
   elevation = 'flat',
   padding = 'md',
-  tone = 'cream',
-  shape = 'monolith',
+  tone = 'bone',
   interactive = false,
   ...props
 }) => {
   const tones = {
-    cream: 'bg-cream-50 border-forest-900/30 text-charcoal',
-    white: 'bg-cream-50 border-forest-900/30 text-charcoal',
-    ivory: 'bg-cream-200 border-forest-900/30 text-charcoal',
-    mint: 'bg-forest-100 border-forest-900/40 text-forest-900',
-    moss: 'mat-deep-moss border-forest-950 text-cream',
-    sage: 'mat-moss-stone border-forest-950 text-forest-950',
-    blush: 'mat-blush-vellum border-forest-900/40 text-forest-900',
-    sakura: 'mat-sakura-petal border-forest-900 text-forest-900',
-    rose: 'mat-rose-quartz border-forest-950 text-forest-950',
-    peach: 'mat-peach-plaster border-forest-900/70 text-forest-900',
-    forest: 'mat-forest-lacquer border-forest-950 text-cream',
-    midnight: 'bg-forest-950 border-forest-800 text-cream',
-    postal: 'bg-cream-50 border-forest-900 text-charcoal',
-  };
-
-  const shapes = {
-    monolith: 'rounded-none',
-    arch: 'rounded-t-[68px] rounded-b-none',
-    leaf: 'rounded-tr-[38px] rounded-bl-[38px] rounded-tl-none rounded-br-none',
-    leafFlip: 'rounded-tl-[38px] rounded-br-[38px] rounded-tr-none rounded-bl-none',
-    soft: 'rounded-[4px]',
+    bone: 'bg-stone-50 border-stone-300 text-ink',
+    stone1: 'bg-stone-100 border-stone-300 text-ink',
+    stone2: 'bg-stone-200 border-stone-400 text-ink',
+    petrol: 'bg-petrol-100 border-petrol/30 text-petrol-900',
+    vermilion: 'bg-vermilion-50 border-vermilion/30 text-vermilion-900',
+    dark: 'bg-ink border-ink-800 text-bone',
+    // Legacy tone compatibility mapped onto Warm Bone & Stepped Stone
+    cream: 'bg-stone-50 border-stone-300 text-ink',
+    white: 'bg-stone-50 border-stone-300 text-ink',
+    ivory: 'bg-stone-100 border-stone-300 text-ink',
+    mint: 'bg-petrol-100 border-petrol/30 text-petrol-900',
+    moss: 'bg-moss-100 border-moss-600/35 text-ink',
+    sage: 'bg-stone-100 border-stone-400 text-ink',
+    blush: 'bg-vermilion-50 border-vermilion/25 text-ink',
+    sakura: 'bg-vermilion-100 border-vermilion/30 text-vermilion-900',
+    rose: 'bg-vermilion-100 border-vermilion/35 text-vermilion-900',
+    peach: 'bg-stone-200 border-stone-400 text-ink',
+    forest: 'bg-ink border-ink-800 text-bone',
+    midnight: 'bg-ink border-ink-800 text-bone',
+    postal: 'bg-stone-50 border-stone-400 text-ink',
   };
 
   const elevations = {
     none: 'border-0',
-    flat: 'border-[1.5px]',
-    sm: 'border-[1.5px] shadow-xs',
-    md: 'border-[1.5px] shadow-soft',
-    lg: 'border-2 shadow-elevated',
-    postal: 'border-2 shadow-soft',
+    flat: 'border',
+    sm: 'border shadow-xs',
+    md: 'border shadow-soft',
+    lg: 'border shadow-elevated',
+    postal: 'border shadow-soft',
   };
 
   const paddings = {
@@ -54,10 +52,9 @@ export const Card = ({
   return (
     <div
       className={cn(
-        'relative overflow-hidden transition-[transform,border-color,box-shadow] duration-200 ease-botanical',
-        interactive && 'hover:-translate-y-0.5 hover:border-forest-900',
-        tones[tone] || tones.cream,
-        shapes[shape] || shapes.monolith,
+        'relative rounded-[12px] overflow-hidden transition-[transform,border-color,box-shadow] duration-150 ease-studio',
+        interactive && 'hover:-translate-y-0.5 hover:border-ink-600',
+        tones[tone] || tones.bone,
         elevations[elevation] || elevations.flat,
         paddings[padding] || paddings.md,
         className

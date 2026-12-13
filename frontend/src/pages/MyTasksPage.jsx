@@ -104,32 +104,27 @@ export const MyTasksPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-6xl mx-auto">
-      {/* Peach-Blush Sculpted Page Header */}
-      <div className="mat-peach-plaster border-2 border-forest-900 shape-leaf p-6 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* Stepped Warm Stone Header */}
+      <div className="bg-stone-100 border border-stone-400 rounded-[12px] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4 shadow-xs">
         <div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold text-forest-900 tracking-tight">
-            My{' '}
-            <span className="font-editorial italic font-normal text-sakura-800 text-[1.12em]">
-              Tasks
-            </span>
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-ink tracking-[-0.03em]">
+            My Tasks
           </h1>
-          <p className="text-sm text-forest-900/80 font-medium mt-1">
+          <p className="text-sm text-ink-600 font-medium mt-1">
             Direct assignments and upcoming deadlines across your workspace projects.
           </p>
         </div>
 
-        <Badge variant="forest" size="md">
+        <Badge variant="petrol" size="md">
           {myTasksList.length} tracked deliverables
         </Badge>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-        {/* Main Task List (2 cols) */}
         <div className="lg:col-span-2 space-y-4">
-          {/* Quick Create Task Form */}
           <form
             onSubmit={handleCreatePersonalTask}
-            className="flex items-center gap-2 p-2.5 bg-cream-50 border-2 border-forest-900 focus-within:border-forest-700 rounded-none transition-colors"
+            className="flex items-center gap-2 p-2.5 bg-stone-50 border border-stone-400 focus-within:border-petrol rounded-[10px] shadow-xs transition-colors"
           >
             <input
               type="text"
@@ -173,7 +168,7 @@ export const MyTasksPage = () => {
           </div>
 
           {/* Task Items */}
-          <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden divide-y divide-forest-900/15">
+          <div className="bg-stone-50 border border-stone-400 rounded-[12px] overflow-hidden divide-y divide-stone-300 shadow-xs">
             {isLoading && myTasksList.length === 0 ? (
               <div className="py-12 text-center text-xs font-medium text-ink-500">
                 Loading your assignments...
@@ -186,16 +181,16 @@ export const MyTasksPage = () => {
                 return (
                   <div
                     key={taskId}
-                    className="p-4 px-5 flex items-center justify-between hover:bg-peach-50/75 transition-colors gap-3"
+                    className="p-4 px-5 flex items-center justify-between hover:bg-stone-100 transition-colors gap-3"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
                       <button
                         type="button"
                         onClick={() => handleToggleTaskStatus(task)}
-                        className={`w-5 h-5 rounded-none border-2 flex items-center justify-center transition-colors shrink-0 ${
+                        className={`w-5 h-5 rounded-[6px] border flex items-center justify-center transition-colors shrink-0 ${
                           isDone
-                            ? 'bg-forest-900 border-forest-900 text-sakura-200'
-                            : 'bg-cream-50 border-forest-900/40 hover:border-forest-900'
+                            ? 'bg-petrol border-petrol text-bone'
+                            : 'bg-stone-50 border-stone-400 hover:border-ink'
                         }`}
                         aria-label="Toggle task status"
                       >
@@ -217,7 +212,7 @@ export const MyTasksPage = () => {
                             </span>
                           )}
                           {task.dueDate && (
-                            <span className="flex items-center gap-1 tabular-nums">
+                            <span className="flex items-center gap-1 tabular-nums font-mono">
                               <Clock className="w-3 h-3 stroke-[2]" />
                               {new Date(task.dueDate).toLocaleDateString()}
                             </span>
@@ -230,10 +225,10 @@ export const MyTasksPage = () => {
                       <Badge
                         variant={
                           task.priority === 'urgent'
-                            ? 'crimson'
+                            ? 'vermilion'
                             : task.priority === 'high'
-                            ? 'sakura'
-                            : 'ochre'
+                            ? 'ochre'
+                            : 'stone'
                         }
                         size="sm"
                         className="capitalize"
@@ -254,12 +249,12 @@ export const MyTasksPage = () => {
           </div>
         </div>
 
-        {/* Sidebar Widget: Upcoming Deadlines — Deep Forest Arch Monolith */}
+        {/* Sidebar Widget: Upcoming Deadlines */}
         <div className="space-y-4">
-          <div className="mat-forest-lacquer text-cream border-2 border-forest-950 rounded-t-[36px] rounded-b-none overflow-hidden">
-            <div className="px-5 py-4 pt-6 border-b border-sakura-200/20 flex items-center gap-2.5">
-              <Calendar className="w-4 h-4 text-sakura-200 stroke-[2.2]" />
-              <h3 className="font-display font-bold text-base text-cream">
+          <div className="bg-ink text-bone border border-ink rounded-[12px] shadow-xs overflow-hidden">
+            <div className="px-5 py-4 border-b border-stone-500/30 flex items-center gap-2.5">
+              <Calendar className="w-4 h-4 text-petrol-200 stroke-[2]" />
+              <h3 className="font-display font-bold text-base text-bone">
                 Upcoming Deadlines
               </h3>
             </div>
@@ -268,16 +263,16 @@ export const MyTasksPage = () => {
               {upcomingDeadlines.map((t) => (
                 <div
                   key={t._id || t.id}
-                  className="p-3.5 space-y-1.5 text-xs bg-cream-50 border border-forest-950/25 hover:bg-sakura-50 rounded-none transition-colors text-forest-900"
+                  className="p-3.5 space-y-1.5 text-xs bg-stone-50 border border-stone-300 hover:bg-stone-100 rounded-[8px] transition-colors text-ink"
                 >
-                  <p className="font-display font-bold text-sm text-forest-900 line-clamp-1">
+                  <p className="font-semibold text-sm text-ink line-clamp-1">
                     {t.title}
                   </p>
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-crimson-600 font-bold font-mono tabular-nums">
+                    <span className="text-vermilion font-semibold font-mono tabular-nums">
                       Due {new Date(t.dueDate).toLocaleDateString()}
                     </span>
-                    <Badge variant="sakura" size="sm" className="capitalize">
+                    <Badge variant="vermilion" size="sm" className="capitalize">
                       {t.priority}
                     </Badge>
                   </div>
@@ -285,7 +280,7 @@ export const MyTasksPage = () => {
               ))}
 
               {upcomingDeadlines.length === 0 && (
-                <p className="text-xs text-peach-100/80 py-8 text-center">
+                <p className="text-xs text-stone-400 py-8 text-center">
                   No upcoming deadlines queued.
                 </p>
               )}

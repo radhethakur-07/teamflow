@@ -5,19 +5,14 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import Button from '../components/common/Button.jsx';
 import Input from '../components/common/Input.jsx';
-import {
-  BrandMark,
-  SakuraCrest,
-  BotanicalCanopyScene,
-  CanopySealStamp,
-} from '../components/common/BotanicalMotifs.jsx';
+import { BrandEmblem } from '../components/common/BrandEmblem.jsx';
 
 export const RegisterPage = () => {
   const { register, verifyEmail, resendVerification } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
 
-  const [step, setStep] = useState('form'); // 'form' | 'verify'
+  const [step, setStep] = useState('form');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -56,7 +51,7 @@ export const RegisterPage = () => {
       return;
     }
     if (!agreeTerms) {
-      setError('Please confirm workspace guidelines before creating your account.');
+      setError('Please confirm workspace setup terms before creating your account.');
       return;
     }
 
@@ -69,7 +64,7 @@ export const RegisterPage = () => {
       });
 
       if (res?.user?.isEmailVerified) {
-        toast.success('Account ready. Let us set up your studio.');
+        toast.success('Account created. Let us name your workspace.');
         navigate('/onboarding', { replace: true });
         return;
       }
@@ -95,7 +90,7 @@ export const RegisterPage = () => {
     setLoading(true);
     try {
       await verifyEmail({ email: email.trim(), otp: otp.trim() });
-      toast.success('Email verified. Welcome to TeamFlow.');
+      toast.success('Email confirmed. Welcome to TeamFlow.');
       navigate('/onboarding', { replace: true });
     } catch (err) {
       setError(err?.message || 'Invalid or expired verification code.');
@@ -111,97 +106,80 @@ export const RegisterPage = () => {
     try {
       await resendVerification({ email: email.trim() });
       setResendCooldown(60);
-      toast.success('A new verification code was emailed to you.');
+      toast.success('A new verification code was sent to your inbox.');
     } catch (err) {
-      setError(err?.message || 'Could not send another code yet.');
+      setError(err?.message || 'Could not resend code yet.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 mat-washi text-charcoal">
-      {/* Left Botanical Sakura-Forest Panel */}
-      <aside className="lg:col-span-5 mat-forest-lacquer text-cream p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-forest-950 relative overflow-hidden">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
-            <BrandMark size={36} variant="sakura" />
-            <span className="font-display font-bold text-2xl tracking-tight text-cream">
-              TeamFlow
-            </span>
-          </Link>
-          <CanopySealStamp size={80} label="NEW STUDIO" className="hidden sm:block text-cream" />
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-bone text-ink">
+      {/* Left Architectural Panel */}
+      <aside className="lg:col-span-5 bg-ink text-bone p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-400">
+        <Link to="/" className="flex items-center gap-3">
+          <BrandEmblem size={44} variant="light" />
+          <span className="font-display font-bold text-2xl tracking-tight text-bone">
+            TeamFlow
+          </span>
+        </Link>
+
+        <div className="my-10 space-y-6">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol-200 block">
+            Studio Onboarding
+          </span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-bone tracking-[-0.03em] leading-[1.06]">
+            Set up your first workspace in under two minutes.
+          </h2>
+          <div className="grid grid-cols-2 gap-3 pt-2 text-xs">
+            <div className="bg-ink-800 border border-stone-500/35 rounded-[10px] p-3.5 space-y-1">
+              <span className="font-mono text-[10.5px] text-petrol-200 block">01</span>
+              <span className="font-semibold text-bone block">Confirm your email</span>
+            </div>
+            <div className="bg-ink-800 border border-stone-500/35 rounded-[10px] p-3.5 space-y-1">
+              <span className="font-mono text-[10.5px] text-petrol-200 block">02</span>
+              <span className="font-semibold text-bone block">Invite teammates</span>
+            </div>
+          </div>
         </div>
 
-        <div className="my-10 max-w-sm mx-auto w-full">
-          <div className="shape-leaf border-2 border-cream/30 bg-forest-950/60 overflow-hidden aspect-[4/4.2]">
-            <BotanicalCanopyScene className="w-full h-full object-cover" />
-          </div>
-          <div className="-mt-8 mx-4 relative z-10 mat-sakura-petal border-2 border-forest-950 p-4 text-forest-900">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] font-bold">
-              Built For Teams
-            </p>
-            <p className="font-display font-bold text-lg mt-0.5 leading-snug">
-              Start organized in less than two minutes.
-            </p>
-          </div>
-        </div>
-
-        <div className="border-t border-cream/20 pt-5 flex items-center justify-between gap-4 text-xs">
-          <span className="font-editorial italic text-lg text-peach-200">
-            Projects, schedule, and team chat together
-          </span>
-          <span className="font-mono uppercase tracking-[0.14em] text-cream/70">
-            New Studio
-          </span>
-        </div>
+        <p className="border-t border-stone-500/30 pt-5 text-xs text-stone-400 font-mono">
+          Kanban boards, chat rooms, and shared schedules included.
+        </p>
       </aside>
 
       {/* Right Form Panel */}
       <main className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-12">
         <div className="w-full max-w-md mx-auto space-y-7">
-          <div className="flex items-center justify-between border-b border-forest-900/20 pb-4">
+          <div className="flex items-center justify-between border-b border-stone-300 pb-4">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-forest-700 hover:text-forest-900 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol hover:text-ink transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Home</span>
             </Link>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sakura-700 font-bold">
-              {step === 'form' ? '01 · Create Account' : '02 · Email Confirmation'}
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-500 font-medium">
+              {step === 'form' ? 'Step 01 · Create Account' : 'Step 02 · Confirm Email'}
             </span>
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <SakuraCrest size={18} />
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest-700 font-bold">
-                Studio Registration
-              </span>
-            </div>
-            <h1 className="font-display font-bold text-3xl sm:text-4xl text-forest-900 leading-tight">
-              {step === 'form' ? (
-                <>
-                  Open your <em className="font-editorial italic font-normal text-sakura-700">TeamFlow</em> account
-                </>
-              ) : (
-                <>
-                  Verify your <em className="font-editorial italic font-normal text-sakura-700">email address</em>
-                </>
-              )}
+            <h1 className="font-display font-bold text-3xl sm:text-4xl text-ink tracking-[-0.03em]">
+              {step === 'form' ? 'Create your account' : 'Verify your email address'}
             </h1>
             <p className="text-sm text-ink-600">
               {step === 'form'
-                ? 'Set up your personal profile first—you can name your studio workspace right after.'
-                : `Enter the 6-digit confirmation code sent to ${email}.`}
+                ? 'Start with your personal profile—you can configure your team workspace next.'
+                : `Enter the 6-digit verification code sent to ${email}.`}
             </p>
           </div>
 
           {error && (
             <div
               role="alert"
-              className="border-2 border-crimson bg-sakura-100 p-3.5 text-xs font-semibold text-crimson"
+              className="border border-vermilion/40 bg-vermilion-50 rounded-[8px] p-3.5 text-xs font-medium text-vermilion-800"
             >
               {error}
             </div>
@@ -243,7 +221,7 @@ export const RegisterPage = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      className="text-ink-500 hover:text-forest-900 p-1"
+                      className="text-ink-500 hover:text-ink p-1"
                       aria-label={showPassword ? 'Hide password' : 'Show password'}
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -259,20 +237,20 @@ export const RegisterPage = () => {
                       {[1, 2, 3, 4].map((idx) => (
                         <div
                           key={idx}
-                          className={`h-1.5 transition-colors ${
+                          className={`h-1.5 rounded-[3px] transition-colors ${
                             strength >= idx
                               ? strength <= 2
-                                ? 'bg-sakura-500'
+                                ? 'bg-vermilion'
                                 : strength === 3
-                                ? 'bg-peach-500'
-                                : 'bg-forest-800'
-                              : 'bg-cream-300'
+                                ? 'bg-ochre-500'
+                                : 'bg-petrol'
+                              : 'bg-stone-300'
                           }`}
                         />
                       ))}
                     </div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-ink-600">
-                      Strength: {strengthLabels[strength]}
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-500">
+                      Password strength: {strengthLabels[strength]}
                     </p>
                   </div>
                 )}
@@ -283,16 +261,16 @@ export const RegisterPage = () => {
                   type="checkbox"
                   checked={agreeTerms}
                   onChange={(e) => setAgreeTerms(e.target.checked)}
-                  className="w-4 h-4 mt-0.5 accent-forest-900 rounded-none border-forest-900"
+                  className="w-4 h-4 mt-0.5 accent-vermilion rounded-[4px] border-stone-400"
                 />
                 <span>
-                  I understand TeamFlow creates an isolated workspace for my studio team.
+                  I understand TeamFlow isolates workspace projects and data for invited team members.
                 </span>
               </label>
 
               <Button
                 type="submit"
-                variant="forest"
+                variant="primary"
                 size="lg"
                 fullWidth
                 isLoading={loading}
@@ -312,7 +290,7 @@ export const RegisterPage = () => {
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
                 placeholder="000000"
                 leadingIcon={<ShieldCheck className="w-4 h-4" />}
-                className="font-mono tracking-[0.28em] text-base font-bold"
+                className="font-mono tracking-[0.26em] text-base font-bold"
                 required
               />
 
@@ -320,7 +298,7 @@ export const RegisterPage = () => {
                 <button
                   type="button"
                   onClick={() => setStep('form')}
-                  className="font-bold text-ink-600 hover:text-forest-900"
+                  className="font-semibold text-ink-600 hover:text-ink"
                 >
                   Edit email details
                 </button>
@@ -328,28 +306,28 @@ export const RegisterPage = () => {
                   type="button"
                   disabled={resendCooldown > 0 || loading}
                   onClick={handleResend}
-                  className="font-bold text-sakura-700 hover:text-forest-900 disabled:text-ink-400"
+                  className="font-semibold text-petrol hover:text-ink disabled:text-ink-400"
                 >
-                  {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Send code again'}
+                  {resendCooldown > 0 ? `Resend in ${resendCooldown}s` : 'Send new code'}
                 </button>
               </div>
 
               <Button
                 type="submit"
-                variant="forest"
+                variant="primary"
                 size="lg"
                 fullWidth
                 isLoading={loading}
                 endIcon={<ArrowRight className="w-4 h-4" />}
               >
-                Confirm Email &amp; Continue
+                Confirm &amp; Continue
               </Button>
             </form>
           )}
 
-          <p className="text-xs text-ink-600 border-t border-forest-900/20 pt-5">
+          <p className="text-xs text-ink-600 border-t border-stone-300 pt-5">
             Already have an account?{' '}
-            <Link to="/login" className="font-bold text-forest-900 underline decoration-sakura-500 decoration-2 underline-offset-4 hover:text-sakura-700">
+            <Link to="/login" className="font-semibold text-vermilion hover:underline">
               Sign in here
             </Link>
           </p>

@@ -18,7 +18,6 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
   );
   const [isLoading, setIsLoading] = useState(false);
 
-  // Synchronize default selected project whenever modal opens or projects list updates
   useEffect(() => {
     if (isOpen) {
       const currentValid = projectId && projects.some((p) => (p._id || p.id) === projectId);
@@ -94,13 +93,13 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
       isOpen={isOpen}
       onClose={onClose}
       title="Create New Task"
-      description="Add an actionable ticket to your project workflow board."
+      description="Add an actionable work item to your selected project board."
       maxWidth="md"
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
         <Input
           label="Task Title"
-          placeholder="e.g. Implement heartbeat timeout event handler…"
+          placeholder="e.g. Finalize sprint handoff checklist…"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
@@ -146,13 +145,13 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
 
         <Textarea
           label="Description (Optional)"
-          placeholder="Add acceptance criteria, technical specifications, or notes…"
+          placeholder="Add acceptance notes, scope links, or deliverable reminders…"
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
 
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-paper-200">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-300">
           <Button variant="secondary" onClick={onClose} type="button">
             Cancel
           </Button>

@@ -16,7 +16,7 @@ TeamFlow is a collaborative workspace uniting Kanban project tracking, project-l
 
 ## Positioning
 
-A Botanical Brutalist SaaS studio fusing lush Forest architectural lacquer (`#163D32`, `#236B50`, `#748C65`, `#A8BFA5`) with tactile Cherry Blossom warmth (`#F2B8C6`, `#D98FA5`, `#F9E5E9`), Sunset Peach plaster (`#EFC3A4`), and Washi Cream (`#FAF3E7`) through colliding solid material planes, sculpted asymmetric silhouettes, monumental editorial serif type, and distraction-free human copy.
+A bold, studio-grade editorial SaaS workspace built on Warm Bone (`#F7F2EB`) and stepped mineral stone containers (`#F1EAE0`, `#EAE1D5`), paired with Crimson Vermilion (`#93000B`) primary actions, Petrol Teal (`#0F4C5C`) secondary signals, Obsidian Ink (`#141210`) contrast bands, an oversized geometric emblem, crisp `6px–12px` architectural corners, and `Syne` / `Instrument Sans` / `Spline Sans Mono` typography.
 
 ## Capabilities and Constraints
 

@@ -110,24 +110,20 @@ export const ProfileSettingsPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
-      {/* Peach-Blush Sculpted Header Banner */}
-      <div className="mat-peach-plaster border-2 border-forest-900 shape-leaf p-6 sm:p-7">
-        <h1 className="text-3xl md:text-4xl font-display font-bold text-forest-900 tracking-tight">
-          Profile{' '}
-          <span className="font-editorial italic font-normal text-sakura-800 text-[1.12em]">
-            Settings
-          </span>
+      {/* Stepped Warm Stone Header */}
+      <div className="bg-stone-100 border border-stone-400 rounded-[12px] p-6 sm:p-7 shadow-xs">
+        <h1 className="text-3xl md:text-4xl font-display font-bold text-ink tracking-[-0.03em]">
+          Profile Settings
         </h1>
-        <p className="text-sm text-forest-900/80 font-medium mt-1">
-          Update your identity, notification channels, and account credentials.
+        <p className="text-sm text-ink-600 font-medium mt-1">
+          Update your profile details, notification channels, and account credentials.
         </p>
       </div>
 
       <form onSubmit={handleSaveProfile} className="space-y-6">
-        {/* Avatar Section */}
-        <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 bg-forest-900 text-cream border-b-2 border-forest-950">
-            <h3 className="font-display font-bold text-sm text-sakura-200">
+        <Card padding="none" tone="bone" elevation="sm">
+          <div className="px-5 py-3.5 bg-ink text-bone border-b border-ink">
+            <h3 className="font-display font-bold text-sm text-bone">
               Avatar &amp; Visual Identity
             </h3>
           </div>
@@ -141,17 +137,16 @@ export const ProfileSettingsPage = () => {
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
               />
-              <p className="text-xs text-ink-400">
+              <p className="text-xs text-ink-500">
                 Supports direct PNG, JPG, or WebP asset URLs.
               </p>
             </div>
           </div>
         </Card>
 
-        {/* General Details */}
-        <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 mat-peach-plaster border-b border-forest-900/20">
-            <h3 className="font-display font-bold text-sm text-forest-900">
+        <Card padding="none" tone="bone" elevation="sm">
+          <div className="px-5 py-3.5 bg-stone-100 border-b border-stone-300">
+            <h3 className="font-display font-bold text-sm text-ink">
               Personal Details
             </h3>
           </div>
@@ -178,7 +173,7 @@ export const ProfileSettingsPage = () => {
               label="Role / Title"
               value={jobTitle}
               onChange={(e) => setJobTitle(e.target.value)}
-              placeholder="e.g. Senior Systems Architect"
+              placeholder="e.g. Staff Product Designer"
             />
 
             <Textarea
@@ -191,17 +186,16 @@ export const ProfileSettingsPage = () => {
           </div>
         </Card>
 
-        {/* Notification Preferences */}
-        <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 mat-moss-stone border-b border-forest-950/20 flex items-center gap-2">
-            <BellRing className="w-4 h-4 text-forest-950 stroke-[2.2]" />
-            <h3 className="font-display font-bold text-sm text-forest-950">
+        <Card padding="none" tone="bone" elevation="sm">
+          <div className="px-5 py-3.5 bg-petrol-100 border-b border-petrol/20 flex items-center gap-2">
+            <BellRing className="w-4 h-4 text-petrol stroke-[2]" />
+            <h3 className="font-display font-bold text-sm text-petrol-900">
               Notification Preferences
             </h3>
           </div>
 
-          <div className="divide-y divide-cream-300">
-            <div className="p-4 bg-cream-50">
+          <div className="divide-y divide-stone-300">
+            <div className="p-4 bg-stone-50">
               <Checkbox
                 checked={emailTaskAssigned}
                 onChange={(checked) => setEmailTaskAssigned(Boolean(checked))}
@@ -210,16 +204,16 @@ export const ProfileSettingsPage = () => {
               />
             </div>
 
-            <div className="p-4 bg-cream-50">
+            <div className="p-4 bg-stone-50">
               <Checkbox
                 checked={emailComments}
                 onChange={(checked) => setEmailComments(Boolean(checked))}
                 label="Discussion & Comment Updates"
-                description="Receive alerts when comments are posted on subscribed tickets."
+                description="Receive alerts when comments are posted on subscribed cards."
               />
             </div>
 
-            <div className="p-4 bg-cream-50">
+            <div className="p-4 bg-stone-50">
               <Checkbox
                 checked={emailDueSoon}
                 onChange={(checked) => setEmailDueSoon(Boolean(checked))}
@@ -228,7 +222,7 @@ export const ProfileSettingsPage = () => {
               />
             </div>
 
-            <div className="p-4 bg-cream-50">
+            <div className="p-4 bg-stone-50">
               <Checkbox
                 checked={inAppNotifications}
                 onChange={(checked) => setInAppNotifications(Boolean(checked))}
@@ -238,7 +232,7 @@ export const ProfileSettingsPage = () => {
             </div>
           </div>
 
-          <div className="px-5 py-3.5 border-t border-cream-300 bg-cream-200/75 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-stone-300 bg-stone-100 flex justify-end">
             <Button
               type="submit"
               variant="primary"
@@ -252,12 +246,11 @@ export const ProfileSettingsPage = () => {
         </Card>
       </form>
 
-      {/* Security Credentials Section */}
       <form onSubmit={handleUpdatePassword}>
-        <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 mat-sakura-petal border-b border-forest-900/20 flex items-center gap-2">
-            <Lock className="w-4 h-4 text-forest-900 stroke-[2.2]" />
-            <h3 className="font-display font-bold text-sm text-forest-900">
+        <Card padding="none" tone="bone" elevation="sm">
+          <div className="px-5 py-3.5 bg-stone-100 border-b border-stone-300 flex items-center gap-2">
+            <Lock className="w-4 h-4 text-vermilion stroke-[2]" />
+            <h3 className="font-display font-bold text-sm text-ink">
               Change Password
             </h3>
           </div>
@@ -282,7 +275,7 @@ export const ProfileSettingsPage = () => {
             />
           </div>
 
-          <div className="px-5 py-3.5 border-t border-cream-300 bg-cream-200/75 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-stone-300 bg-stone-100 flex justify-end">
             <Button
               type="submit"
               variant="secondary"

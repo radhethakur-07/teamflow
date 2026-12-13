@@ -12,6 +12,11 @@
         "rule": "overused-font",
         "value": "plus jakarta sans",
         "createdAt": "2026-12-13T14:43:18.507Z"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-13T17:23:56.160Z"
       }
     ]
   }

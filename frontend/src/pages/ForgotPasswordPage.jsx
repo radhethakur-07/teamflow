@@ -5,17 +5,13 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import Button from '../components/common/Button.jsx';
 import Input from '../components/common/Input.jsx';
-import {
-  BrandMark,
-  SakuraCrest,
-  BotanicalCanopyScene,
-} from '../components/common/BotanicalMotifs.jsx';
+import { BrandEmblem } from '../components/common/BrandEmblem.jsx';
 
 export const ForgotPasswordPage = () => {
   const { forgotPassword, resetPassword } = useAuth();
   const toast = useToast();
 
-  const [step, setStep] = useState('request'); // 'request' | 'reset' | 'completed'
+  const [step, setStep] = useState('request');
   const [email, setEmail] = useState('');
   const [otp, setOtp] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -37,9 +33,9 @@ export const ForgotPasswordPage = () => {
     try {
       await forgotPassword({ email: email.trim() });
       setStep('reset');
-      toast.success('If this email is registered, we have sent a recovery code.');
+      toast.success('If this email is registered, a recovery code has been sent.');
     } catch (err) {
-      setError(err?.message || 'Unable to process recovery request.');
+      setError(err?.message || 'Unable to send recovery code.');
     } finally {
       setLoading(false);
     }
@@ -69,7 +65,7 @@ export const ForgotPasswordPage = () => {
         newPassword,
       });
       setStep('completed');
-      toast.success('Your password has been updated.');
+      toast.success('Password updated successfully.');
     } catch (err) {
       setError(err?.message || 'Invalid recovery code or expired request.');
     } finally {
@@ -78,47 +74,43 @@ export const ForgotPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 mat-washi text-charcoal">
-      {/* Left Botanical Recovery Sanctuary */}
-      <aside className="lg:col-span-5 mat-forest-lacquer text-cream p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-forest-950 relative overflow-hidden">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-bone text-ink">
+      <aside className="lg:col-span-5 bg-ink text-bone p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-400">
         <Link to="/" className="flex items-center gap-3">
-          <BrandMark size={36} variant="sakura" />
-          <span className="font-display font-bold text-2xl tracking-tight text-cream">
+          <BrandEmblem size={44} variant="light" />
+          <span className="font-display font-bold text-2xl tracking-tight text-bone">
             TeamFlow
           </span>
         </Link>
 
-        <div className="my-10 max-w-sm mx-auto w-full">
-          <div className="shape-chamfer border-2 border-cream/30 bg-forest-950/60 overflow-hidden aspect-[4/4]">
-            <BotanicalCanopyScene className="w-full h-full object-cover" />
-          </div>
-          <div className="-mt-8 mx-4 relative z-10 mat-moss-stone border-2 border-forest-950 p-4 text-ink-900">
-            <p className="font-mono text-[10px] uppercase tracking-[0.16em] font-bold">
-              Account Recovery
-            </p>
-            <p className="font-display font-bold text-lg mt-0.5 leading-snug">
-              Regain safe access in just two quick steps.
-            </p>
-          </div>
+        <div className="my-10 space-y-5">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-petrol-200 block">
+            Account Recovery
+          </span>
+          <h2 className="font-display font-bold text-3xl sm:text-4xl text-bone tracking-[-0.03em] leading-[1.06]">
+            Restore safe workspace access in two verified steps.
+          </h2>
+          <p className="text-sm text-stone-300 leading-relaxed max-w-sm">
+            Single-use codes expire automatically so your workspace credentials stay protected.
+          </p>
         </div>
 
-        <p className="font-editorial italic text-lg text-sakura-200 border-t border-cream/20 pt-5">
-          Single-use recovery codes protect your workspace.
+        <p className="border-t border-stone-500/30 pt-5 text-xs text-stone-400 font-mono">
+          Need help? Contact your workspace owner.
         </p>
       </aside>
 
-      {/* Right Form Area */}
       <main className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-12">
         <div className="w-full max-w-md mx-auto space-y-7">
-          <div className="flex items-center justify-between border-b border-forest-900/20 pb-4">
+          <div className="flex items-center justify-between border-b border-stone-300 pb-4">
             <Link
               to="/login"
-              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-forest-700 hover:text-forest-900 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-petrol hover:text-ink transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Back to Sign In</span>
             </Link>
-            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sakura-700 font-bold">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-500 font-medium">
               {step === 'request'
                 ? '01 · Send Code'
                 : step === 'reset'
@@ -128,43 +120,25 @@ export const ForgotPasswordPage = () => {
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <SakuraCrest size={18} />
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest-700 font-bold">
-                Password Recovery
-              </span>
-            </div>
-            <h1 className="font-display font-bold text-3xl sm:text-4xl text-forest-900 leading-tight">
-              {step === 'request' && (
-                <>
-                  Reset your <em className="font-editorial italic font-normal text-sakura-700">password</em>
-                </>
-              )}
-              {step === 'reset' && (
-                <>
-                  Choose a <em className="font-editorial italic font-normal text-sakura-700">new password</em>
-                </>
-              )}
-              {step === 'completed' && (
-                <>
-                  Password <em className="font-editorial italic font-normal text-sakura-700">updated</em>
-                </>
-              )}
+            <h1 className="font-display font-bold text-3xl sm:text-4xl text-ink tracking-[-0.03em]">
+              {step === 'request' && 'Reset your password'}
+              {step === 'reset' && 'Choose a new password'}
+              {step === 'completed' && 'Password updated'}
             </h1>
             <p className="text-sm text-ink-600">
               {step === 'request' &&
-                'We will send a single-use 6-digit code to your inbox so you can choose a new password.'}
+                'We will email a single-use 6-digit recovery code so you can choose a new password.'}
               {step === 'reset' &&
                 `Enter the 6-digit code sent to ${email} and confirm your new password below.`}
               {step === 'completed' &&
-                'Your password has been changed cleanly. You may sign in with it immediately.'}
+                'Your password has been saved cleanly. You can sign in right away.'}
             </p>
           </div>
 
           {error && (
             <div
               role="alert"
-              className="border-2 border-crimson bg-sakura-100 p-3.5 text-xs font-semibold text-crimson"
+              className="border border-vermilion/40 bg-vermilion-50 rounded-[8px] p-3.5 text-xs font-medium text-vermilion-800"
             >
               {error}
             </div>
@@ -183,7 +157,7 @@ export const ForgotPasswordPage = () => {
               />
               <Button
                 type="submit"
-                variant="forest"
+                variant="primary"
                 size="lg"
                 fullWidth
                 isLoading={loading}
@@ -220,7 +194,7 @@ export const ForgotPasswordPage = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
-                    className="text-ink-500 hover:text-forest-900 p-1"
+                    className="text-ink-500 hover:text-ink p-1"
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -240,7 +214,7 @@ export const ForgotPasswordPage = () => {
                   <button
                     type="button"
                     onClick={() => setShowConfirmPassword((prev) => !prev)}
-                    className="text-ink-500 hover:text-forest-900 p-1"
+                    className="text-ink-500 hover:text-ink p-1"
                     aria-label={showConfirmPassword ? 'Hide confirmation password' : 'Show confirmation password'}
                   >
                     {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -251,7 +225,7 @@ export const ForgotPasswordPage = () => {
 
               <Button
                 type="submit"
-                variant="forest"
+                variant="primary"
                 size="lg"
                 fullWidth
                 isLoading={loading}
@@ -263,17 +237,17 @@ export const ForgotPasswordPage = () => {
           )}
 
           {step === 'completed' && (
-            <div className="border-2 border-forest-900 mat-sakura-petal p-6 space-y-5">
-              <div className="flex items-center gap-3 text-forest-900">
+            <div className="border border-petrol/30 bg-petrol-100 rounded-[12px] p-6 space-y-5">
+              <div className="flex items-center gap-3 text-petrol-900">
                 <CheckCircle2 className="w-6 h-6 shrink-0" aria-hidden="true" />
                 <p className="font-display font-bold text-lg">
-                  Ready to return to your studio
+                  Ready to return to TeamFlow
                 </p>
               </div>
               <Button
                 as={Link}
                 to="/login"
-                variant="forest"
+                variant="primary"
                 size="lg"
                 fullWidth
                 endIcon={<ArrowRight className="w-4 h-4" />}

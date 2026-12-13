@@ -36,7 +36,7 @@ export const Dropdown = ({
       {isOpen && (
         <div
           className={cn(
-            'absolute z-50 mt-1.5 min-w-[215px] bg-cream-50 p-1.5 border-[1.5px] border-forest-900 rounded-[2px] shadow-elevated focus:outline-none',
+            'absolute z-50 mt-1.5 min-w-[215px] bg-stone-50 p-1.5 border border-stone-400 rounded-[10px] shadow-elevated focus:outline-none',
             alignments[align] || alignments.right,
             className
           )}
@@ -61,10 +61,10 @@ export const DropdownItem = ({
       type="button"
       onClick={onClick}
       className={cn(
-        'w-full flex items-center gap-2.5 px-3 py-2 rounded-[2px] text-xs font-semibold transition-colors duration-150 ease-botanical text-left focus-visible:outline-none',
+        'w-full flex items-center gap-2.5 px-3 py-2 rounded-[6px] text-xs font-medium transition-colors duration-150 ease-studio text-left focus-visible:outline-none',
         danger
-          ? 'text-crimson-600 hover:bg-crimson-50'
-          : 'text-ink-700 hover:text-forest-900 hover:bg-sakura-100',
+          ? 'text-vermilion hover:bg-vermilion-50'
+          : 'text-ink-700 hover:text-ink hover:bg-stone-200/80',
         className
       )}
     >

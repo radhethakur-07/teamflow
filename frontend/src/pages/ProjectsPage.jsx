@@ -22,7 +22,7 @@ export const ProjectsPage = () => {
   const [description, setDescription] = useState('');
   const [coverImage, setCoverImage] = useState('');
   const [dueDate, setDueDate] = useState('');
-  const [color, setColor] = useState('#163D32');
+  const [color, setColor] = useState('#0F4C5C');
   const [teamId, setTeamId] = useState('');
 
   const filteredProjects = projects.filter((p) => {
@@ -65,31 +65,28 @@ export const ProjectsPage = () => {
   };
 
   const projectColorOptions = [
-    { label: 'Deep Forest', color: '#163D32' },
-    { label: 'Emerald Leaf', color: '#236B50' },
-    { label: 'Sakura Rose', color: '#D98FA5' },
-    { label: 'Moss Sage', color: '#748C65' },
-    { label: 'Warm Bark', color: '#8A5312' },
+    { label: 'Petrol Teal', color: '#0F4C5C' },
+    { label: 'Crimson Vermilion', color: '#93000B' },
+    { label: 'Obsidian Ink', color: '#141210' },
+    { label: 'Deep Moss', color: '#2E5B42' },
+    { label: 'Warm Ochre', color: '#A46D0E' },
   ];
 
   return (
     <div className="space-y-6 text-left">
-      {/* Canopy Header Slab */}
-      <div className="relative overflow-hidden mat-forest-lacquer text-cream rounded-none p-6 sm:p-8 border-2 border-forest-950 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* Stepped Stone Header Slab */}
+      <div className="bg-stone-100 border border-stone-400 rounded-[12px] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 shadow-xs">
         <div>
-          <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
-            Projects{' '}
-            <span className="font-editorial italic font-normal text-sakura-200 text-[1.12em]">
-              Directory
-            </span>
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-ink tracking-[-0.03em]">
+            Projects Directory
           </h1>
-          <p className="text-sm text-peach-100/90 mt-1.5 font-medium">
+          <p className="text-sm text-ink-600 mt-1.5 font-medium">
             Manage studio initiatives, Kanban pipelines, and delivery milestones.
           </p>
         </div>
 
         <Button
-          variant="sakura"
+          variant="primary"
           size="sm"
           leftIcon={Plus}
           onClick={() => setIsModalOpen(true)}
@@ -99,7 +96,7 @@ export const ProjectsPage = () => {
       </div>
 
       {/* Control Bar: Filter Tabs & Search */}
-      <div className="p-3 bg-cream-50 border-[1.5px] border-forest-900 rounded-none flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-3 bg-stone-50 border border-stone-300 rounded-[10px] flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <Tabs
           activeTab={activeTab}
           onChange={setActiveTab}
@@ -206,20 +203,20 @@ export const ProjectsPage = () => {
                     type="button"
                     onClick={() => setColor(opt.color)}
                     aria-label={opt.label}
-                    className={`w-8 h-8 rounded-none border-[1.5px] border-forest-900 flex items-center justify-center transition-[transform,opacity] ${
-                      isSelected ? 'ring-2 ring-offset-2 ring-forest-900 scale-105' : 'opacity-85 hover:opacity-100'
+                    className={`w-8 h-8 rounded-[6px] border border-stone-400 flex items-center justify-center transition-[transform,opacity] ${
+                      isSelected ? 'ring-2 ring-offset-2 ring-petrol scale-105' : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{ backgroundColor: opt.color }}
                     title={opt.label}
                   >
-                    {isSelected && <Check className="w-4 h-4 text-white stroke-[2.5]" />}
+                    {isSelected && <Check className="w-4 h-4 text-bone stroke-[2.5]" />}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-paper-200">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-stone-300">
             <Button
               type="button"
               variant="secondary"

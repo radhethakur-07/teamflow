@@ -7,9 +7,12 @@ export const Input = React.forwardRef(
       label,
       error,
       helperText,
-      leftIcon: LeftIcon,
-      rightIcon: RightIcon,
+      leftIcon: LeftIconProp,
+      leadingIcon,
+      rightIcon: RightIconProp,
+      trailingIcon,
       rightElement,
+      trailingElement,
       onRightIconClick,
       className = '',
       id,
@@ -21,22 +24,35 @@ export const Input = React.forwardRef(
   ) => {
     const generatedId = useId();
     const inputId = id || props.name || generatedId;
+    const LeftIcon = LeftIconProp;
+    const RightIcon = RightIconProp;
+    const startAdornment = LeftIcon ? (
+      <LeftIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+    ) : (
+      leadingIcon
+    );
+    const endAdornment = rightElement || trailingElement;
+    const endIconEl = RightIcon ? (
+      <RightIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+    ) : (
+      trailingIcon
+    );
 
     return (
       <div className="w-full space-y-1.5 text-left">
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-sans font-semibold text-charcoal-800"
+            className="block text-xs font-sans font-semibold text-ink-700"
           >
             {label}
           </label>
         )}
 
         <div className="relative">
-          {LeftIcon && (
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-400 z-10">
-              <LeftIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+          {startAdornment && (
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-500 z-10">
+              {startAdornment}
             </div>
           )}
 
@@ -46,38 +62,38 @@ export const Input = React.forwardRef(
             type={type}
             disabled={disabled}
             className={cn(
-              'w-full rounded-[2px] bg-cream-50 text-charcoal border-[1.5px] py-2.5 text-sm transition-colors duration-150 ease-botanical placeholder:text-ink-400 focus:bg-cream focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed',
-              LeftIcon ? 'pl-10' : 'pl-3.5',
-              RightIcon || rightElement ? 'pr-10' : 'pr-3.5',
+              'w-full rounded-[8px] bg-stone-50 text-ink border py-2.5 text-sm transition-colors duration-150 ease-studio placeholder:text-ink-400 focus:bg-bone focus:outline-none disabled:bg-stone-200 disabled:text-ink-500 disabled:cursor-not-allowed',
+              startAdornment ? 'pl-10' : 'pl-3.5',
+              endAdornment || endIconEl ? 'pr-10' : 'pr-3.5',
               error
-                ? 'border-crimson-600 focus:ring-2 focus:ring-crimson-500/25'
-                : 'border-forest-900/35 hover:border-forest-900 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/80',
+                ? 'border-vermilion focus:ring-2 focus:ring-vermilion/20'
+                : 'border-stone-400 hover:border-ink-600 focus:border-petrol focus:ring-2 focus:ring-petrol/15',
               className
             )}
             {...props}
           />
 
-          {rightElement ? (
+          {endAdornment ? (
             <div className="absolute inset-y-0 right-0 pr-3 flex items-center z-10">
-              {rightElement}
+              {endAdornment}
             </div>
-          ) : RightIcon ? (
+          ) : endIconEl ? (
             <div
               className={cn(
-                'absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink-400 z-10',
+                'absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink-500 z-10',
                 onRightIconClick
-                  ? 'cursor-pointer hover:text-forest-900 transition-colors'
+                  ? 'cursor-pointer hover:text-ink transition-colors'
                   : 'pointer-events-none'
               )}
               onClick={onRightIconClick}
             >
-              <RightIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
+              {endIconEl}
             </div>
           ) : null}
         </div>
 
         {error ? (
-          <p className="text-xs font-medium text-crimson-600">{error}</p>
+          <p className="text-xs font-medium text-vermilion">{error}</p>
         ) : helperText ? (
           <p className="text-xs text-ink-500">{helperText}</p>
         ) : null}

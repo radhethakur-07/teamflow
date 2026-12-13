@@ -14,7 +14,7 @@ export const Breadcrumbs = ({ items = [], className = '' }) => {
     >
       <Link
         to="/dashboard"
-        className="hover:text-forest-900 transition-colors focus-visible:outline-none flex items-center p-1.5 rounded-lg hover:bg-forest-100/70"
+        className="hover:text-ink transition-colors focus-visible:outline-none flex items-center p-1.5 rounded-[6px] hover:bg-stone-200"
         aria-label="Dashboard"
       >
         <Home className="w-3.5 h-3.5 stroke-[1.85]" aria-hidden="true" />
@@ -27,13 +27,13 @@ export const Breadcrumbs = ({ items = [], className = '' }) => {
           <React.Fragment key={index}>
             <ChevronRight className="w-3.5 h-3.5 text-ink-400" aria-hidden="true" />
             {isLast || !item.to ? (
-              <span className="font-semibold text-forest-900 truncate max-w-[220px]">
+              <span className="font-semibold text-ink truncate max-w-[220px]">
                 {item.label}
               </span>
             ) : (
               <Link
                 to={item.to}
-                className="hover:text-forest-900 transition-colors truncate max-w-[160px]"
+                className="hover:text-ink transition-colors truncate max-w-[160px]"
               >
                 {item.label}
               </Link>

@@ -42,27 +42,23 @@ export const WorkspaceSettingsPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
-      {/* Canopy Workspace Header Slab */}
-      <div className="mat-forest-lacquer text-cream rounded-none p-6 sm:p-7 border-2 border-forest-950">
-        <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
-          Workspace{' '}
-          <span className="font-editorial italic font-normal text-sakura-200 text-[1.12em]">
-            Settings
-          </span>
+      {/* Stepped Warm Stone Header */}
+      <div className="bg-stone-100 border border-stone-400 rounded-[12px] p-6 sm:p-7 shadow-xs">
+        <h1 className="text-3xl md:text-4xl font-display font-bold text-ink tracking-[-0.03em]">
+          Workspace Settings
         </h1>
-        <p className="text-sm text-peach-100/90 font-medium mt-1">
+        <p className="text-sm text-ink-600 font-medium mt-1">
           Manage identity and plan allocation for {workspace?.name || 'your workspace'}.
         </p>
       </div>
 
       <form onSubmit={handleSaveSettings} className="space-y-6">
-        {/* General Settings */}
-        <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 mat-peach-plaster border-b border-forest-900/20 flex items-center justify-between">
-            <h3 className="font-display font-bold text-sm text-forest-900">
+        <Card padding="none" tone="bone" elevation="sm">
+          <div className="px-5 py-3.5 bg-stone-100 border-b border-stone-300 flex items-center justify-between">
+            <h3 className="font-display font-bold text-sm text-ink">
               General Settings
             </h3>
-            <Badge variant="sakura" size="sm">
+            <Badge variant="petrol" size="sm">
               Owner Tier
             </Badge>
           </div>
@@ -72,7 +68,7 @@ export const WorkspaceSettingsPage = () => {
               label="Workspace Name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Acme Studio"
+              placeholder="e.g. Product Systems Studio"
               required
             />
 
@@ -87,12 +83,12 @@ export const WorkspaceSettingsPage = () => {
               label="Workspace Purpose"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe your organization scope or mission..."
+              placeholder="Describe your team scope or focus..."
               rows={3}
             />
           </div>
 
-          <div className="px-5 py-3.5 border-t border-cream-300 bg-cream-200/75 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-stone-300 bg-stone-100 flex justify-end">
             <Button
               type="submit"
               variant="primary"
@@ -105,16 +101,16 @@ export const WorkspaceSettingsPage = () => {
           </div>
         </Card>
 
-        {/* Subscription & Tier — Lush Forest Plan Banner Card */}
-        <Card padding="none" tone="forest" elevation="lg">
-          <div className="px-5 py-3.5 border-b border-sakura-200/20 flex items-center justify-between">
+        {/* Subscription & Tier — Deep Obsidian Plan Card */}
+        <Card padding="none" tone="dark" elevation="md">
+          <div className="px-5 py-3.5 border-b border-stone-500/30 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-sakura-200 stroke-[2]" />
-              <h3 className="font-display font-bold text-sm text-cream">
+              <CreditCard className="w-4 h-4 text-petrol-200 stroke-[2]" />
+              <h3 className="font-display font-bold text-sm text-bone">
                 Plan &amp; Allocation
               </h3>
             </div>
-            <Badge variant="peach" size="sm">
+            <Badge variant="petrol" size="sm">
               Active
             </Badge>
           </div>
@@ -122,19 +118,19 @@ export const WorkspaceSettingsPage = () => {
           <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
-                <span className="font-display font-bold capitalize text-xl text-sakura-200">
+                <span className="font-display font-bold capitalize text-xl text-bone">
                   {workspace?.plan || 'Starter'} Tier
                 </span>
-                <span className="text-xs text-peach-100/90">
+                <span className="text-xs text-stone-300">
                   &bull; Unlimited boards
                 </span>
               </div>
-              <p className="text-xs text-cream/85">
-                Active seats: <strong className="text-sakura-200 font-mono">{members.length}</strong> members
+              <p className="text-xs text-stone-300">
+                Active seats: <strong className="text-petrol-200 font-mono">{members.length}</strong> members
               </p>
             </div>
 
-            <Button variant="sakura" size="sm">
+            <Button variant="primary" size="sm">
               Manage Billing
             </Button>
           </div>
