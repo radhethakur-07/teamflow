@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '../../utils/cn.js';
 
@@ -7,8 +8,10 @@ export const Drawer = ({
   onClose,
   title,
   subtitle,
+  description,
   children,
-  width = 'md',
+  width,
+  size = 'md',
   footer,
 }) => {
   useEffect(() => {
@@ -29,55 +32,58 @@ export const Drawer = ({
     lg: 'max-w-2xl',
   };
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
-      {/* Backdrop */}
+  const resolvedWidth = widths[width || size] || widths.md;
+  const resolvedSubtitle = subtitle || description;
+
+  const drawerContent = (
+    <div className="fixed inset-0 z-[9998] overflow-hidden">
+      {/* Opaque Scrim */}
       <div
-        className="fixed inset-0 bg-warm-900/40 backdrop-blur-[2px] transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-ink/75"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="fixed inset-y-0 right-0 flex pl-10 max-w-full">
+      <div className="fixed inset-y-0 right-0 flex pl-8 max-w-full">
         <div
           className={cn(
-            "w-screen bg-white shadow-warm-lg flex flex-col border-l border-warm-200 animate-in slide-in-from-right duration-250",
-            widths[width]
+            'w-screen bg-white flex flex-col border-l-2 border-ink shadow-[-6px_0px_0px_0px_#111111]',
+            resolvedWidth
           )}
           role="dialog"
           aria-modal="true"
         >
           {/* Header */}
-          <div className="p-5 border-b border-warm-200 flex items-start justify-between gap-4">
-            <div>
+          <div className="px-6 py-4 bg-paper-100 border-b-2 border-ink flex items-start justify-between gap-4">
+            <div className="text-left">
               {title && (
-                <h3 className="text-lg font-heading font-bold text-warm-900">
+                <h3 className="text-lg font-display uppercase tracking-tight text-ink">
                   {title}
                 </h3>
               )}
-              {subtitle && (
-                <p className="text-xs text-warm-500 mt-0.5">{subtitle}</p>
+              {resolvedSubtitle && (
+                <p className="text-xs font-mono text-ink-600 mt-1">{resolvedSubtitle}</p>
               )}
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="text-warm-400 hover:text-warm-700 transition-colors p-1.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-warm-300"
+              className="bg-white border-2 border-ink text-ink hover:bg-signal p-1.5 shadow-brutal-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-none"
               aria-label="Close drawer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 stroke-[2.5]" />
             </button>
           </div>
 
           {/* Body */}
-          <div className="flex-1 overflow-y-auto p-6 space-y-6">
+          <div className="flex-1 overflow-y-auto p-6 space-y-6 text-left">
             {children}
           </div>
 
           {/* Footer */}
           {footer && (
-            <div className="p-4 border-t border-warm-200 bg-warm-50/50">
+            <div className="p-4 border-t-2 border-ink bg-paper-100">
               {footer}
             </div>
           )}
@@ -85,6 +91,10 @@ export const Drawer = ({
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined'
+    ? createPortal(drawerContent, document.body)
+    : drawerContent;
 };
 
 export default Drawer;

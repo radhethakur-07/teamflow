@@ -15,19 +15,26 @@ export const Button = ({
   onClick,
   ...props
 }) => {
-  const baseStyles = "inline-flex items-center justify-center font-medium transition-all duration-150 rounded-lg focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.98]";
+  const baseStyles =
+    'inline-flex items-center justify-center font-heading font-bold uppercase tracking-wider border-2 border-ink transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50 disabled:opacity-50 disabled:cursor-not-allowed select-none';
 
   const variants = {
-    primary: "bg-terracotta-500 hover:bg-terracotta-600 text-white shadow-warm-sm focus:ring-terracotta-500 focus:ring-offset-warm-50",
-    secondary: "bg-white hover:bg-warm-100 text-warm-900 border border-warm-300 shadow-warm-sm focus:ring-warm-400 focus:ring-offset-warm-50",
-    ghost: "bg-transparent hover:bg-warm-100 text-warm-700 hover:text-warm-900 focus:ring-warm-300",
-    danger: "bg-red-600 hover:bg-red-700 text-white shadow-warm-sm focus:ring-red-500",
+    primary:
+      'bg-signal hover:bg-signal-600 text-ink shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+    secondary:
+      'bg-white hover:bg-paper-100 text-ink shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+    ink:
+      'bg-ink hover:bg-ink-800 text-white shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+    ghost:
+      'bg-transparent border-transparent hover:border-ink hover:bg-paper-100 text-ink active:translate-x-[1px] active:translate-y-[1px]',
+    danger:
+      'bg-crimson-500 hover:bg-crimson-600 text-white shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
   };
 
   const sizes = {
-    sm: "text-xs px-3 py-1.5 gap-1.5",
-    md: "text-sm px-4 py-2 gap-2",
-    lg: "text-base px-5 py-2.5 gap-2.5",
+    sm: 'text-[11px] px-3 py-1.5 gap-1.5',
+    md: 'text-xs px-4 py-2.5 gap-2',
+    lg: 'text-sm px-6 py-3 gap-2.5',
   };
 
   return (
@@ -35,17 +42,17 @@ export const Button = ({
       type={type}
       disabled={disabled || isLoading}
       onClick={onClick}
-      className={cn(baseStyles, variants[variant], sizes[size], className)}
+      className={cn(baseStyles, variants[variant] || variants.primary, sizes[size], className)}
       {...props}
     >
       {isLoading ? (
-        <Loader2 className="w-4 h-4 animate-spin text-current" />
+        <Loader2 className="w-4 h-4 animate-spin text-current stroke-[2.5]" />
       ) : LeftIcon ? (
-        <LeftIcon className="w-4 h-4 text-current" />
+        <LeftIcon className="w-4 h-4 text-current stroke-[2.25]" />
       ) : null}
       <span>{children}</span>
       {!isLoading && RightIcon ? (
-        <RightIcon className="w-4 h-4 text-current" />
+        <RightIcon className="w-4 h-4 text-current stroke-[2.25]" />
       ) : null}
     </button>
   );

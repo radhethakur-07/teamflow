@@ -8,19 +8,17 @@ export const ProtectedRoute = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-warm-50 flex flex-col items-center justify-center p-4">
-        <div className="text-center space-y-4">
-          <div className="relative inline-block">
-            <div className="w-12 h-12 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center font-heading font-extrabold text-xl shadow-warm-md animate-pulse">
-              TF
-            </div>
+      <div className="min-h-screen bg-paper-50 flex flex-col items-center justify-center p-4">
+        <div className="bg-white border-2 border-ink shadow-brutal-md p-6 text-center space-y-4 max-w-xs w-full">
+          <div className="w-12 h-12 bg-signal border-2 border-ink shadow-brutal-xs text-ink flex items-center justify-center font-display text-xl mx-auto">
+            TF
           </div>
           <div className="space-y-1">
-            <h3 className="font-heading font-bold text-base text-warm-900">
-              Loading TeamFlow...
+            <h3 className="font-display text-sm uppercase tracking-wide text-ink">
+              Loading Workspace...
             </h3>
-            <p className="text-xs text-warm-500">
-              Validating session and syncing workspace permissions
+            <p className="text-[11px] font-mono text-ink-500">
+              Validating session & syncing RBAC
             </p>
           </div>
         </div>

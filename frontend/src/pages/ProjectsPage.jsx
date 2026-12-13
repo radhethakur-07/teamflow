@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Search, FolderKanban, Filter } from 'lucide-react';
+import { Plus, Search, FolderKanban, Check } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import ProjectCard from '../components/domain/ProjectCard.jsx';
 import Button from '../components/common/Button.jsx';
@@ -11,7 +11,7 @@ import Textarea from '../components/common/Textarea.jsx';
 import EmptyState from '../components/common/EmptyState.jsx';
 
 export const ProjectsPage = () => {
-  const { projects, addProject, teams, members } = useApp();
+  const { projects, addProject, teams } = useApp();
   const [search, setSearch] = useState('');
   const [activeTab, setActiveTab] = useState('all');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -22,7 +22,7 @@ export const ProjectsPage = () => {
   const [description, setDescription] = useState('');
   const [coverImage, setCoverImage] = useState('');
   const [dueDate, setDueDate] = useState('');
-  const [color, setColor] = useState('#E98269');
+  const [color, setColor] = useState('#FF4D00');
   const [teamId, setTeamId] = useState('');
 
   const filteredProjects = projects.filter((p) => {
@@ -65,23 +65,23 @@ export const ProjectsPage = () => {
   };
 
   const projectColorOptions = [
-    { label: 'Terracotta', color: '#E98269' },
-    { label: 'Sage', color: '#91A88C' },
-    { label: 'Mustard', color: '#E9C995' },
-    { label: 'Lavender', color: '#C9B8D9' },
-    { label: 'Charcoal', color: '#554B43' },
+    { label: 'Signal Vermilion', color: '#FF4D00' },
+    { label: 'Forest Signal', color: '#147D52' },
+    { label: 'Drafting Ochre', color: '#F5B700' },
+    { label: 'Blueprint Cobalt', color: '#0047AB' },
+    { label: 'Jet Ink', color: '#111111' },
   ];
 
   return (
     <div className="space-y-6 text-left">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b-2 border-ink">
         <div>
-          <h1 className="text-2xl font-heading font-extrabold text-warm-900 tracking-tight">
-            Projects
+          <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
+            Projects Directory
           </h1>
-          <p className="text-xs text-warm-500">
-            Manage your team's initiatives, sprint cycles, and client deliverables.
+          <p className="text-xs font-mono font-medium text-ink-600 mt-1">
+            Workspace initiatives, active boards, and delivery targets.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ export const ProjectsPage = () => {
       </div>
 
       {/* Control Bar: Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-warm-200 pb-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <Tabs
           activeTab={activeTab}
           onChange={setActiveTab}
@@ -108,10 +108,10 @@ export const ProjectsPage = () => {
           ]}
         />
 
-        <div className="w-full sm:w-64">
+        <div className="w-full md:w-72">
           <Input
             leftIcon={Search}
-            placeholder="Search projects..."
+            placeholder="Filter projects..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -119,7 +119,7 @@ export const ProjectsPage = () => {
       </div>
 
       {/* Projects Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProjects.map((project) => (
           <ProjectCard key={project._id || project.id} project={project} />
         ))}
@@ -128,8 +128,8 @@ export const ProjectsPage = () => {
       {filteredProjects.length === 0 && (
         <EmptyState
           icon={FolderKanban}
-          title="No projects found"
-          description="Create your first team project to start organizing tasks, boards, and deliverables."
+          title="No projects matched"
+          description="Provision your first workspace project to track tasks, milestones, and deliverables."
           actionLabel="Create Project"
           onAction={() => setIsModalOpen(true)}
         />
@@ -140,13 +140,13 @@ export const ProjectsPage = () => {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         title="Create New Project"
-        description="Set up a workspace project with its own board, tasks, and deadlines."
+        description="Initialize a workspace project with its own Kanban pipeline and deadline."
         maxWidth="md"
       >
         <form onSubmit={handleCreateProject} className="space-y-4">
           <Input
             label="Project Name"
-            placeholder="e.g. Design System 2.0"
+            placeholder="e.g. Core API v2 Migration"
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
@@ -155,13 +155,13 @@ export const ProjectsPage = () => {
 
           <Textarea
             label="Description"
-            placeholder="Describe the project mission, target audience, and key deliverables..."
+            placeholder="Outline mission scope, targets, and deliverables..."
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             rows={3}
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <Input
               label="Cover Image URL (Optional)"
               placeholder="https://images.unsplash.com/..."
@@ -179,7 +179,7 @@ export const ProjectsPage = () => {
 
           {teams.length > 0 && (
             <Select
-              label="Assign to Team (Optional)"
+              label="Assign Team (Optional)"
               value={teamId}
               onChange={(e) => setTeamId(e.target.value)}
               options={[
@@ -189,28 +189,41 @@ export const ProjectsPage = () => {
             />
           )}
 
-          {/* Color Tag Selector */}
+          {/* Brutalist Color Code Selector */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-warm-700">
-              Brand Accent Color
+            <label className="block text-[11px] font-heading font-bold uppercase tracking-wider text-ink">
+              Project Marker Color
             </label>
-            <div className="flex items-center gap-2">
-              {projectColorOptions.map((opt) => (
-                <button
-                  key={opt.color}
-                  type="button"
-                  onClick={() => setColor(opt.color)}
-                  className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
-                    color === opt.color ? 'ring-2 ring-warm-900 ring-offset-2' : 'hover:scale-110'
-                  }`}
-                  style={{ backgroundColor: opt.color }}
-                  title={opt.label}
-                />
-              ))}
+            <div className="flex items-center gap-2.5">
+              {projectColorOptions.map((opt) => {
+                const isSelected = color === opt.color;
+                return (
+                  <button
+                    key={opt.color}
+                    type="button"
+                    onClick={() => setColor(opt.color)}
+                    className={`w-8 h-8 border-2 border-ink flex items-center justify-center transition-all ${
+                      isSelected ? 'shadow-brutal-xs -translate-y-0.5' : 'opacity-80 hover:opacity-100'
+                    }`}
+                    style={{ backgroundColor: opt.color }}
+                    title={opt.label}
+                  >
+                    {isSelected && (
+                      <Check
+                        className={`w-4 h-4 stroke-[3] ${
+                          opt.color === '#111111' || opt.color === '#0047AB' || opt.color === '#147D52'
+                            ? 'text-white'
+                            : 'text-ink'
+                        }`}
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-warm-100">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-ink">
             <Button
               type="button"
               variant="secondary"

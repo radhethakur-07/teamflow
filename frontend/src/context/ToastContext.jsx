@@ -10,16 +10,19 @@ export const ToastProvider = ({ children }) => {
     setToasts((prev) => prev.filter((toast) => toast.id !== id));
   }, []);
 
-  const addToast = useCallback((message, type = 'info', duration = 4000) => {
-    const id = Date.now() + Math.random().toString(36).substring(2, 9);
-    setToasts((prev) => [...prev, { id, message, type }]);
+  const addToast = useCallback(
+    (message, type = 'info', duration = 4000) => {
+      const id = Date.now() + Math.random().toString(36).substring(2, 9);
+      setToasts((prev) => [...prev, { id, message, type }]);
 
-    if (duration > 0) {
-      setTimeout(() => {
-        removeToast(id);
-      }, duration);
-    }
-  }, [removeToast]);
+      if (duration > 0) {
+        setTimeout(() => {
+          removeToast(id);
+        }, duration);
+      }
+    },
+    [removeToast]
+  );
 
   const toast = {
     success: (msg, duration) => addToast(msg, 'success', duration),
@@ -31,29 +34,29 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      {/* Toast Render Viewport */}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+      {/* Brutalist Toast Viewport */}
+      <div className="fixed bottom-5 right-5 z-[10000] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((t) => {
           const typeConfigs = {
             success: {
               icon: CheckCircle2,
-              bg: 'bg-white border-sage-300 text-warm-900',
-              iconColor: 'text-sage-500',
+              accent: 'bg-forest-500 text-white',
+              bg: 'bg-white text-ink',
             },
             error: {
               icon: XCircle,
-              bg: 'bg-white border-terracotta-300 text-warm-900',
-              iconColor: 'text-terracotta-500',
+              accent: 'bg-crimson-500 text-white',
+              bg: 'bg-white text-ink',
             },
             warning: {
               icon: AlertTriangle,
-              bg: 'bg-white border-mustard-300 text-warm-900',
-              iconColor: 'text-mustard-600',
+              accent: 'bg-ochre-400 text-ink',
+              bg: 'bg-white text-ink',
             },
             info: {
               icon: Info,
-              bg: 'bg-white border-warm-300 text-warm-900',
-              iconColor: 'text-warm-600',
+              accent: 'bg-cobalt-500 text-white',
+              bg: 'bg-white text-ink',
             },
           };
 
@@ -63,21 +66,27 @@ export const ToastProvider = ({ children }) => {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-center justify-between gap-3 p-4 rounded-xl border shadow-warm-md transition-all duration-200 animate-in fade-in slide-in-from-bottom-2 ${config.bg}`}
+              className={`pointer-events-auto flex items-stretch border-2 border-ink shadow-brutal-md ${config.bg}`}
               role="status"
             >
-              <div className="flex items-center gap-3">
-                <Icon className={`w-5 h-5 flex-shrink-0 ${config.iconColor}`} />
-                <p className="text-sm font-medium text-warm-800 leading-snug">{t.message}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => removeToast(t.id)}
-                className="text-warm-400 hover:text-warm-700 transition-colors p-1 rounded-lg focus:outline-none"
-                aria-label="Close notification"
+              <div
+                className={`w-11 flex items-center justify-center border-r-2 border-ink shrink-0 ${config.accent}`}
               >
-                <X className="w-4 h-4" />
-              </button>
+                <Icon className="w-5 h-5 stroke-[2.25]" />
+              </div>
+              <div className="flex-1 px-3.5 py-3 flex items-center justify-between gap-2 text-left">
+                <p className="text-xs font-bold text-ink leading-snug">
+                  {t.message}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => removeToast(t.id)}
+                  className="text-ink hover:bg-paper-100 border border-transparent hover:border-ink p-1 transition-colors shrink-0"
+                  aria-label="Close notification"
+                >
+                  <X className="w-4 h-4 stroke-[2.5]" />
+                </button>
+              </div>
             </div>
           );
         })}

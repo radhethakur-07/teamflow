@@ -33,9 +33,9 @@ export const Modal = ({
 
   const modalContent = (
     <div className="fixed inset-0 z-[9999] overflow-y-auto">
-      {/* Backdrop */}
+      {/* High-contrast solid ink scrim (zero blur glassmorphism) */}
       <div
-        className="fixed inset-0 bg-warm-900/50 backdrop-blur-[2px] transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-ink/75"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -44,23 +44,23 @@ export const Modal = ({
       <div className="flex min-h-full items-center justify-center p-4 text-center">
         <div
           className={cn(
-            "relative z-10 w-full transform rounded-2xl bg-white p-6 text-left align-middle shadow-warm-xl transition-all animate-in zoom-in-95 duration-200 border border-warm-200",
-            maxWidths[maxWidth]
+            'relative z-10 w-full bg-white text-left align-middle border-2 border-ink shadow-brutal-lg',
+            maxWidths[maxWidth] || maxWidths.md
           )}
           role="dialog"
           aria-modal="true"
         >
           {/* Header */}
           {(title || showClose) && (
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-warm-200">
+            <div className="flex items-start justify-between gap-4 px-6 py-4 bg-paper-100 border-b-2 border-ink">
               <div>
                 {title && (
-                  <h3 className="text-lg font-heading font-bold text-warm-900">
+                  <h3 className="text-base font-display uppercase tracking-tight text-ink">
                     {title}
                   </h3>
                 )}
                 {description && (
-                  <p className="text-xs text-warm-500 mt-1 leading-relaxed">
+                  <p className="text-xs text-ink-600 mt-1 font-medium leading-relaxed">
                     {description}
                   </p>
                 )}
@@ -70,17 +70,17 @@ export const Modal = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-warm-400 hover:text-warm-700 transition-colors p-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-warm-300"
+                  className="bg-white border-2 border-ink text-ink hover:bg-signal transition-colors p-1.5 shadow-brutal-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-none"
                   aria-label="Close modal"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4 stroke-[2.5]" />
                 </button>
               )}
             </div>
           )}
 
           {/* Content */}
-          <div className="mt-4">{children}</div>
+          <div className="p-6">{children}</div>
         </div>
       </div>
     </div>

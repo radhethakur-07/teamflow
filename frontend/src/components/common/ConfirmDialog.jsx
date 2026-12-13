@@ -16,27 +16,31 @@ export const ConfirmDialog = ({
 }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} maxWidth="sm" showClose={!isLoading}>
-      <div className="flex flex-col items-center text-center space-y-4 pt-2">
-        <div
-          className={`w-12 h-12 rounded-full flex items-center justify-center ${
-            variant === 'danger'
-              ? 'bg-terracotta-100 text-terracotta-600'
-              : 'bg-mustard-100 text-mustard-600'
-          }`}
-        >
-          {variant === 'danger' ? (
-            <Trash2 className="w-6 h-6" />
-          ) : (
-            <AlertTriangle className="w-6 h-6" />
-          )}
+      <div className="flex flex-col items-start text-left space-y-5">
+        <div className="flex items-center gap-3.5">
+          <div
+            className={`w-12 h-12 border-2 border-ink shadow-brutal-xs flex items-center justify-center shrink-0 ${
+              variant === 'danger'
+                ? 'bg-crimson-500 text-white'
+                : 'bg-ochre-400 text-ink'
+            }`}
+          >
+            {variant === 'danger' ? (
+              <Trash2 className="w-6 h-6 stroke-[2.25]" />
+            ) : (
+              <AlertTriangle className="w-6 h-6 stroke-[2.25]" />
+            )}
+          </div>
+          <h4 className="font-display text-lg uppercase tracking-tight text-ink leading-tight">
+            {title}
+          </h4>
         </div>
 
-        <div className="space-y-1">
-          <h4 className="font-heading font-bold text-base text-warm-900">{title}</h4>
-          <p className="text-xs text-warm-500 max-w-xs">{message}</p>
-        </div>
+        <p className="text-xs font-medium text-ink-600 leading-relaxed border-t-2 border-ink pt-3 w-full">
+          {message}
+        </p>
 
-        <div className="flex items-center gap-3 w-full pt-2">
+        <div className="flex items-center gap-3 w-full pt-1">
           <Button
             variant="secondary"
             className="flex-1"

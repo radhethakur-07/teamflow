@@ -1,27 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { 
-  Plus, 
-  Search, 
-  Filter, 
-  Kanban, 
-  ChevronDown, 
-  CheckSquare, 
-  Calendar, 
-  User, 
+import {
+  Plus,
+  Search,
+  Kanban,
+  CheckSquare,
   Send,
   MessageSquare,
-  Sparkles,
-  CheckCircle2,
   Trash2,
-  Clock,
-  Layers,
   Paperclip,
   Upload,
   FileText,
-  Image as ImageIcon,
   ExternalLink,
-  Download
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import { useSocket } from '../context/SocketContext.jsx';
@@ -33,7 +23,6 @@ import Drawer from '../components/common/Drawer.jsx';
 import Button from '../components/common/Button.jsx';
 import Input from '../components/common/Input.jsx';
 import Badge from '../components/common/Badge.jsx';
-import Avatar from '../components/common/Avatar.jsx';
 import { Checkbox } from '../components/common/Checkbox.jsx';
 import NewTaskModal from '../components/domain/NewTaskModal.jsx';
 
@@ -42,17 +31,16 @@ export const KanbanBoardPage = () => {
   const toast = useToast();
   const fileInputRef = useRef(null);
 
-  const { 
-    projects, 
-    activeProject, 
-    setActiveProject, 
-    tasks, 
-    moveTask, 
+  const {
+    projects,
+    activeProject,
+    setActiveProject,
+    tasks,
+    moveTask,
     deleteTask,
     addChecklistItem,
     toggleChecklistItem,
     workspace,
-    currentUser 
   } = useApp();
 
   const { joinRoom, leaveRoom, socket } = useSocket();
@@ -72,7 +60,7 @@ export const KanbanBoardPage = () => {
   const [isLoadingAttachments, setIsLoadingAttachments] = useState(false);
   const [isUploadingAttachment, setIsUploadingAttachment] = useState(false);
 
-  // Sync active project from query param if provided
+  // Sync active project from query param
   useEffect(() => {
     const queryProjId = searchParams.get('project');
     if (queryProjId && projects.length > 0) {
@@ -123,7 +111,6 @@ export const KanbanBoardPage = () => {
     const tId = selectedTask._id || selectedTask.id;
     const wsId = workspace?._id || workspace?.id;
 
-    // Load comments
     const loadComments = async () => {
       setIsLoadingComments(true);
       try {
@@ -136,7 +123,6 @@ export const KanbanBoardPage = () => {
       }
     };
 
-    // Load attachments
     const loadAttachments = async () => {
       setIsLoadingAttachments(true);
       try {
@@ -154,10 +140,10 @@ export const KanbanBoardPage = () => {
   }, [selectedTask, workspace]);
 
   const columns = [
-    { id: 'todo', key: 'todo', title: 'To Do', color: '#73665C' },
-    { id: 'inprogress', key: 'inprogress', title: 'In Progress', color: '#E9C995' },
-    { id: 'review', key: 'review', title: 'In Review', color: '#C9B8D9' },
-    { id: 'done', key: 'done', title: 'Completed', color: '#91A88C' },
+    { id: 'todo', key: 'todo', title: 'To Do', headerBg: 'bg-signal text-ink' },
+    { id: 'inprogress', key: 'inprogress', title: 'In Progress', headerBg: 'bg-ochre-400 text-ink' },
+    { id: 'review', key: 'review', title: 'In Review', headerBg: 'bg-cobalt-500 text-white' },
+    { id: 'done', key: 'done', title: 'Completed', headerBg: 'bg-forest-500 text-white' },
   ];
 
   const currentProjectId = activeProject?._id || activeProject?.id;
@@ -230,7 +216,6 @@ export const KanbanBoardPage = () => {
     toast.success('Task removed.');
   };
 
-  // Attachment upload handler
   const handleFileUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file || !selectedTask) return;
@@ -247,7 +232,7 @@ export const KanbanBoardPage = () => {
     try {
       const newAttachment = await attachmentService.uploadFileToTask(tId, file);
       setAttachments((prev) => [newAttachment, ...prev]);
-      toast.success(`Attached "${file.name}" successfully!`);
+      toast.success(`Attached "${file.name}".`);
     } catch (err) {
       console.error('Attachment upload failed:', err);
       toast.error(err.message || 'File upload failed.');
@@ -257,7 +242,6 @@ export const KanbanBoardPage = () => {
     }
   };
 
-  // Attachment delete handler
   const handleDeleteAttachment = async (attachmentId) => {
     if (!selectedTask) return;
     const tId = selectedTask._id || selectedTask.id;
@@ -272,7 +256,6 @@ export const KanbanBoardPage = () => {
     }
   };
 
-  // Helper: Format bytes
   const formatFileSize = (bytes) => {
     if (!bytes || bytes === 0) return '0 B';
     const k = 1024;
@@ -284,42 +267,39 @@ export const KanbanBoardPage = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Top Board Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-warm-200">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center flex-shrink-0 shadow-warm-sm">
-            <Kanban className="w-5 h-5" />
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b-2 border-ink">
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 bg-signal border-2 border-ink shadow-brutal-xs text-ink flex items-center justify-center flex-shrink-0">
+            <Kanban className="w-5 h-5 stroke-[2.5]" />
           </div>
 
           <div>
-            <div className="flex items-center gap-2">
-              <select
-                value={currentProjectId || ''}
-                onChange={(e) => {
-                  const found = projects.find(
-                    (p) => (p._id || p.id) === e.target.value
-                  );
-                  if (found) setActiveProject(found);
-                }}
-                className="font-heading font-extrabold text-xl text-warm-900 bg-transparent border-none focus:outline-none cursor-pointer hover:text-terracotta-600 transition-colors tracking-tight pr-6"
-              >
-                {projects.map((p) => {
-                  const pId = p._id || p.id;
-                  return (
-                    <option key={pId} value={pId}>
-                      {p.name} Board
-                    </option>
-                  );
-                })}
-              </select>
-            </div>
-            <p className="text-xs text-warm-500">
-              Drag and drop tasks between workflow stages with instant persistence
+            <select
+              value={currentProjectId || ''}
+              onChange={(e) => {
+                const found = projects.find((p) => (p._id || p.id) === e.target.value);
+                if (found) setActiveProject(found);
+              }}
+              className="font-display uppercase text-xl text-ink bg-transparent border-b-2 border-transparent hover:border-signal focus:outline-none cursor-pointer pr-6 tracking-tight"
+            >
+              {projects.map((p) => {
+                const pId = p._id || p.id;
+                return (
+                  <option key={pId} value={pId}>
+                    {p.name} Board
+                  </option>
+                );
+              })}
+              {projects.length === 0 && <option value="">No Active Projects</option>}
+            </select>
+            <p className="text-xs font-mono text-ink-600">
+              DRAG & DROP CARDS OR USE STAGE MENU — REAL-TIME PERSISTENCE
             </p>
           </div>
         </div>
 
         {/* Filter & Action Controls */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="w-48 sm:w-56">
             <Input
               leftIcon={Search}
@@ -332,7 +312,7 @@ export const KanbanBoardPage = () => {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="text-xs bg-white border border-warm-300 rounded-lg py-2 px-3 text-warm-700 focus:outline-none focus:ring-2 focus:ring-terracotta-200 shadow-warm-sm"
+            className="text-xs font-mono font-bold uppercase bg-white border-2 border-ink py-2.5 px-3 text-ink focus:outline-none shadow-brutal-xs cursor-pointer"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -353,7 +333,7 @@ export const KanbanBoardPage = () => {
       </div>
 
       {/* Kanban Board Columns Container */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-start overflow-x-auto pb-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-start pb-4">
         {columns.map((column) => {
           const colTasks = currentProjectTasks.filter((t) => {
             const c = t.column || 'todo';
@@ -378,42 +358,40 @@ export const KanbanBoardPage = () => {
                   moveTask(taskId, column.key);
                 }
               }}
-              className="bg-warm-100/70 rounded-2xl border border-warm-200/90 p-4 space-y-3.5 min-h-[520px] flex flex-col justify-between transition-colors hover:bg-warm-100"
+              className="bg-paper-100 border-2 border-ink shadow-brutal-md min-h-[540px] flex flex-col justify-between"
             >
-              <div className="space-y-3">
-                {/* Column Header */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="w-2.5 h-2.5 rounded-full"
-                      style={{ backgroundColor: column.color }}
-                    />
-                    <h3 className="font-heading font-bold text-xs uppercase tracking-wider text-warm-900">
-                      {column.title}
-                    </h3>
-                  </div>
-
-                  <span className="text-xs font-bold text-warm-600 bg-warm-200/80 px-2 py-0.5 rounded-full">
+              <div>
+                {/* Column Header Block */}
+                <div
+                  className={`flex items-center justify-between px-4 py-3 border-b-2 border-ink ${column.headerBg}`}
+                >
+                  <h3 className="font-display text-xs uppercase tracking-wider">
+                    {column.title}
+                  </h3>
+                  <span className="text-xs font-mono font-bold tabular-nums bg-white text-ink px-2 py-0.5 border border-ink">
                     {colTasks.length}
                   </span>
                 </div>
 
                 {/* Task Cards Column Droppable Area */}
-                <div className="space-y-3 min-h-[120px]">
+                <div className="p-3.5 space-y-3 min-h-[140px]">
                   {colTasks.map((task) => (
                     <TaskCard
                       key={task._id || task.id}
                       task={task}
+                      columns={columns}
                       onClick={() => setSelectedTask(task)}
-                      onMove={(col) => moveTask(task._id || task.id, col)}
+                      onMove={(taskId, col) => moveTask(taskId, col)}
                     />
                   ))}
 
                   {colTasks.length === 0 && (
-                    <div className="py-12 border-2 border-dashed border-warm-200/80 rounded-xl text-center flex flex-col items-center justify-center gap-1.5 text-warm-400">
-                      <span className="text-xs font-medium">Empty column</span>
-                      <span className="text-[11px] text-warm-400">
-                        Drop tasks here to update stage
+                    <div className="py-14 border-2 border-dashed border-ink/50 bg-paper-50 text-center flex flex-col items-center justify-center gap-1 text-ink-500">
+                      <span className="text-xs font-mono font-bold uppercase">
+                        EMPTY LANE
+                      </span>
+                      <span className="text-[11px] font-medium">
+                        Drop tickets here
                       </span>
                     </div>
                   )}
@@ -421,14 +399,16 @@ export const KanbanBoardPage = () => {
               </div>
 
               {/* Bottom Quick-Add Button */}
-              <button
-                type="button"
-                onClick={() => setIsNewTaskModalOpen(true)}
-                className="w-full py-2 px-3 border border-dashed border-warm-300 rounded-xl text-xs font-bold text-warm-500 hover:text-warm-800 hover:border-warm-400 hover:bg-white/80 transition-all flex items-center justify-center gap-1.5"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Card</span>
-              </button>
+              <div className="p-3 border-t-2 border-ink bg-white">
+                <button
+                  type="button"
+                  onClick={() => setIsNewTaskModalOpen(true)}
+                  className="w-full py-2 px-3 border-2 border-dashed border-ink text-xs font-mono font-bold uppercase text-ink hover:bg-signal transition-colors flex items-center justify-center gap-1.5"
+                >
+                  <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <span>Add Card</span>
+                </button>
+              </div>
             </div>
           );
         })}
@@ -439,15 +419,18 @@ export const KanbanBoardPage = () => {
         isOpen={Boolean(selectedTask)}
         onClose={() => setSelectedTask(null)}
         title={selectedTask?.title || 'Task Details'}
-        description={`In column: ${selectedTask?.column?.toUpperCase()}`}
-        size="lg"
+        subtitle={`STAGE // ${selectedTask?.column?.toUpperCase() || 'TODO'}`}
+        width="lg"
       >
         {selectedTask && (
           <div className="space-y-6 text-left">
             {/* Action Bar */}
-            <div className="flex items-center justify-between pb-3 border-b border-warm-200">
-              <Badge variant="terracotta" size="md">
-                Priority: {selectedTask.priority?.toUpperCase()}
+            <div className="flex items-center justify-between pb-4 border-b-2 border-ink">
+              <Badge
+                variant={selectedTask.priority === 'urgent' ? 'crimson' : 'signal'}
+                size="md"
+              >
+                PRIORITY: {selectedTask.priority?.toUpperCase()}
               </Badge>
 
               <Button
@@ -462,10 +445,10 @@ export const KanbanBoardPage = () => {
 
             {/* Description */}
             <div className="space-y-2">
-              <label className="text-xs font-heading font-bold text-warm-900 uppercase tracking-wider">
-                Description
+              <label className="text-[11px] font-mono font-bold text-ink uppercase tracking-wider block">
+                Specification / Notes
               </label>
-              <p className="text-xs text-warm-700 bg-warm-50 p-3.5 rounded-xl border border-warm-200 leading-relaxed whitespace-pre-wrap">
+              <p className="text-xs font-medium text-ink bg-paper-50 p-3.5 border-2 border-ink leading-relaxed whitespace-pre-wrap">
                 {selectedTask.description || 'No description provided.'}
               </p>
             </div>
@@ -474,24 +457,24 @@ export const KanbanBoardPage = () => {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckSquare className="w-4 h-4 text-warm-500" />
-                  <h4 className="text-xs font-heading font-bold text-warm-900 uppercase tracking-wider">
-                    Subtasks / Checklist
+                  <CheckSquare className="w-4 h-4 text-ink stroke-[2.5]" />
+                  <h4 className="text-xs font-heading font-extrabold text-ink uppercase tracking-wider">
+                    Subtasks Checklist
                   </h4>
                 </div>
-                <span className="text-xs text-warm-500">
+                <span className="text-xs font-mono font-bold tabular-nums text-ink">
                   {(selectedTask.checklist || []).filter((c) => c.completed).length} /{' '}
-                  {(selectedTask.checklist || []).length} done
+                  {(selectedTask.checklist || []).length}
                 </span>
               </div>
 
-              <div className="space-y-1.5">
+              <div className="space-y-2">
                 {(selectedTask.checklist || []).map((item) => {
                   const itemId = item._id || item.id;
                   return (
                     <div
                       key={itemId}
-                      className="flex items-center justify-between p-2.5 rounded-lg bg-warm-50 border border-warm-200 text-xs"
+                      className="flex items-center justify-between p-2.5 bg-paper-50 border-2 border-ink text-xs"
                     >
                       <Checkbox
                         label={item.title || item.text}
@@ -505,7 +488,7 @@ export const KanbanBoardPage = () => {
 
               <form onSubmit={handleAddChecklist} className="flex gap-2 pt-1">
                 <Input
-                  placeholder="Add a new checklist item..."
+                  placeholder="Add a checklist item..."
                   value={newChecklistText}
                   onChange={(e) => setNewChecklistText(e.target.value)}
                 />
@@ -516,11 +499,11 @@ export const KanbanBoardPage = () => {
             </div>
 
             {/* Attachments Section */}
-            <div className="space-y-3 pt-3 border-t border-warm-200">
+            <div className="space-y-3 pt-4 border-t-2 border-ink">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Paperclip className="w-4 h-4 text-warm-500" />
-                  <h4 className="text-xs font-heading font-bold text-warm-900 uppercase tracking-wider">
+                  <Paperclip className="w-4 h-4 text-ink stroke-[2.5]" />
+                  <h4 className="text-xs font-heading font-extrabold text-ink uppercase tracking-wider">
                     Attachments ({attachments.length})
                   </h4>
                 </div>
@@ -548,24 +531,26 @@ export const KanbanBoardPage = () => {
               {/* Attachments List */}
               <div className="space-y-2">
                 {attachments.map((att) => {
-                  const isImg = att.mimeType?.startsWith('image/') || /\.(png|jpe?g|webp|gif)$/i.test(att.fileName);
+                  const isImg =
+                    att.mimeType?.startsWith('image/') ||
+                    /\.(png|jpe?g|webp|gif)$/i.test(att.fileName);
                   const attId = att._id || att.id;
 
                   return (
                     <div
                       key={attId}
-                      className="flex items-center justify-between p-2.5 rounded-xl bg-warm-50 border border-warm-200 hover:bg-warm-100/60 transition-colors text-xs"
+                      className="flex items-center justify-between p-2.5 bg-paper-50 border-2 border-ink hover:bg-paper-100 transition-colors text-xs"
                     >
                       <div className="flex items-center gap-3 overflow-hidden">
                         {isImg ? (
                           <img
                             src={att.fileUrl}
                             alt={att.fileName}
-                            className="w-9 h-9 object-cover rounded-lg border border-warm-200 flex-shrink-0"
+                            className="w-10 h-10 object-cover border-2 border-ink flex-shrink-0"
                           />
                         ) : (
-                          <div className="w-9 h-9 rounded-lg bg-warm-200 text-warm-600 flex items-center justify-center flex-shrink-0">
-                            <FileText className="w-4 h-4" />
+                          <div className="w-10 h-10 bg-white border-2 border-ink text-ink flex items-center justify-center flex-shrink-0">
+                            <FileText className="w-4 h-4 stroke-[2.25]" />
                           </div>
                         )}
 
@@ -574,13 +559,14 @@ export const KanbanBoardPage = () => {
                             href={att.fileUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-bold text-warm-900 hover:text-terracotta-600 truncate block transition-colors"
+                            className="font-bold text-ink hover:text-signal truncate block transition-colors"
                             title={att.fileName}
                           >
                             {att.fileName}
                           </a>
-                          <span className="text-[11px] text-warm-400">
-                            {formatFileSize(att.fileSize)} • {new Date(att.createdAt).toLocaleDateString()}
+                          <span className="text-[11px] font-mono text-ink-500">
+                            {formatFileSize(att.fileSize)} •{' '}
+                            {new Date(att.createdAt).toLocaleDateString()}
                           </span>
                         </div>
                       </div>
@@ -590,18 +576,18 @@ export const KanbanBoardPage = () => {
                           href={att.fileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-warm-500 hover:text-warm-900 rounded-lg hover:bg-warm-200 transition-colors"
+                          className="p-1.5 text-ink border border-ink bg-white hover:bg-ochre-400 transition-colors"
                           title="Open or download attachment"
                         >
-                          <ExternalLink className="w-3.5 h-3.5" />
+                          <ExternalLink className="w-3.5 h-3.5 stroke-[2.25]" />
                         </a>
                         <button
                           type="button"
                           onClick={() => handleDeleteAttachment(attId)}
-                          className="p-1.5 text-warm-400 hover:text-terracotta-600 rounded-lg hover:bg-warm-200 transition-colors"
+                          className="p-1.5 text-ink border border-ink bg-white hover:bg-crimson-500 hover:text-white transition-colors"
                           title="Delete attachment"
                         >
-                          <Trash2 className="w-3.5 h-3.5" />
+                          <Trash2 className="w-3.5 h-3.5 stroke-[2.25]" />
                         </button>
                       </div>
                     </div>
@@ -609,41 +595,46 @@ export const KanbanBoardPage = () => {
                 })}
 
                 {attachments.length === 0 && !isLoadingAttachments && (
-                  <p className="text-xs text-warm-400 italic py-2">
-                    No files attached yet. Upload deliverables or reference assets (up to 10MB).
+                  <p className="text-xs font-mono text-ink-500 py-2">
+                    No files attached yet (max 10MB via Cloudinary).
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Real Comments Feed */}
-            <div className="space-y-3 pt-3 border-t border-warm-200">
+            {/* Discussion Feed */}
+            <div className="space-y-3 pt-4 border-t-2 border-ink">
               <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-warm-500" />
-                <h4 className="text-xs font-heading font-bold text-warm-900 uppercase tracking-wider">
+                <MessageSquare className="w-4 h-4 text-ink stroke-[2.5]" />
+                <h4 className="text-xs font-heading font-extrabold text-ink uppercase tracking-wider">
                   Discussion ({taskComments.length})
                 </h4>
               </div>
 
-              <div className="space-y-2.5 max-h-56 overflow-y-auto">
+              <div className="space-y-2.5 max-h-60 overflow-y-auto">
                 {taskComments.map((c) => (
                   <div
                     key={c._id || c.id}
-                    className="p-3 rounded-xl bg-warm-50 border border-warm-100 space-y-1 text-xs"
+                    className="p-3 bg-paper-50 border-2 border-ink space-y-1 text-xs"
                   >
-                    <div className="flex items-center justify-between text-warm-500 text-[11px]">
-                      <span className="font-bold text-warm-900">
+                    <div className="flex items-center justify-between text-ink-600 text-[11px] font-mono">
+                      <span className="font-bold text-ink">
                         {c.authorId?.name || 'Collaborator'}
                       </span>
-                      <span>{new Date(c.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                      <span>
+                        {new Date(c.createdAt).toLocaleTimeString([], {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </span>
                     </div>
-                    <p className="text-warm-700">{c.content}</p>
+                    <p className="text-ink font-medium">{c.content}</p>
                   </div>
                 ))}
 
                 {taskComments.length === 0 && !isLoadingComments && (
-                  <p className="text-xs text-warm-400 italic py-2">
-                    No comments yet. Start the conversation below.
+                  <p className="text-xs font-mono text-ink-500 py-2">
+                    No comments posted yet.
                   </p>
                 )}
               </div>

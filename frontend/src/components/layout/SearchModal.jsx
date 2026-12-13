@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { Search, FolderKanban, CheckSquare, Users, ArrowRight, X } from 'lucide-react';
+import { Search, CheckSquare, ArrowRight } from 'lucide-react';
 import { useApp } from '../../context/AppContext.jsx';
+import Avatar from '../common/Avatar.jsx';
 
 export const SearchModal = ({ isOpen, onClose }) => {
   const navigate = useNavigate();
@@ -10,10 +12,6 @@ export const SearchModal = ({ isOpen, onClose }) => {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        if (isOpen) onClose();
-      }
       if (e.key === 'Escape' && isOpen) {
         onClose();
       }
@@ -35,7 +33,10 @@ export const SearchModal = ({ isOpen, onClose }) => {
   const filteredMembers = members.filter((m) => {
     const name = m.name || m.user?.name || '';
     const email = m.email || m.user?.email || '';
-    return name.toLowerCase().includes(query.toLowerCase()) || email.toLowerCase().includes(query.toLowerCase());
+    return (
+      name.toLowerCase().includes(query.toLowerCase()) ||
+      email.toLowerCase().includes(query.toLowerCase())
+    );
   });
 
   const handleSelect = (url) => {
@@ -43,41 +44,41 @@ export const SearchModal = ({ isOpen, onClose }) => {
     onClose();
   };
 
-  return (
-    <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-20">
+  const searchContent = (
+    <div className="fixed inset-0 z-[9999] overflow-y-auto p-4 sm:p-6 md:p-20">
       <div
-        className="fixed inset-0 bg-warm-900/40 backdrop-blur-[2px] transition-opacity"
+        className="fixed inset-0 bg-ink/75"
         onClick={onClose}
       />
 
-      <div className="relative mx-auto max-w-xl bg-white rounded-2xl shadow-warm-lg border border-warm-200 overflow-hidden animate-in zoom-in-95 duration-150">
+      <div className="relative mx-auto max-w-xl bg-white border-2 border-ink shadow-brutal-xl overflow-hidden">
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-warm-200">
-          <Search className="w-5 h-5 text-warm-400" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b-2 border-ink bg-paper-100">
+          <Search className="w-5 h-5 text-ink stroke-[2.5]" />
           <input
             type="text"
             autoFocus
-            placeholder="Search projects, tasks, team members... (e.g. Redesign, Mobile, Jane)"
+            placeholder="Search projects, tasks, or team members..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full bg-transparent text-sm text-warm-900 placeholder:text-warm-400 focus:outline-none"
+            className="w-full bg-transparent text-sm font-bold text-ink placeholder:text-ink-500 focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="text-xs px-2 py-1 rounded bg-warm-100 text-warm-500 hover:text-warm-800"
+            className="text-[11px] font-mono font-bold px-2 py-1 bg-white border-2 border-ink text-ink hover:bg-signal shadow-brutal-xs"
           >
             ESC
           </button>
         </div>
 
         {/* Results Body */}
-        <div className="max-h-96 overflow-y-auto p-3 space-y-4 text-left">
+        <div className="max-h-96 overflow-y-auto p-4 space-y-5 text-left">
           {/* Projects */}
           {filteredProjects.length > 0 && (
-            <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold text-warm-400 tracking-wider px-2">
-                Projects
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-mono uppercase font-bold text-ink-500 tracking-wider block">
+                Projects ({filteredProjects.length})
               </span>
               {filteredProjects.map((p) => {
                 const pId = p._id || p.id;
@@ -85,18 +86,18 @@ export const SearchModal = ({ isOpen, onClose }) => {
                   <div
                     key={pId}
                     onClick={() => handleSelect(`/projects/${pId}`)}
-                    className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-warm-100/70 cursor-pointer transition-colors group"
+                    className="flex items-center justify-between px-3 py-2 border-2 border-transparent hover:border-ink hover:bg-ochre-100 cursor-pointer transition-colors group"
                   >
                     <div className="flex items-center gap-2.5">
                       <span
-                        className="w-2.5 h-2.5 rounded-full"
-                        style={{ backgroundColor: p.color || '#E98269' }}
+                        className="w-3 h-3 border border-ink"
+                        style={{ backgroundColor: p.color || '#FF4D00' }}
                       />
-                      <span className="text-xs font-semibold text-warm-900 group-hover:text-terracotta-600">
+                      <span className="text-xs font-heading font-bold text-ink">
                         {p.name}
                       </span>
                     </div>
-                    <ArrowRight className="w-3.5 h-3.5 text-warm-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ArrowRight className="w-4 h-4 text-ink opacity-0 group-hover:opacity-100 stroke-[2.5]" />
                   </div>
                 );
               })}
@@ -105,26 +106,26 @@ export const SearchModal = ({ isOpen, onClose }) => {
 
           {/* Tasks */}
           {filteredTasks.length > 0 && (
-            <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold text-warm-400 tracking-wider px-2">
-                Tasks
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-mono uppercase font-bold text-ink-500 tracking-wider block">
+                Tasks ({filteredTasks.length})
               </span>
-              {filteredTasks.slice(0, 4).map((t) => {
+              {filteredTasks.slice(0, 5).map((t) => {
                 const tId = t._id || t.id;
-                const projectId = t.projectId || (t.project?._id || t.project);
+                const projectId = t.projectId?._id || t.projectId || t.project?._id || t.project;
                 return (
                   <div
                     key={tId}
                     onClick={() => handleSelect(projectId ? `/board?project=${projectId}` : '/board')}
-                    className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-warm-100/70 cursor-pointer transition-colors group"
+                    className="flex items-center justify-between px-3 py-2 border-2 border-transparent hover:border-ink hover:bg-paper-100 cursor-pointer transition-colors group"
                   >
                     <div className="flex items-center gap-2.5 truncate max-w-xs sm:max-w-sm">
-                      <CheckSquare className="w-3.5 h-3.5 text-sage-500 shrink-0" />
-                      <span className="text-xs font-medium text-warm-900 truncate group-hover:text-terracotta-600">
+                      <CheckSquare className="w-3.5 h-3.5 text-forest-500 shrink-0 stroke-[2.5]" />
+                      <span className="text-xs font-bold text-ink truncate">
                         {t.title}
                       </span>
                     </div>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-warm-100 text-warm-600 capitalize shrink-0">
+                    <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 border border-ink bg-paper-100 text-ink shrink-0">
                       {t.priority}
                     </span>
                   </div>
@@ -135,34 +136,32 @@ export const SearchModal = ({ isOpen, onClose }) => {
 
           {/* Team Members */}
           {filteredMembers.length > 0 && (
-            <div className="space-y-1">
-              <span className="text-[10px] uppercase font-bold text-warm-400 tracking-wider px-2">
-                Team Members
+            <div className="space-y-1.5">
+              <span className="text-[10px] font-mono uppercase font-bold text-ink-500 tracking-wider block">
+                Team Roster ({filteredMembers.length})
               </span>
               {filteredMembers.map((m) => {
                 const mId = m._id || m.id || m.user?._id;
                 const mName = m.name || m.user?.name || 'Member';
                 const mEmail = m.email || m.user?.email || '';
-                const mAvatar = m.avatar || m.user?.avatar || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(mName)}`;
+                const mAvatar = m.avatar || m.user?.avatarUrl || m.user?.avatar;
                 const mRole = m.roleTitle || m.role || 'Member';
                 return (
                   <div
                     key={mId}
-                    onClick={() => handleSelect(`/members`)}
-                    className="flex items-center justify-between px-3 py-2 rounded-lg hover:bg-warm-100/70 cursor-pointer transition-colors group"
+                    onClick={() => handleSelect('/members')}
+                    className="flex items-center justify-between px-3 py-2 border-2 border-transparent hover:border-ink hover:bg-paper-100 cursor-pointer transition-colors group"
                   >
                     <div className="flex items-center gap-2.5">
-                      <img
-                        src={mAvatar}
-                        alt={mName}
-                        className="w-6 h-6 rounded-full object-cover"
-                      />
+                      <Avatar src={mAvatar} name={mName} size="xs" />
                       <div>
-                        <p className="text-xs font-semibold text-warm-900">{mName}</p>
-                        <p className="text-[11px] text-warm-400">{mEmail}</p>
+                        <p className="text-xs font-bold text-ink">{mName}</p>
+                        <p className="text-[11px] font-mono text-ink-500">{mEmail}</p>
                       </div>
                     </div>
-                    <span className="text-[10px] text-warm-500 capitalize">{mRole.replace('_', ' ')}</span>
+                    <span className="text-[10px] font-mono font-bold uppercase text-ink-600">
+                      {mRole.replace('_', ' ')}
+                    </span>
                   </div>
                 );
               })}
@@ -170,21 +169,27 @@ export const SearchModal = ({ isOpen, onClose }) => {
           )}
 
           {/* Zero results */}
-          {filteredProjects.length === 0 && filteredTasks.length === 0 && filteredMembers.length === 0 && (
-            <div className="text-center py-8 text-warm-400 text-xs">
-              No matching projects, tasks, or team members found for "{query}".
-            </div>
-          )}
+          {filteredProjects.length === 0 &&
+            filteredTasks.length === 0 &&
+            filteredMembers.length === 0 && (
+              <div className="text-center py-8 text-ink-500 font-mono text-xs border-2 border-dashed border-ink p-4">
+                No matching records for &quot;{query}&quot;.
+              </div>
+            )}
         </div>
 
-        {/* Footer shortcuts */}
-        <div className="px-4 py-2.5 bg-warm-50 border-t border-warm-200 flex items-center justify-between text-[11px] text-warm-400">
-          <span>Tip: Press <kbd className="px-1.5 py-0.5 bg-white border border-warm-200 rounded font-mono">↑</kbd> <kbd className="px-1.5 py-0.5 bg-white border border-warm-200 rounded font-mono">↓</kbd> to navigate</span>
-          <span>TeamFlow Quick Navigation</span>
+        {/* Footer */}
+        <div className="px-4 py-2.5 bg-paper-100 border-t-2 border-ink flex items-center justify-between text-[11px] font-mono text-ink-600">
+          <span>CMD+K / CTRL+K QUICK INDEX</span>
+          <span className="font-bold text-ink">TEAMFLOW SEARCH</span>
         </div>
       </div>
     </div>
   );
+
+  return typeof document !== 'undefined'
+    ? createPortal(searchContent, document.body)
+    : searchContent;
 };
 
 export default SearchModal;

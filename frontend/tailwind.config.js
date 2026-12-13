@@ -6,90 +6,92 @@ export default {
   ],
   theme: {
     extend: {
+      borderRadius: {
+        none: '0px',
+        sm: '0px',
+        DEFAULT: '0px',
+        md: '0px',
+        lg: '0px',
+        xl: '0px',
+        '2xl': '0px',
+        '3xl': '0px',
+        full: '0px',
+      },
       colors: {
-        warm: {
-          50: '#F8F5EF',   // Primary canvas / Warm Ivory
-          100: '#F2EDE4',  // Sunken surface / Wells
-          200: '#E5DED4',  // Subtle borders / Dividers
-          300: '#D2C7B9',  // Strong borders / Inputs
-          400: '#9C8E80',  // Muted text
-          500: '#73665C',  // Secondary typography
-          600: '#554B43',  // Primary Warm Charcoal
-          700: '#433A33',  // Deep charcoal
-          800: '#322B25',  // Dark charcoal accents
-          900: '#221D19',  // Near black charcoal
+        paper: {
+          50: '#F4F1EA',   // Primary drafting paper canvas
+          100: '#E8E3D8',  // Concrete well / sidebar surface
+          200: '#D8D1C2',  // Heavy grid dividers / recessed areas
+          300: '#C4BBA8',  // Disabled / muted fills
+          400: '#9E9585',  // Hairline secondary border tint
         },
-        terracotta: {
-          50: '#FDF6F4',
-          100: '#FBF0ED',
-          200: '#F5DAD3',
-          300: '#EFC1B6',
-          400: '#E99B85',
-          500: '#E98269',  // Primary Terracotta
-          600: '#D46E56',  // Hover / Pressed
-          700: '#BA5741',
-          800: '#94412E',
-          900: '#6B2C1D',
+        ink: {
+          DEFAULT: '#111111', // Jet lithographic ink (borders, shadows, headings)
+          900: '#111111',
+          800: '#22211E',
+          700: '#35332E',
+          600: '#494640',     // Primary readable body ink
+          500: '#5E5A52',     // Accessible secondary copy (>= 5.7:1 on #F4F1EA)
+          400: '#6D685E',     // Subtle metadata / placeholders (>= 4.6:1 on #FFFFFF)
         },
-        sage: {
-          50: '#F6F8F5',
-          100: '#F1F5F0',
-          200: '#DFE8DD',
-          300: '#CAD8C7',
-          400: '#ADC1AA',
-          500: '#91A88C',  // Primary Sage
-          600: '#778E72',
-          700: '#5F735B',
-          800: '#495946',
-          900: '#354133',
+        signal: {
+          DEFAULT: '#FF4D00', // Primary Signal Vermilion
+          50: '#FFF1EB',
+          100: '#FFE0D1',
+          200: '#FFBFA3',
+          400: '#FF7033',
+          500: '#FF4D00',
+          600: '#E04300',
+          700: '#B83600',
         },
-        mustard: {
-          50: '#FEFCF7',
-          100: '#FDF9F2',
-          200: '#FBF0DF',
-          300: '#F5E3C7',
-          400: '#EFD4AB',
-          500: '#E9C995',  // Primary Mustard
-          600: '#D1AF77',
-          700: '#B08E56',
-          800: '#8A6E3F',
-          900: '#634E2A',
+        forest: {
+          50: '#E7F5EE',
+          100: '#CBEBD9',
+          200: '#98D7B5',
+          500: '#147D52',     // Verified / Completed / Live status
+          600: '#0F6340',
+          700: '#0A4B30',
         },
-        lavender: {
-          50: '#FAF8FC',
-          100: '#F6F3F9',
-          200: '#EAE3F2',
-          300: '#DCCFE7',
-          400: '#D1C2DF',
-          500: '#C9B8D9',  // Primary Lavender
-          600: '#B09DC2',
-          700: '#927EAA',
-          800: '#735E8E',
-          900: '#53426A',
+        ochre: {
+          50: '#FFF8DB',
+          100: '#FFEFB3',
+          200: '#FFE070',
+          400: '#FFD029',
+          500: '#F5B700',     // High Priority / Active WIP / Caution
+          600: '#CC9600',
+          700: '#997000',
         },
-        charcoal: {
-          50: '#F5F4F3',
-          100: '#E7E5E3',
-          200: '#CFCCC8',
-          300: '#B3AEA9',
-          400: '#8A827B',
-          500: '#554B43',  // Primary Warm Charcoal
-          600: '#473E37',
-          700: '#38302A',
-          800: '#2A241F',
-          900: '#1D1814',
-        }
+        cobalt: {
+          50: '#EBF1FA',
+          100: '#D4E1F5',
+          200: '#A8C2EB',
+          500: '#0047AB',     // Technical Blueprint Cobalt / In Review
+          600: '#00388A',
+          700: '#002B6B',
+        },
+        crimson: {
+          50: '#FEECEB',
+          100: '#FCD5D2',
+          200: '#F8ACA6',
+          500: '#D92D20',     // Destructive / Error / Overdue
+          600: '#B42318',
+          700: '#8A1810',
+        },
       },
       fontFamily: {
-        heading: ['"Plus Jakarta Sans"', 'sans-serif'],
-        sans: ['"DM Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['"Archivo Black"', 'sans-serif'],
+        heading: ['"Archivo"', 'sans-serif'],
+        sans: ['"Archivo"', 'system-ui', 'sans-serif'],
+        mono: ['"Martian Mono"', 'monospace'],
       },
       boxShadow: {
-        'warm-sm': '0 1px 3px rgba(85, 75, 67, 0.05), 0 1px 2px rgba(85, 75, 67, 0.03)',
-        'warm-md': '0 4px 12px rgba(85, 75, 67, 0.08), 0 2px 4px rgba(85, 75, 67, 0.04)',
-        'warm-lg': '0 12px 32px rgba(85, 75, 67, 0.12), 0 4px 8px rgba(85, 75, 67, 0.06)',
-      }
+        'brutal-xs': '2px 2px 0px 0px #111111',
+        'brutal-sm': '3px 3px 0px 0px #111111',
+        'brutal-md': '4px 4px 0px 0px #111111',
+        'brutal-lg': '6px 6px 0px 0px #111111',
+        'brutal-xl': '8px 8px 0px 0px #111111',
+        'brutal-signal': '4px 4px 0px 0px #FF4D00',
+      },
     },
   },
   plugins: [],

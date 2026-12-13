@@ -1,16 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Building2, 
-  Save, 
-  Trash2, 
-  AlertTriangle, 
-  ShieldCheck, 
-  Users, 
-  Sparkles,
-  CreditCard
-} from 'lucide-react';
+import { Save, CreditCard } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
-import { useToast } from '../context/ToastContext.jsx';
 import Card from '../components/common/Card.jsx';
 import Input from '../components/common/Input.jsx';
 import Textarea from '../components/common/Textarea.jsx';
@@ -19,7 +9,6 @@ import Badge from '../components/common/Badge.jsx';
 
 export const WorkspaceSettingsPage = () => {
   const { workspace, updateWorkspace, members } = useApp();
-  const toast = useToast();
 
   const [name, setName] = useState(workspace?.name || '');
   const [description, setDescription] = useState(workspace?.description || '');
@@ -54,26 +43,28 @@ export const WorkspaceSettingsPage = () => {
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-heading font-extrabold text-warm-900 tracking-tight">
+      <div className="pb-5 border-b-2 border-ink">
+        <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
           Workspace Settings
         </h1>
-        <p className="text-xs text-warm-500">
-          Governance, branding, and team configuration for <strong className="text-warm-800">{workspace?.name}</strong>.
+        <p className="text-xs font-mono font-medium text-ink-600 mt-1">
+          ORGANIZATION GOVERNANCE FOR {(workspace?.name || 'WORKSPACE').toUpperCase()}
         </p>
       </div>
 
       <form onSubmit={handleSaveSettings} className="space-y-6">
         {/* General Settings */}
-        <Card padding="md" className="space-y-4">
-          <div className="flex items-center justify-between border-b border-warm-100 pb-3">
-            <h3 className="font-heading font-bold text-sm text-warm-900">
-              General Information
+        <Card padding="none" elevation="md">
+          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink flex items-center justify-between">
+            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
+              Workspace Specification
             </h3>
-            <Badge variant="terracotta" size="sm">Workspace Owner</Badge>
+            <Badge variant="signal" size="sm">
+              Owner Tier
+            </Badge>
           </div>
 
-          <div className="space-y-4">
+          <div className="p-5 space-y-4">
             <Input
               label="Workspace Name"
               value={name}
@@ -83,22 +74,22 @@ export const WorkspaceSettingsPage = () => {
             />
 
             <Input
-              label="Slug Identifier"
+              label="Route Slug Identifier"
               value={slug}
               disabled
-              helperText="Workspace slugs are used in URLs and cannot be modified."
+              helperText="Immutable URL slug assigned on creation."
             />
 
             <Textarea
-              label="Workspace Purpose / Bio"
+              label="Workspace Purpose"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe your organization or team mission..."
+              placeholder="Describe your organization scope or mission..."
               rows={3}
             />
           </div>
 
-          <div className="pt-3 border-t border-warm-100 flex justify-end">
+          <div className="px-5 py-3.5 border-t-2 border-ink bg-paper-50 flex justify-end">
             <Button
               type="submit"
               variant="primary"
@@ -112,27 +103,31 @@ export const WorkspaceSettingsPage = () => {
         </Card>
 
         {/* Subscription & Tier */}
-        <Card padding="md" className="space-y-4">
-          <div className="flex items-center justify-between border-b border-warm-100 pb-3">
+        <Card padding="none" elevation="md">
+          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-warm-500" />
-              <h3 className="font-heading font-bold text-sm text-warm-900">
-                Subscription & Plan
+              <CreditCard className="w-4 h-4 text-ink stroke-[2.5]" />
+              <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
+                Plan & Allocation
               </h3>
             </div>
-            <Badge variant="sage" size="sm">Active</Badge>
+            <Badge variant="forest" size="sm">
+              Active
+            </Badge>
           </div>
 
-          <div className="flex items-center justify-between p-4 rounded-xl bg-warm-100/70 border border-warm-200">
+          <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
             <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="font-heading font-bold text-sm text-warm-900 capitalize">
-                  {workspace?.plan || 'Starter'} Plan
+              <div className="flex items-center gap-2.5">
+                <span className="font-display uppercase text-base text-ink">
+                  {workspace?.plan || 'Starter'} Tier
                 </span>
-                <span className="text-[11px] text-warm-500">&bull; Unlimited Projects</span>
+                <span className="text-[11px] font-mono text-ink-600 font-bold">
+                  // UNLIMITED BOARDS
+                </span>
               </div>
-              <p className="text-xs text-warm-500">
-                Current usage: <strong>{members.length}</strong> active members
+              <p className="text-xs font-mono text-ink-600">
+                Active seats: <strong className="text-ink">{members.length}</strong> members
               </p>
             </div>
 

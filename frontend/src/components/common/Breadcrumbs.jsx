@@ -1,17 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Home } from 'lucide-react';
+import { Home } from 'lucide-react';
 import { cn } from '../../utils/cn.js';
 
 export const Breadcrumbs = ({ items = [], className = '' }) => {
   return (
-    <nav className={cn("flex items-center gap-1.5 text-xs text-warm-500", className)} aria-label="Breadcrumb">
+    <nav
+      className={cn(
+        'inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-500 border-2 border-ink bg-white px-3 py-1.5 shadow-brutal-xs',
+        className
+      )}
+      aria-label="Breadcrumb"
+    >
       <Link
         to="/dashboard"
-        className="hover:text-warm-800 transition-colors p-0.5 rounded focus:outline-none"
+        className="hover:text-signal transition-colors focus-visible:outline-none flex items-center"
         aria-label="Dashboard"
       >
-        <Home className="w-3.5 h-3.5" />
+        <Home className="w-3.5 h-3.5 stroke-[2.25]" />
       </Link>
 
       {items.map((item, index) => {
@@ -19,15 +25,15 @@ export const Breadcrumbs = ({ items = [], className = '' }) => {
 
         return (
           <React.Fragment key={index}>
-            <ChevronRight className="w-3 h-3 text-warm-300 flex-shrink-0" />
+            <span className="text-ink font-bold">/</span>
             {isLast || !item.to ? (
-              <span className="font-semibold text-warm-800 truncate max-w-[200px]">
+              <span className="font-bold text-ink truncate max-w-[220px]">
                 {item.label}
               </span>
             ) : (
               <Link
                 to={item.to}
-                className="hover:text-warm-800 transition-colors truncate max-w-[150px]"
+                className="hover:text-signal transition-colors truncate max-w-[160px]"
               >
                 {item.label}
               </Link>

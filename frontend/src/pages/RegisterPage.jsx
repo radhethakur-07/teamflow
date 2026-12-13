@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   AlertCircle,
   RefreshCw,
-  Sparkles,
 } from 'lucide-react';
 import { useToast } from '../context/ToastContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -78,11 +77,13 @@ export const RegisterPage = () => {
 
     try {
       await register({ name, email, password });
-      toast.success('Account created! A 6-digit verification code was sent to your email.');
+      toast.success('Account created! Enter the 6-digit code sent to your email.');
       setStep('verify');
       setResendCooldown(60);
     } catch (err) {
-      setFormError(err.message || 'Registration failed. Please check your details and try again.');
+      setFormError(
+        err.message || 'Registration failed. Please check your details and try again.'
+      );
     } finally {
       setIsLoading(false);
     }
@@ -100,7 +101,7 @@ export const RegisterPage = () => {
 
     try {
       await verifyEmail({ email, otp });
-      toast.success('Email confirmed! Welcome to your TeamFlow workspace.');
+      toast.success('Email verified. Entering workspace.');
       navigate('/dashboard');
     } catch (err) {
       setFormError(err.message || 'Invalid or expired verification code.');
@@ -126,226 +127,230 @@ export const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-warm-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      {/* Brand Header */}
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center space-y-2">
-        <Link to="/" className="inline-flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-terracotta-500 text-white flex items-center justify-center font-heading font-bold text-lg shadow-warm-sm">
-            TF
-          </div>
-          <span className="font-heading font-extrabold text-2xl text-warm-900 tracking-tight">
-            TeamFlow
-          </span>
-        </Link>
-        <h2 className="text-xl font-heading font-bold text-warm-900 tracking-tight pt-2">
-          {step === 'form' ? 'Create your free workspace' : 'Confirm your email'}
-        </h2>
-        <p className="text-xs text-warm-500">
-          {step === 'form'
-            ? 'Get started in under 60 seconds. No credit card required.'
-            : `We sent a 6-digit verification code to ${email}`}
-        </p>
-      </div>
-
-      {/* Register Form / OTP Card */}
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <div className="bg-white py-8 px-6 sm:px-10 rounded-2xl border border-warm-200 shadow-warm-md space-y-5">
-          {/* Error Alert */}
-          {formError && (
-            <div className="p-3.5 rounded-xl bg-terracotta-50 border border-terracotta-200 flex items-start gap-2.5 text-xs text-terracotta-800">
-              <AlertCircle className="w-4 h-4 text-terracotta-600 shrink-0 mt-0.5" />
-              <div className="leading-relaxed">{formError}</div>
+    <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto sm:w-full sm:max-w-md space-y-6">
+        <div className="flex items-center justify-between">
+          <Link to="/" className="inline-flex items-center gap-3">
+            <div className="w-10 h-10 bg-signal border-2 border-ink shadow-brutal-xs text-ink flex items-center justify-center font-display text-lg">
+              TF
             </div>
-          )}
+            <span className="font-display text-2xl uppercase text-ink tracking-tight">
+              TeamFlow
+            </span>
+          </Link>
+          <span className="font-mono text-[11px] font-bold uppercase px-2 py-1 border-2 border-ink bg-white">
+            NEW // ACCOUNT
+          </span>
+        </div>
 
-          {step === 'form' ? (
-            <form onSubmit={handleRegister} className="space-y-4">
-              <Input
-                label="Full Name"
-                type="text"
-                leftIcon={User}
-                placeholder="e.g. Maya Lin"
-                value={name}
-                error={errors.name}
-                onChange={(e) => {
-                  setName(e.target.value);
-                  if (formError) setFormError('');
-                }}
-                required
-                autoFocus
-              />
+        <div className="bg-white border-2 border-ink shadow-brutal-xl">
+          <div className="px-6 py-5 bg-paper-100 border-b-2 border-ink text-left">
+            <h1 className="text-xl font-display uppercase text-ink tracking-tight">
+              {step === 'form' ? 'Provision Workspace' : 'Verify Work Email'}
+            </h1>
+            <p className="text-xs font-medium text-ink-600 mt-1">
+              {step === 'form'
+                ? 'Launch an isolated multi-project workspace in under a minute.'
+                : `Enter the 6-digit verification code sent to ${email}.`}
+            </p>
+          </div>
 
-              <Input
-                label="Work Email"
-                type="email"
-                leftIcon={Mail}
-                placeholder="maya@studio.com"
-                value={email}
-                error={errors.email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (formError) setFormError('');
-                }}
-                required
-              />
+          <div className="p-6 sm:p-8 space-y-5 text-left">
+            {formError && (
+              <div className="p-3.5 bg-crimson-50 border-2 border-ink shadow-brutal-xs flex items-start gap-2.5 text-xs font-semibold text-crimson-700">
+                <AlertCircle className="w-4 h-4 text-crimson-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                <div className="leading-relaxed">{formError}</div>
+              </div>
+            )}
 
-              <div className="space-y-1.5">
+            {step === 'form' ? (
+              <form onSubmit={handleRegister} className="space-y-4">
                 <Input
-                  label="Password"
-                  type={showPassword ? 'text' : 'password'}
-                  leftIcon={Lock}
-                  placeholder="At least 8 characters"
-                  value={password}
-                  error={errors.password}
+                  label="Full Name"
+                  type="text"
+                  leftIcon={User}
+                  placeholder="e.g. Maya Lin"
+                  value={name}
+                  error={errors.name}
                   onChange={(e) => {
-                    setPassword(e.target.value);
+                    setName(e.target.value);
                     if (formError) setFormError('');
                   }}
-                  rightElement={
-                    <button
-                      type="button"
-                      tabIndex={-1}
-                      onClick={() => setShowPassword(!showPassword)}
-                      className="text-warm-400 hover:text-warm-600 transition-colors focus:outline-none p-1"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    >
-                      {showPassword ? (
-                        <EyeOff className="w-4 h-4" />
-                      ) : (
-                        <Eye className="w-4 h-4" />
-                      )}
-                    </button>
-                  }
+                  required
+                  autoFocus
+                />
+
+                <Input
+                  label="Work Email"
+                  type="email"
+                  leftIcon={Mail}
+                  placeholder="maya@studio.com"
+                  value={email}
+                  error={errors.email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (formError) setFormError('');
+                  }}
                   required
                 />
 
-                {password && (
-                  <div className="space-y-1 pt-1">
-                    <div className="flex items-center justify-between text-[10px] text-warm-500">
-                      <span>Password Strength</span>
-                      <span className="font-bold text-warm-800">
-                        {strength >= 100
-                          ? 'Strong'
-                          : strength >= 50
-                          ? 'Good'
-                          : 'Weak'}
-                      </span>
-                    </div>
-                    <div className="w-full h-1.5 bg-warm-100 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full transition-all duration-300 rounded-full ${
-                          strength >= 100
-                            ? 'bg-sage-500'
-                            : strength >= 50
-                            ? 'bg-mustard-500'
-                            : 'bg-terracotta-500'
-                        }`}
-                        style={{ width: `${strength}%` }}
-                      />
-                    </div>
-                  </div>
-                )}
-              </div>
+                <div className="space-y-2">
+                  <Input
+                    label="Password"
+                    type={showPassword ? 'text' : 'password'}
+                    leftIcon={Lock}
+                    placeholder="At least 8 characters"
+                    value={password}
+                    error={errors.password}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      if (formError) setFormError('');
+                    }}
+                    rightElement={
+                      <button
+                        type="button"
+                        tabIndex={-1}
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="text-ink hover:text-signal transition-colors focus:outline-none p-1"
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      >
+                        {showPassword ? (
+                          <EyeOff className="w-4 h-4 stroke-[2.25]" />
+                        ) : (
+                          <Eye className="w-4 h-4 stroke-[2.25]" />
+                        )}
+                      </button>
+                    }
+                    required
+                  />
 
-              <Checkbox
-                label="I agree to the Terms of Service & Privacy Policy"
-                checked={agreeTerms}
-                onChange={setAgreeTerms}
-              />
-              {errors.terms && (
-                <p className="text-xs text-terracotta-600 font-medium">
-                  {errors.terms}
-                </p>
-              )}
-
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                isLoading={isLoading}
-                className="w-full"
-                rightIcon={ArrowRight}
-              >
-                Create Workspace & Continue
-              </Button>
-            </form>
-          ) : (
-            <form onSubmit={handleVerifyOtp} className="space-y-4">
-              <div className="text-center pb-2">
-                <div className="w-12 h-12 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center mx-auto mb-2">
-                  <CheckCircle2 className="w-6 h-6 text-sage-600" />
+                  {password && (
+                    <div className="space-y-1.5 pt-1">
+                      <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase text-ink">
+                        <span>Entropy Check</span>
+                        <span>
+                          {strength >= 100 ? 'STRONG' : strength >= 50 ? 'GOOD' : 'WEAK'}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-4 gap-1 h-2">
+                        {[25, 50, 75, 100].map((threshold) => (
+                          <div
+                            key={threshold}
+                            className={`border border-ink ${
+                              strength >= threshold
+                                ? strength >= 100
+                                  ? 'bg-forest-500'
+                                  : strength >= 50
+                                  ? 'bg-ochre-400'
+                                  : 'bg-signal'
+                                : 'bg-paper-100'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <p className="text-xs text-warm-600">
-                  Please enter the 6-digit confirmation code delivered to{' '}
-                  <strong className="text-warm-900">{email}</strong> via Brevo email.
-                </p>
-              </div>
 
-              <Input
-                label="6-Digit Verification Code"
-                type="text"
-                placeholder="123456"
-                maxLength={6}
-                value={otp}
-                onChange={(e) => {
-                  const cleaned = e.target.value.replace(/\D/g, '').slice(0, 6);
-                  setOtp(cleaned);
-                  if (formError) setFormError('');
-                }}
-                className="font-mono text-center tracking-[0.3em] text-lg font-bold"
-                required
-                autoFocus
-              />
+                <Checkbox
+                  label="I agree to the Terms of Service & Privacy Policy"
+                  checked={agreeTerms}
+                  onChange={setAgreeTerms}
+                />
+                {errors.terms && (
+                  <p className="text-xs font-mono font-bold text-crimson-600">
+                    ERR: {errors.terms}
+                  </p>
+                )}
 
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                isLoading={isLoading}
-                disabled={otp.length !== 6}
-                className="w-full"
-              >
-                Verify & Enter Workspace
-              </Button>
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  isLoading={isLoading}
+                  className="w-full"
+                  rightIcon={ArrowRight}
+                >
+                  Create Workspace & Verify
+                </Button>
+              </form>
+            ) : (
+              <form onSubmit={handleVerifyOtp} className="space-y-4">
+                <div className="flex items-center gap-3 p-3.5 bg-forest-50 border-2 border-ink">
+                  <div className="w-10 h-10 bg-forest-500 border-2 border-ink text-white flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="w-5 h-5 stroke-[2.5]" />
+                  </div>
+                  <p className="text-xs font-medium text-ink leading-snug">
+                    Enter the 6-digit OTP sent to <strong className="font-mono">{email}</strong> via Brevo transactional email.
+                  </p>
+                </div>
 
-              <div className="flex items-center justify-between text-xs pt-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStep('form');
-                    setOtp('');
-                    setFormError('');
+                <Input
+                  label="6-Digit Verification Code"
+                  type="text"
+                  placeholder="123456"
+                  maxLength={6}
+                  value={otp}
+                  onChange={(e) => {
+                    const cleaned = e.target.value.replace(/\D/g, '').slice(0, 6);
+                    setOtp(cleaned);
+                    if (formError) setFormError('');
                   }}
-                  className="text-warm-500 hover:text-warm-700 underline"
-                >
-                  Change email
-                </button>
+                  className="font-mono text-center tracking-[0.35em] text-lg font-bold"
+                  required
+                  autoFocus
+                />
 
-                <button
-                  type="button"
-                  onClick={handleResend}
-                  disabled={resendCooldown > 0 || isLoading}
-                  className="inline-flex items-center gap-1 font-semibold text-terracotta-600 hover:text-terracotta-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                <Button
+                  type="submit"
+                  variant="primary"
+                  size="md"
+                  isLoading={isLoading}
+                  disabled={otp.length !== 6}
+                  className="w-full"
                 >
-                  <RefreshCw className="w-3 h-3" />
-                  <span>
-                    {resendCooldown > 0
-                      ? `Resend in ${resendCooldown}s`
-                      : 'Resend Code'}
-                  </span>
-                </button>
-              </div>
-            </form>
-          )}
+                  Confirm Code & Continue
+                </Button>
 
-          <div className="text-center text-xs text-warm-500 pt-2 border-t border-warm-100">
-            Already have an account?{' '}
-            <Link
-              to="/login"
-              className="font-bold text-terracotta-600 hover:underline"
-            >
-              Sign in
-            </Link>
+                <div className="flex items-center justify-between text-xs pt-2 font-mono font-bold">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStep('form');
+                      setOtp('');
+                      setFormError('');
+                    }}
+                    className="text-ink-600 hover:text-ink underline uppercase"
+                  >
+                    Change email
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleResend}
+                    disabled={resendCooldown > 0 || isLoading}
+                    className="inline-flex items-center gap-1 uppercase text-ink hover:text-signal disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <RefreshCw className="w-3 h-3 stroke-[2.5]" />
+                    <span>
+                      {resendCooldown > 0
+                        ? `Resend in ${resendCooldown}s`
+                        : 'Resend Code'}
+                    </span>
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <div className="text-center text-xs font-medium text-ink-600 pt-4 border-t-2 border-ink">
+              Already registered?{' '}
+              <Link
+                to="/login"
+                className="font-heading font-extrabold uppercase text-ink hover:text-signal underline"
+              >
+                Sign in
+              </Link>
+            </div>
           </div>
         </div>
       </div>

@@ -3,38 +3,70 @@ import { cn } from '../../utils/cn.js';
 
 export const Badge = ({
   children,
-  variant = 'sage',
+  variant = 'ink',
   size = 'md',
   dot = false,
   className = '',
+  title,
 }) => {
-  const baseStyles = "inline-flex items-center font-medium rounded-full transition-colors";
+  const baseStyles =
+    'inline-flex items-center font-mono font-bold uppercase tracking-wider border-2 border-ink select-none';
 
+  // Strict Brutalist palette mapping (supports both semantic tokens and legacy aliases without purple)
   const variants = {
-    sage: "bg-sage-100 text-sage-600 border border-sage-200",
-    mustard: "bg-mustard-100 text-mustard-600 border border-mustard-200",
-    terracotta: "bg-terracotta-100 text-terracotta-600 border border-terracotta-200",
-    lavender: "bg-lavender-100 text-lavender-600 border border-lavender-200",
-    charcoal: "bg-warm-100 text-warm-800 border border-warm-200",
+    signal: 'bg-signal text-ink',
+    terracotta: 'bg-signal text-ink',
+    forest: 'bg-forest-50 text-forest-700',
+    sage: 'bg-forest-50 text-forest-700',
+    ochre: 'bg-ochre-400 text-ink',
+    mustard: 'bg-ochre-400 text-ink',
+    cobalt: 'bg-cobalt-500 text-white',
+    lavender: 'bg-cobalt-500 text-white',
+    crimson: 'bg-crimson-500 text-white',
+    ink: 'bg-paper-100 text-ink',
+    charcoal: 'bg-paper-100 text-ink',
+    solid: 'bg-ink text-white',
   };
 
   const dotColors = {
-    sage: "bg-sage-500",
-    mustard: "bg-mustard-500",
-    terracotta: "bg-terracotta-500",
-    lavender: "bg-lavender-500",
-    charcoal: "bg-warm-500",
+    signal: 'bg-ink',
+    terracotta: 'bg-ink',
+    forest: 'bg-forest-500',
+    sage: 'bg-forest-500',
+    ochre: 'bg-ink',
+    mustard: 'bg-ink',
+    cobalt: 'bg-white',
+    lavender: 'bg-white',
+    crimson: 'bg-white',
+    ink: 'bg-signal',
+    charcoal: 'bg-signal',
+    solid: 'bg-signal',
   };
 
   const sizes = {
-    sm: "text-[11px] px-2 py-0.5 gap-1.5",
-    md: "text-xs px-2.5 py-1 gap-1.5",
-    lg: "text-sm px-3 py-1.5 gap-2",
+    sm: 'text-[10px] px-1.5 py-0.5 gap-1.5',
+    md: 'text-[11px] px-2 py-0.5 gap-1.5',
+    lg: 'text-xs px-2.5 py-1 gap-2',
   };
 
   return (
-    <span className={cn(baseStyles, variants[variant], sizes[size], className)}>
-      {dot && <span className={cn("w-1.5 h-1.5 rounded-full animate-pulse", dotColors[variant])} />}
+    <span
+      title={title}
+      className={cn(
+        baseStyles,
+        variants[variant] || variants.ink,
+        sizes[size] || sizes.md,
+        className
+      )}
+    >
+      {dot && (
+        <span
+          className={cn(
+            'w-2 h-2 border border-ink shrink-0',
+            dotColors[variant] || dotColors.ink
+          )}
+        />
+      )}
       <span>{children}</span>
     </span>
   );

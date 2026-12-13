@@ -39,80 +39,82 @@ export const ProfileDropdown = ({ isOpen, onClose }) => {
   return (
     <>
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-64 rounded-2xl bg-white shadow-warm-lg border border-warm-200 z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150 text-left">
+        <div className="absolute right-0 mt-2 w-68 bg-white border-2 border-ink shadow-brutal-lg z-50 text-left">
           {/* Profile Header */}
-          <div className="p-4 border-b border-warm-200 bg-warm-50/50 flex items-center gap-3">
+          <div className="p-4 border-b-2 border-ink bg-paper-100 flex items-center gap-3">
             <Avatar
               src={user?.avatarUrl}
               name={displayName}
               size="md"
               status="online"
             />
-            <div className="overflow-hidden">
-              <p className="text-xs font-heading font-bold text-warm-900 truncate">
+            <div className="overflow-hidden min-w-0">
+              <p className="text-xs font-heading font-extrabold uppercase text-ink truncate">
                 {displayName}
               </p>
-              <p className="text-[11px] text-warm-500 truncate">{displayEmail}</p>
-              <Badge variant="terracotta" size="sm" className="mt-1">
+              <p className="text-[11px] font-mono text-ink-500 truncate mb-1">
+                {displayEmail}
+              </p>
+              <Badge variant="signal" size="sm">
                 {displayRole}
               </Badge>
             </div>
           </div>
 
           {/* Links */}
-          <div className="p-1.5 space-y-0.5 text-xs text-warm-700">
+          <div className="p-1.5 space-y-1 text-xs font-heading font-bold uppercase text-ink">
             <Link
               to="/settings/profile"
               onClick={onClose}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-warm-100 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 border border-transparent hover:border-ink hover:bg-paper-100 transition-colors"
             >
-              <User className="w-4 h-4 text-warm-400" />
+              <User className="w-4 h-4 stroke-[2.25]" />
               <span>Profile Settings</span>
             </Link>
 
             <Link
               to="/settings/workspace"
               onClick={onClose}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-warm-100 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 border border-transparent hover:border-ink hover:bg-paper-100 transition-colors"
             >
-              <Settings className="w-4 h-4 text-warm-400" />
+              <Settings className="w-4 h-4 stroke-[2.25]" />
               <span>Workspace Settings</span>
             </Link>
 
             <Link
               to="/status"
               onClick={onClose}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-warm-100 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 border border-transparent hover:border-ink hover:bg-paper-100 transition-colors"
             >
-              <Activity className="w-4 h-4 text-sage-500" />
+              <Activity className="w-4 h-4 text-forest-500 stroke-[2.5]" />
               <span>Infrastructure Status</span>
             </Link>
           </div>
 
           {/* Logout */}
-          <div className="p-1.5 border-t border-warm-200">
+          <div className="p-1.5 border-t-2 border-ink bg-paper-50">
             <button
               type="button"
               onClick={() => {
                 setShowLogoutConfirm(true);
                 onClose && onClose();
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-terracotta-600 hover:bg-terracotta-50 transition-colors text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2 text-xs font-heading font-bold uppercase text-crimson-600 hover:bg-crimson-500 hover:text-white border border-transparent hover:border-ink transition-colors text-left"
             >
-              <LogOut className="w-4 h-4" />
+              <LogOut className="w-4 h-4 stroke-[2.25]" />
               <span>Sign Out</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Logout Confirmation Dialog */}
+      {/* Portaled Logout Confirmation Dialog */}
       <ConfirmDialog
         isOpen={showLogoutConfirm}
         onClose={() => setShowLogoutConfirm(false)}
         onConfirm={handleConfirmLogout}
         title="Sign Out of TeamFlow?"
-        message="Are you sure you want to end your current session? You will need to sign in again to access your boards and workspaces."
+        message="Confirm ending your current session. Re-authentication is required to access private boards."
         confirmText="Sign Out"
         cancelText="Stay Signed In"
         variant="warning"

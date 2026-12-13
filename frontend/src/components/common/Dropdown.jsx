@@ -30,14 +30,14 @@ export const Dropdown = ({
   return (
     <div className="relative inline-block text-left" ref={dropdownRef}>
       <div onClick={() => setIsOpen(!isOpen)}>
-        {trigger(isOpen)}
+        {typeof trigger === 'function' ? trigger(isOpen) : trigger}
       </div>
 
       {isOpen && (
         <div
           className={cn(
-            "absolute z-40 mt-2 min-w-[180px] rounded-xl bg-white p-1.5 shadow-warm-md border border-warm-200 animate-in fade-in zoom-in-95 duration-150 focus:outline-none",
-            alignments[align],
+            'absolute z-50 mt-2 min-w-[200px] bg-white p-1.5 border-2 border-ink shadow-brutal-md focus:outline-none',
+            alignments[align] || alignments.right,
             className
           )}
           onClick={() => setIsOpen(false)}
@@ -61,14 +61,14 @@ export const DropdownItem = ({
       type="button"
       onClick={onClick}
       className={cn(
-        "w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-lg transition-colors text-left focus:outline-none",
+        'w-full flex items-center gap-2.5 px-3 py-2 text-xs font-heading font-bold transition-colors text-left focus-visible:outline-none',
         danger
-          ? "text-terracotta-600 hover:bg-terracotta-50"
-          : "text-warm-700 hover:bg-warm-100 hover:text-warm-900",
+          ? 'text-crimson-600 hover:bg-crimson-50'
+          : 'text-ink hover:bg-paper-100',
         className
       )}
     >
-      {Icon && <Icon className="w-4 h-4 flex-shrink-0" />}
+      {Icon && <Icon className="w-4 h-4 flex-shrink-0 stroke-[2.25]" />}
       <span>{children}</span>
     </button>
   );

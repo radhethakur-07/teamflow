@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
-import { 
-  Users, 
-  UserPlus, 
-  Search, 
-  Mail, 
-  ShieldCheck, 
+import {
+  UserPlus,
+  Search,
+  Mail,
   MoreHorizontal,
   Trash2,
   FolderGit2,
   Plus,
-  Crown
+  Crown,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext.jsx';
 import Avatar from '../components/common/Avatar.jsx';
@@ -23,16 +21,14 @@ import Dropdown, { DropdownItem } from '../components/common/Dropdown.jsx';
 import EmptyState from '../components/common/EmptyState.jsx';
 
 export const TeamMembersPage = () => {
-  const { 
-    members, 
-    teams, 
-    inviteMember, 
-    updateMemberRole, 
-    removeMember, 
-    createTeam, 
+  const {
+    members,
+    teams,
+    inviteMember,
+    updateMemberRole,
+    removeMember,
+    createTeam,
     deleteTeam,
-    workspace,
-    currentUser 
   } = useApp();
 
   const [activeTab, setActiveTab] = useState('members');
@@ -96,32 +92,40 @@ export const TeamMembersPage = () => {
 
   const getRoleBadgeVariant = (role) => {
     switch (role) {
-      case 'workspace_owner': return 'terracotta';
-      case 'admin': return 'sage';
-      case 'project_manager': return 'mustard';
-      default: return 'charcoal';
+      case 'workspace_owner':
+        return 'signal';
+      case 'admin':
+        return 'forest';
+      case 'project_manager':
+        return 'ochre';
+      default:
+        return 'ink';
     }
   };
 
   const formatRoleLabel = (role) => {
     switch (role) {
-      case 'workspace_owner': return 'Workspace Owner';
-      case 'admin': return 'Administrator';
-      case 'project_manager': return 'Project Manager';
-      default: return 'Team Member';
+      case 'workspace_owner':
+        return 'Owner';
+      case 'admin':
+        return 'Admin';
+      case 'project_manager':
+        return 'Project Mgr';
+      default:
+        return 'Member';
     }
   };
 
   return (
     <div className="space-y-6 text-left">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b-2 border-ink">
         <div>
-          <h1 className="text-2xl font-heading font-extrabold text-warm-900 tracking-tight">
-            Team & Membership
+          <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
+            Team & Role Roster
           </h1>
-          <p className="text-xs text-warm-500">
-            Manage your workspace roster, roles, and collaborative team squads.
+          <p className="text-xs font-mono font-medium text-ink-600 mt-1">
+            WORKSPACE MEMBERSHIP, RBAC CLEARANCE TIERS, AND SQUADS
           </p>
         </div>
 
@@ -154,14 +158,13 @@ export const TeamMembersPage = () => {
         onChange={setActiveTab}
         tabs={[
           { id: 'members', label: `Members (${members.length})` },
-          { id: 'teams', label: `Teams (${teams.length})` },
+          { id: 'teams', label: `Squads (${teams.length})` },
         ]}
       />
 
       {/* TAB 1: MEMBERS */}
       <TabPanel id="members" activeTab={activeTab}>
         <div className="space-y-4">
-          {/* Search bar */}
           <div className="max-w-md">
             <Input
               leftIcon={Search}
@@ -171,27 +174,28 @@ export const TeamMembersPage = () => {
             />
           </div>
 
-          {/* Members Table */}
-          <div className="bg-white rounded-2xl border border-warm-200 shadow-warm-sm overflow-hidden">
+          <div className="bg-white border-2 border-ink shadow-brutal-md overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs text-warm-700">
-                <thead className="bg-warm-50/80 border-b border-warm-200 uppercase font-heading font-bold text-[10px] tracking-wider text-warm-500">
+              <table className="w-full text-left text-xs text-ink">
+                <thead className="bg-paper-100 border-b-2 border-ink uppercase font-mono font-bold text-[10px] tracking-wider text-ink">
                   <tr>
-                    <th className="py-3.5 px-4 sm:px-6">Member</th>
-                    <th className="py-3.5 px-4">Role</th>
-                    <th className="py-3.5 px-4 hidden sm:table-cell">Status</th>
+                    <th className="py-3.5 px-4 sm:px-6 border-r-2 border-ink">Member</th>
+                    <th className="py-3.5 px-4 border-r-2 border-ink">Clearance Role</th>
+                    <th className="py-3.5 px-4 hidden sm:table-cell border-r-2 border-ink">
+                      State
+                    </th>
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-warm-100">
+                <tbody className="divide-y-2 divide-ink">
                   {filteredMembers.map((member) => {
                     const userObj = member.user || member;
                     const memberId = member._id || member.id;
                     const isOwner = member.role === 'workspace_owner';
 
                     return (
-                      <tr key={memberId} className="hover:bg-warm-50/50 transition-colors">
-                        <td className="py-3.5 px-4 sm:px-6">
+                      <tr key={memberId} className="hover:bg-paper-50 transition-colors">
+                        <td className="py-3.5 px-4 sm:px-6 border-r-2 border-ink">
                           <div className="flex items-center gap-3">
                             <Avatar
                               src={userObj.avatarUrl || userObj.avatar}
@@ -199,26 +203,31 @@ export const TeamMembersPage = () => {
                               size="md"
                             />
                             <div>
-                              <div className="font-heading font-bold text-warm-900 flex items-center gap-1.5">
+                              <div className="font-heading font-extrabold text-ink flex items-center gap-1.5">
                                 <span>{userObj.name}</span>
                                 {isOwner && (
-                                  <Crown className="w-3.5 h-3.5 text-terracotta-500 inline" title="Workspace Owner" />
+                                  <Crown
+                                    className="w-3.5 h-3.5 text-signal inline stroke-[2.5]"
+                                    title="Workspace Owner"
+                                  />
                                 )}
                               </div>
-                              <p className="text-[11px] text-warm-500">{userObj.email}</p>
+                              <p className="text-[11px] font-mono text-ink-600">
+                                {userObj.email}
+                              </p>
                             </div>
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4">
+                        <td className="py-3.5 px-4 border-r-2 border-ink">
                           <Badge variant={getRoleBadgeVariant(member.role)} size="sm">
                             {formatRoleLabel(member.role)}
                           </Badge>
                         </td>
 
-                        <td className="py-3.5 px-4 hidden sm:table-cell">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-warm-600 capitalize">
-                            <span className="w-1.5 h-1.5 rounded-full bg-sage-500" />
+                        <td className="py-3.5 px-4 hidden sm:table-cell border-r-2 border-ink">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-forest-700">
+                            <span className="w-2 h-2 bg-forest-500 border border-ink" />
                             {member.status || 'active'}
                           </span>
                         </td>
@@ -230,30 +239,35 @@ export const TeamMembersPage = () => {
                               trigger={
                                 <button
                                   type="button"
-                                  className="p-1 rounded-md text-warm-400 hover:text-warm-700 hover:bg-warm-100"
+                                  className="p-1.5 border border-ink bg-white text-ink hover:bg-ochre-400 transition-colors"
+                                  aria-label="Member actions"
                                 >
-                                  <MoreHorizontal className="w-4 h-4" />
+                                  <MoreHorizontal className="w-4 h-4 stroke-[2.5]" />
                                 </button>
                               }
                             >
-                              <div className="px-3 py-1.5 text-[10px] uppercase font-bold text-warm-400">
-                                Change Role
+                              <div className="px-3 py-1.5 text-[10px] font-mono uppercase font-bold text-ink-500 border-b border-ink/20 mb-1">
+                                Assign Role
                               </div>
                               <DropdownItem onClick={() => updateMemberRole(memberId, 'admin')}>
                                 Administrator
                               </DropdownItem>
-                              <DropdownItem onClick={() => updateMemberRole(memberId, 'project_manager')}>
+                              <DropdownItem
+                                onClick={() => updateMemberRole(memberId, 'project_manager')}
+                              >
                                 Project Manager
                               </DropdownItem>
-                              <DropdownItem onClick={() => updateMemberRole(memberId, 'team_member')}>
+                              <DropdownItem
+                                onClick={() => updateMemberRole(memberId, 'team_member')}
+                              >
                                 Team Member
                               </DropdownItem>
-                              <div className="border-t border-warm-100 my-1" />
+                              <div className="border-t-2 border-ink my-1" />
                               <DropdownItem
                                 onClick={() => removeMember(memberId)}
-                                className="text-terracotta-600 font-bold"
+                                danger
                               >
-                                Remove from Workspace
+                                Remove Member
                               </DropdownItem>
                             </Dropdown>
                           )}
@@ -264,8 +278,11 @@ export const TeamMembersPage = () => {
 
                   {filteredMembers.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="py-12 text-center text-warm-400">
-                        No team members matching your search criteria.
+                      <td
+                        colSpan={4}
+                        className="py-12 text-center font-mono text-xs text-ink-500"
+                      >
+                        No members match your filter criteria.
                       </td>
                     </tr>
                   )}
@@ -278,64 +295,63 @@ export const TeamMembersPage = () => {
 
       {/* TAB 2: TEAMS */}
       <TabPanel id="teams" activeTab={activeTab}>
-        <div className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {teams.map((team) => {
-              const teamId = team._id || team.id;
-              const memberCount = (team.memberIds || []).length;
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {teams.map((team) => {
+            const teamId = team._id || team.id;
+            const memberCount = (team.memberIds || []).length;
 
-              return (
-                <div
-                  key={teamId}
-                  className="bg-white rounded-2xl border border-warm-200 p-5 shadow-warm-sm hover:shadow-warm-md transition-all space-y-3"
-                >
-                  <div className="flex items-start justify-between">
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <FolderGit2 className="w-4 h-4 text-terracotta-500" />
-                        <h3 className="font-heading font-bold text-sm text-warm-900">
-                          {team.name}
-                        </h3>
-                      </div>
-                      <p className="text-xs text-warm-500 line-clamp-2">
-                        {team.description || 'No description provided.'}
-                      </p>
+            return (
+              <div
+                key={teamId}
+                className="bg-white border-2 border-ink shadow-brutal-sm flex flex-col justify-between"
+              >
+                <div className="p-5 space-y-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <FolderGit2 className="w-4 h-4 text-signal stroke-[2.5]" />
+                      <h3 className="font-heading font-extrabold uppercase text-sm text-ink">
+                        {team.name}
+                      </h3>
                     </div>
 
                     <button
                       type="button"
                       onClick={() => deleteTeam(teamId)}
-                      className="text-warm-400 hover:text-terracotta-600 p-1 rounded-md"
+                      className="text-ink hover:text-crimson-600 border border-ink p-1 hover:bg-crimson-50 transition-colors"
                       title="Delete team"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-3.5 h-3.5 stroke-[2.25]" />
                     </button>
                   </div>
 
-                  <div className="pt-2 border-t border-warm-100 flex items-center justify-between text-xs text-warm-500">
-                    <span>{memberCount} Assigned Members</span>
-                    {team.leadId && (
-                      <span className="font-semibold text-warm-700">
-                        Lead: {team.leadId.name || 'Lead'}
-                      </span>
-                    )}
-                  </div>
+                  <p className="text-xs font-medium text-ink-600 line-clamp-2 leading-relaxed">
+                    {team.description || 'No description provided.'}
+                  </p>
                 </div>
-              );
-            })}
 
-            {teams.length === 0 && (
-              <div className="col-span-full">
-                <EmptyState
-                  icon={FolderGit2}
-                  title="No functional teams created yet"
-                  description="Group your collaborators into focused functional teams (e.g. Design, Frontend, DevOps) to streamline project assignments."
-                  actionLabel="Create Team"
-                  onAction={() => setIsCreateTeamOpen(true)}
-                />
+                <div className="px-5 py-3 border-t-2 border-ink bg-paper-50 flex items-center justify-between text-[11px] font-mono font-bold text-ink">
+                  <span className="tabular-nums">{memberCount} MEMBERS</span>
+                  {team.leadId && (
+                    <span className="uppercase">
+                      LEAD: {team.leadId.name || 'Assigned'}
+                    </span>
+                  )}
+                </div>
               </div>
-            )}
-          </div>
+            );
+          })}
+
+          {teams.length === 0 && (
+            <div className="col-span-full">
+              <EmptyState
+                icon={FolderGit2}
+                title="No team squads configured"
+                description="Group collaborators into functional squads (e.g. Core API, Frontend UI, QA) for structured ownership."
+                actionLabel="Create Team"
+                onAction={() => setIsCreateTeamOpen(true)}
+              />
+            </div>
+          )}
         </div>
       </TabPanel>
 
@@ -344,12 +360,12 @@ export const TeamMembersPage = () => {
         isOpen={isInviteModalOpen}
         onClose={() => setIsInviteModalOpen(false)}
         title="Invite New Colleague"
-        description="Send an invitation link to collaborate on this workspace."
+        description="Dispatch a workspace invitation link with initial role permissions."
         maxWidth="sm"
       >
         <form onSubmit={handleSendInvite} className="space-y-4">
           <Input
-            label="Colleague's Work Email"
+            label="Colleague Email"
             type="email"
             leftIcon={Mail}
             placeholder="colleague@company.com"
@@ -360,7 +376,7 @@ export const TeamMembersPage = () => {
           />
 
           <Select
-            label="Initial Workspace Role"
+            label="Workspace Clearance"
             value={inviteRole}
             onChange={(e) => setInviteRole(e.target.value)}
             options={[
@@ -370,7 +386,7 @@ export const TeamMembersPage = () => {
             ]}
           />
 
-          <div className="flex items-center justify-end gap-2.5 pt-2">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-ink">
             <Button
               type="button"
               variant="secondary"
@@ -396,12 +412,12 @@ export const TeamMembersPage = () => {
         isOpen={isCreateTeamOpen}
         onClose={() => setIsCreateTeamOpen(false)}
         title="Create Team Squad"
-        description="Organize workspace members into functional teams."
+        description="Organize workspace collaborators into dedicated engineering or delivery groups."
         maxWidth="sm"
       >
         <form onSubmit={handleCreateTeamSubmit} className="space-y-4">
           <Input
-            label="Team Name"
+            label="Squad Name"
             placeholder="e.g. Frontend Engineering"
             value={teamName}
             onChange={(e) => setTeamName(e.target.value)}
@@ -411,12 +427,12 @@ export const TeamMembersPage = () => {
 
           <Input
             label="Description (Optional)"
-            placeholder="e.g. UI architecture, React components, and design system"
+            placeholder="e.g. UI architecture and design tokens"
             value={teamDescription}
             onChange={(e) => setTeamDescription(e.target.value)}
           />
 
-          <div className="flex items-center justify-end gap-2.5 pt-2">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-ink">
             <Button
               type="button"
               variant="secondary"

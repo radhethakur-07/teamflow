@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { User, Mail, Lock, Upload, Save, Check, Bell, BellRing, Palette } from 'lucide-react';
+import { Lock, Save, BellRing } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import authService from '../services/authService.js';
@@ -21,11 +21,19 @@ export const ProfileSettingsPage = () => {
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || '');
 
   // Notification Preferences
-  const [emailTaskAssigned, setEmailTaskAssigned] = useState(user?.preferences?.emailTaskAssigned ?? true);
-  const [emailComments, setEmailComments] = useState(user?.preferences?.emailComments ?? true);
-  const [emailDueSoon, setEmailDueSoon] = useState(user?.preferences?.emailDueSoon ?? true);
-  const [inAppNotifications, setInAppNotifications] = useState(user?.preferences?.inAppNotifications ?? true);
-  const [theme, setTheme] = useState(user?.preferences?.theme || 'warm');
+  const [emailTaskAssigned, setEmailTaskAssigned] = useState(
+    user?.preferences?.emailTaskAssigned ?? true
+  );
+  const [emailComments, setEmailComments] = useState(
+    user?.preferences?.emailComments ?? true
+  );
+  const [emailDueSoon, setEmailDueSoon] = useState(
+    user?.preferences?.emailDueSoon ?? true
+  );
+  const [inAppNotifications, setInAppNotifications] = useState(
+    user?.preferences?.inAppNotifications ?? true
+  );
+  const [theme, setTheme] = useState(user?.preferences?.theme || 'brutalist');
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -45,7 +53,7 @@ export const ProfileSettingsPage = () => {
         setEmailComments(user.preferences.emailComments ?? true);
         setEmailDueSoon(user.preferences.emailDueSoon ?? true);
         setInAppNotifications(user.preferences.inAppNotifications ?? true);
-        setTheme(user.preferences.theme || 'warm');
+        setTheme(user.preferences.theme || 'brutalist');
       }
     }
   }, [user]);
@@ -68,7 +76,7 @@ export const ProfileSettingsPage = () => {
           theme,
         },
       });
-      toast.success('Profile settings and preferences saved successfully!');
+      toast.success('Profile settings and notification channels saved.');
     } catch (err) {
       toast.error(err.message || 'Failed to update profile.');
     } finally {
@@ -88,11 +96,13 @@ export const ProfileSettingsPage = () => {
     setIsChangingPass(true);
     try {
       await authService.updatePassword({ currentPassword, newPassword });
-      toast.success('Account password updated successfully.');
+      toast.success('Password updated successfully.');
       setCurrentPassword('');
       setNewPassword('');
     } catch (err) {
-      toast.error(err.message || 'Failed to change password. Verify your current password.');
+      toast.error(
+        err.message || 'Failed to change password. Verify your current password.'
+      );
     } finally {
       setIsChangingPass(false);
     }
@@ -101,28 +111,26 @@ export const ProfileSettingsPage = () => {
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-heading font-extrabold text-warm-900 tracking-tight">
-          Profile & Preferences
+      <div className="pb-5 border-b-2 border-ink">
+        <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
+          Profile & Credentials
         </h1>
-        <p className="text-xs text-warm-500">
-          Manage your personal account details, notification channels, and security credentials.
+        <p className="text-xs font-mono font-medium text-ink-600 mt-1">
+          IDENTITY METADATA, ALERT PREFERENCES, AND PASSWORD SECURITY
         </p>
       </div>
 
       <form onSubmit={handleSaveProfile} className="space-y-6">
         {/* Avatar Section */}
-        <Card padding="md" className="space-y-4">
-          <h3 className="font-heading font-bold text-sm text-warm-900">
-            Profile Photo & Identity
-          </h3>
+        <Card padding="none" elevation="md">
+          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink">
+            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
+              Avatar & Visual Identity
+            </h3>
+          </div>
 
-          <div className="flex items-center gap-5">
-            <Avatar
-              src={avatarUrl}
-              name={name || 'User'}
-              size="xl"
-            />
+          <div className="p-5 flex flex-col sm:flex-row sm:items-center gap-5">
+            <Avatar src={avatarUrl} name={name || 'User'} size="xl" />
             <div className="space-y-1.5 flex-1 max-w-md">
               <Input
                 label="Avatar Image URL (Optional)"
@@ -130,127 +138,104 @@ export const ProfileSettingsPage = () => {
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
               />
-              <p className="text-[11px] text-warm-400">
-                Recommended: Direct image URL (JPG, PNG, or WebP).
+              <p className="text-[11px] font-mono text-ink-500">
+                Supports direct PNG, JPG, or WebP asset URLs.
               </p>
             </div>
           </div>
         </Card>
 
         {/* General Details */}
-        <Card padding="md" className="space-y-4">
-          <h3 className="font-heading font-bold text-sm text-warm-900">
-            Personal Information
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Input
-              label="Full Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
-
-            <Input
-              label="Work Email"
-              type="email"
-              value={email}
-              disabled
-              helperText="Contact workspace administrator to change login email."
-            />
+        <Card padding="none" elevation="md">
+          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink">
+            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
+              Personal Record
+            </h3>
           </div>
 
-          <Input
-            label="Job Title"
-            value={jobTitle}
-            onChange={(e) => setJobTitle(e.target.value)}
-            placeholder="e.g. Senior Software Architect"
-          />
+          <div className="p-5 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <Input
+                label="Full Name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
 
-          <Textarea
-            label="Professional Bio"
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            placeholder="Share what initiatives you are leading..."
-            rows={3}
-          />
+              <Input
+                label="Work Email"
+                type="email"
+                value={email}
+                disabled
+                helperText="Contact a workspace admin to migrate email."
+              />
+            </div>
+
+            <Input
+              label="Role / Title"
+              value={jobTitle}
+              onChange={(e) => setJobTitle(e.target.value)}
+              placeholder="e.g. Senior Systems Architect"
+            />
+
+            <Textarea
+              label="Engineering Bio"
+              value={bio}
+              onChange={(e) => setBio(e.target.value)}
+              placeholder="Outline current responsibilities or active initiatives..."
+              rows={3}
+            />
+          </div>
         </Card>
 
         {/* Notification Preferences */}
-        <Card padding="md" className="space-y-4">
-          <div className="flex items-center gap-2">
-            <BellRing className="w-4 h-4 text-terracotta-600" />
-            <h3 className="font-heading font-bold text-sm text-warm-900">
-              Notification Preferences
+        <Card padding="none" elevation="md">
+          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink flex items-center gap-2">
+            <BellRing className="w-4 h-4 text-signal stroke-[2.5]" />
+            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
+              Notification Rules
             </h3>
           </div>
-          <p className="text-xs text-warm-500">
-            Choose what alerts and digest emails you receive from TeamFlow.
-          </p>
 
-          <div className="space-y-3 pt-1">
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-warm-50/70 border border-warm-100">
+          <div className="divide-y-2 divide-ink">
+            <div className="p-4 bg-white">
               <Checkbox
                 checked={emailTaskAssigned}
-                onChange={(e) => setEmailTaskAssigned(e.target.checked)}
+                onChange={(checked) => setEmailTaskAssigned(Boolean(checked))}
+                label="Task Assignment Alerts"
+                description="Send email notification when a teammate assigns a task to me."
               />
-              <div className="space-y-0.5">
-                <label className="text-xs font-bold text-warm-900 block cursor-pointer">
-                  Task Assignment Emails
-                </label>
-                <p className="text-[11px] text-warm-500">
-                  Notify me when a team member assigns me to a new task.
-                </p>
-              </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-warm-50/70 border border-warm-100">
+            <div className="p-4 bg-white">
               <Checkbox
                 checked={emailComments}
-                onChange={(e) => setEmailComments(e.target.checked)}
+                onChange={(checked) => setEmailComments(Boolean(checked))}
+                label="Discussion & Comment Updates"
+                description="Receive alerts when comments are posted on subscribed tickets."
               />
-              <div className="space-y-0.5">
-                <label className="text-xs font-bold text-warm-900 block cursor-pointer">
-                  Discussion & Comment Notifications
-                </label>
-                <p className="text-[11px] text-warm-500">
-                  Receive email alerts when someone comments on my tasks.
-                </p>
-              </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-warm-50/70 border border-warm-100">
+            <div className="p-4 bg-white">
               <Checkbox
                 checked={emailDueSoon}
-                onChange={(e) => setEmailDueSoon(e.target.checked)}
+                onChange={(checked) => setEmailDueSoon(Boolean(checked))}
+                label="24-Hour Deadline Warnings"
+                description="Trigger reminder digest before scheduled task dates."
               />
-              <div className="space-y-0.5">
-                <label className="text-xs font-bold text-warm-900 block cursor-pointer">
-                  Upcoming Deadline Reminders
-                </label>
-                <p className="text-[11px] text-warm-500">
-                  Send a reminder 24 hours before a scheduled deliverable is due.
-                </p>
-              </div>
             </div>
 
-            <div className="flex items-start gap-3 p-3 rounded-xl bg-warm-50/70 border border-warm-100">
+            <div className="p-4 bg-white">
               <Checkbox
                 checked={inAppNotifications}
-                onChange={(e) => setInAppNotifications(e.target.checked)}
+                onChange={(checked) => setInAppNotifications(Boolean(checked))}
+                label="Real-Time Toast & Socket Alerts"
+                description="Display live notifications inside TeamFlow while active."
               />
-              <div className="space-y-0.5">
-                <label className="text-xs font-bold text-warm-900 block cursor-pointer">
-                  In-App Push & Toast Alerts
-                </label>
-                <p className="text-[11px] text-warm-500">
-                  Show real-time notifications inside TeamFlow when active.
-                </p>
-              </div>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-warm-100 flex justify-end">
+          <div className="px-5 py-3.5 border-t-2 border-ink bg-paper-50 flex justify-end">
             <Button
               type="submit"
               variant="primary"
@@ -266,12 +251,15 @@ export const ProfileSettingsPage = () => {
 
       {/* Security Credentials Section */}
       <form onSubmit={handleUpdatePassword}>
-        <Card padding="md" className="space-y-4">
-          <h3 className="font-heading font-bold text-sm text-warm-900">
-            Security & Password
-          </h3>
+        <Card padding="none" elevation="md">
+          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink flex items-center gap-2">
+            <Lock className="w-4 h-4 text-ink stroke-[2.5]" />
+            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
+              Password Rotation
+            </h3>
+          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Current Password"
               type="password"
@@ -291,7 +279,7 @@ export const ProfileSettingsPage = () => {
             />
           </div>
 
-          <div className="pt-3 border-t border-warm-100 flex justify-end">
+          <div className="px-5 py-3.5 border-t-2 border-ink bg-paper-50 flex justify-end">
             <Button
               type="submit"
               variant="secondary"

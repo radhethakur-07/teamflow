@@ -18,7 +18,7 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
   );
   const [isLoading, setIsLoading] = useState(false);
 
-  // Synchronize default selected project whenever modal opens or active project/projects list updates
+  // Synchronize default selected project whenever modal opens or projects list updates
   useEffect(() => {
     if (isOpen) {
       const currentValid = projectId && projects.some((p) => (p._id || p.id) === projectId);
@@ -42,7 +42,6 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
       activeProject?.id ||
       (projects[0] ? projects[0]._id || projects[0].id : '');
 
-    // Clean and validate assignee ID ensuring 24-character hex format
     const cleanedAssigneeIds =
       assigneeId && /^[0-9a-fA-F]{24}$/.test(assigneeId) ? [assigneeId] : undefined;
 
@@ -95,7 +94,7 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
       isOpen={isOpen}
       onClose={onClose}
       title="Create New Task"
-      description="Add a task to your project workflow board."
+      description="Add an actionable ticket to your project workflow board."
       maxWidth="md"
     >
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
@@ -108,10 +107,10 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
           autoFocus
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <Select
             label="Project"
-            value={projectId || (activeProject?._id || activeProject?.id || '')}
+            value={projectId || activeProject?._id || activeProject?.id || ''}
             onChange={(e) => setProjectId(e.target.value)}
             options={projectOptions}
           />
@@ -129,7 +128,7 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <Input
             type="date"
             label="Due Date (Optional)"
@@ -147,13 +146,13 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
 
         <Textarea
           label="Description (Optional)"
-          placeholder="Add acceptance criteria, technical details, or notes..."
+          placeholder="Add acceptance criteria, technical specifications, or notes..."
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
 
-        <div className="flex items-center justify-end gap-3 pt-3 border-t border-warm-200">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-ink">
           <Button variant="secondary" onClick={onClose} type="button">
             Cancel
           </Button>

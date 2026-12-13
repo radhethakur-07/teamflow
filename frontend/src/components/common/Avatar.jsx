@@ -11,16 +11,16 @@ export const Avatar = ({
   const [imgError, setImgError] = useState(false);
 
   const sizes = {
-    xs: 'w-5 h-5 text-[9px]',
-    sm: 'w-7 h-7 text-xs',
-    md: 'w-8 h-8 text-xs',
-    lg: 'w-10 h-10 text-sm',
-    xl: 'w-14 h-14 text-base font-bold',
+    xs: 'w-6 h-6 text-[10px]',
+    sm: 'w-7 h-7 text-[10px]',
+    md: 'w-9 h-9 text-xs',
+    lg: 'w-11 h-11 text-sm',
+    xl: 'w-16 h-16 text-lg font-extrabold',
   };
 
   const getInitials = (str) => {
     if (!str) return 'U';
-    const parts = str.trim().split(' ');
+    const parts = str.trim().split(' ').filter(Boolean);
     if (parts.length >= 2) {
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
@@ -28,22 +28,22 @@ export const Avatar = ({
   };
 
   return (
-    <div className={cn("relative inline-block flex-shrink-0 select-none", className)}>
+    <div className={cn('relative inline-block flex-shrink-0 select-none', className)}>
       {src && !imgError ? (
         <img
           src={src}
           alt={name}
           onError={() => setImgError(true)}
           className={cn(
-            "rounded-full object-cover border border-warm-200 bg-warm-100",
-            sizes[size]
+            'object-cover border-2 border-ink bg-paper-100',
+            sizes[size] || sizes.md
           )}
         />
       ) : (
         <div
           className={cn(
-            "rounded-full bg-warm-200 text-warm-800 font-semibold flex items-center justify-center border border-warm-300",
-            sizes[size]
+            'bg-ochre-400 text-ink font-mono font-bold flex items-center justify-center border-2 border-ink',
+            sizes[size] || sizes.md
           )}
         >
           {getInitials(name)}
@@ -53,10 +53,10 @@ export const Avatar = ({
       {status && (
         <span
           className={cn(
-            "absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ring-white",
-            status === 'online' && "bg-sage-500",
-            status === 'busy' && "bg-terracotta-500",
-            status === 'offline' && "bg-warm-400"
+            'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 border border-ink',
+            status === 'online' && 'bg-forest-500',
+            status === 'busy' && 'bg-signal',
+            status === 'offline' && 'bg-paper-300'
           )}
         />
       )}
@@ -74,11 +74,11 @@ export const AvatarGroup = ({
   const remainingCount = users.length - max;
 
   return (
-    <div className={cn("flex items-center -space-x-2 overflow-hidden", className)}>
+    <div className={cn('flex items-center -space-x-1.5 overflow-hidden', className)}>
       {visibleUsers.map((user, idx) => (
-        <div key={user.id || idx} className="ring-2 ring-white rounded-full">
+        <div key={user.id || user._id || idx} className="relative bg-white">
           <Avatar
-            src={user.avatar}
+            src={user.avatar || user.avatarUrl}
             name={user.name}
             size={size}
           />
@@ -87,8 +87,8 @@ export const AvatarGroup = ({
       {remainingCount > 0 && (
         <div
           className={cn(
-            "rounded-full bg-warm-200 text-warm-700 font-bold flex items-center justify-center ring-2 ring-white text-[10px]",
-            size === 'sm' ? "w-7 h-7" : "w-8 h-8"
+            'bg-ink text-white font-mono font-bold flex items-center justify-center border-2 border-ink text-[10px] tabular-nums',
+            size === 'xs' ? 'w-6 h-6' : size === 'sm' ? 'w-7 h-7' : 'w-9 h-9'
           )}
         >
           +{remainingCount}

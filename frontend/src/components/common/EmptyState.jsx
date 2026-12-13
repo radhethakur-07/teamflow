@@ -15,17 +15,21 @@ export const EmptyState = ({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center p-8 md:p-12 text-center bg-white rounded-2xl border border-warm-200 shadow-warm-sm max-w-lg mx-auto space-y-4",
+        'flex flex-col items-center justify-center p-8 md:p-12 text-center bg-white border-2 border-ink shadow-brutal-md max-w-lg mx-auto space-y-4',
         className
       )}
     >
-      <div className="w-14 h-14 rounded-2xl bg-warm-100 text-warm-600 flex items-center justify-center border border-warm-200">
-        <Icon className="w-7 h-7 text-warm-600 stroke-[1.5]" />
+      <div className="w-14 h-14 bg-ochre-400 text-ink flex items-center justify-center border-2 border-ink shadow-brutal-xs">
+        <Icon className="w-7 h-7 text-ink stroke-[2.25]" />
       </div>
 
       <div className="space-y-1.5 max-w-sm">
-        <h4 className="font-heading font-bold text-base text-warm-900">{title}</h4>
-        <p className="text-xs text-warm-500 leading-relaxed">{description}</p>
+        <h4 className="font-display text-base uppercase tracking-tight text-ink">
+          {title}
+        </h4>
+        <p className="text-xs font-medium text-ink-600 leading-relaxed">
+          {description}
+        </p>
       </div>
 
       {actionLabel && (
