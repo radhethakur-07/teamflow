@@ -5,6 +5,7 @@ import { useToast } from '../context/ToastContext.jsx';
 import Input from '../components/common/Input.jsx';
 import Button from '../components/common/Button.jsx';
 import Select from '../components/common/Select.jsx';
+import { SakuraCrest, CherryBranchCorner } from '../components/common/BotanicalMotifs.jsx';
 
 export const OnboardingPage = () => {
   const navigate = useNavigate();
@@ -36,23 +37,25 @@ export const OnboardingPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-xl space-y-6">
+    <div className="relative overflow-hidden min-h-screen bg-washi-grain flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
+      <CherryBranchCorner className="hidden lg:block absolute top-0 right-0 w-80 opacity-60" />
+
+      <div className="relative sm:mx-auto sm:w-full sm:max-w-xl space-y-6">
         {/* Clean Step Progress Bar */}
-        <div className="grid grid-cols-3 gap-2 p-1.5 bg-paper-100 border border-paper-200 rounded-xl">
+        <div className="grid grid-cols-3 gap-2 p-1.5 bg-cream-200 border-2 border-forest-900 rounded-2xl shadow-postal-sm">
           {[1, 2, 3].map((s) => (
             <div
               key={s}
-              className={`py-2 px-3 rounded-lg flex items-center justify-center gap-2 text-xs font-medium transition-all ${
+              className={`py-2 px-3 rounded-xl flex items-center justify-center gap-2 text-xs font-bold transition-colors ${
                 s === step
-                  ? 'bg-white text-ink font-semibold shadow-xs'
+                  ? 'bg-forest-emerald-grad text-cream shadow-xs'
                   : s < step
-                  ? 'bg-forest-50 text-forest-700'
-                  : 'text-ink-500'
+                  ? 'bg-sakura-200 text-forest-900'
+                  : 'text-forest-900/60'
               }`}
             >
               {s < step ? (
-                <Check className="w-3.5 h-3.5 stroke-[2.5] text-forest-600" />
+                <Check className="w-3.5 h-3.5 stroke-[2.5] text-forest-900" aria-hidden="true" />
               ) : (
                 <span className="font-mono text-[11px]">{s}</span>
               )}
@@ -63,16 +66,20 @@ export const OnboardingPage = () => {
           ))}
         </div>
 
-        <div className="bg-white border border-paper-200 rounded-2xl shadow-soft overflow-hidden">
-          <div className="px-6 py-5 bg-paper-50/70 border-b border-paper-200 text-left">
-            <h1 className="text-xl font-heading font-bold text-ink">
-              {step === 1 && 'Name your workspace'}
-              {step === 2 && 'Configure team structure'}
-              {step === 3 && 'Invite collaborators'}
-            </h1>
-            <p className="text-xs text-ink-500 mt-1">
-              Step {step} of 3 &mdash; Editable anytime in Workspace Settings.
-            </p>
+        <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal overflow-hidden">
+          <div className="h-2 w-full bg-gradient-to-r from-forest-900 via-sakura-200 to-peach-200" />
+          <div className="px-6 py-5 bg-peach-cream-grad/75 border-b border-cream-300 text-left flex items-center justify-between gap-4">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-display font-bold text-forest-900">
+                {step === 1 && 'Name your workspace'}
+                {step === 2 && 'Configure team structure'}
+                {step === 3 && 'Invite collaborators'}
+              </h1>
+              <p className="text-xs text-forest-900/75 font-medium mt-1">
+                Step {step} of 3 — Editable anytime in Workspace Settings.
+              </p>
+            </div>
+            <SakuraCrest className="w-7 h-7 shrink-0" />
           </div>
 
           <div className="p-6 sm:p-8 space-y-6 text-left">
@@ -81,25 +88,25 @@ export const OnboardingPage = () => {
               <div className="space-y-4">
                 <Input
                   label="Workspace Name"
-                  placeholder="e.g. Acme Product Studio"
+                  placeholder="e.g. Acme Product Studio…"
                   value={workspaceName}
                   onChange={(e) => setWorkspaceName(e.target.value)}
                   autoFocus
                 />
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-heading font-semibold text-ink-800">
+                  <label className="block text-xs font-sans font-semibold text-charcoal-800">
                     Workspace Route Slug
                   </label>
-                  <div className="flex border border-paper-200 rounded-lg overflow-hidden bg-paper-50 text-xs font-mono">
-                    <span className="px-3.5 py-2.5 text-ink-500 bg-paper-100 border-r border-paper-200 font-medium">
+                  <div className="flex border-2 border-forest-900/20 rounded-xl overflow-hidden bg-cream-50 text-xs font-mono">
+                    <span className="px-3.5 py-2.5 text-forest-900 bg-cream-200 border-r border-cream-300 font-bold">
                       teamflow.app/
                     </span>
                     <input
                       type="text"
                       readOnly
                       value={workspaceName.toLowerCase().replace(/[^a-z0-9]/g, '-')}
-                      className="flex-1 px-3 py-2.5 bg-transparent text-ink font-medium focus:outline-none"
+                      className="flex-1 px-3 py-2.5 bg-transparent text-forest-900 font-medium focus:outline-none"
                     />
                   </div>
                 </div>
@@ -164,12 +171,12 @@ export const OnboardingPage = () => {
             {step === 3 && (
               <div className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-heading font-semibold text-ink-800">
+                  <label className="block text-xs font-sans font-semibold text-charcoal-800">
                     Invite Teammates by Email
                   </label>
                   <div className="flex gap-2">
                     <Input
-                      placeholder="colleague@company.com"
+                      placeholder="colleague@company.com…"
                       value={newEmail}
                       onChange={(e) => setNewEmail(e.target.value)}
                       onKeyDown={(e) =>
@@ -184,23 +191,23 @@ export const OnboardingPage = () => {
 
                 {/* Pending Invites List */}
                 <div className="space-y-1.5">
-                  <span className="text-xs font-medium text-ink-500 block">
+                  <span className="text-xs font-semibold text-ink-500 block">
                     Pending Queue ({inviteEmails.length})
                   </span>
-                  <div className="divide-y divide-paper-200 border border-paper-200 rounded-xl overflow-hidden bg-paper-50/50">
+                  <div className="divide-y divide-cream-300 border border-cream-300 rounded-2xl overflow-hidden bg-peach-cream-grad/45">
                     {inviteEmails.map((email) => (
                       <div
                         key={email}
-                        className="p-3 flex items-center justify-between text-xs text-ink"
+                        className="p-3 flex items-center justify-between text-xs text-charcoal"
                       >
                         <span className="font-mono">{email}</span>
                         <button
                           type="button"
                           onClick={() => handleRemoveInvite(email)}
-                          className="text-ink-400 hover:text-crimson-600 rounded-md p-1 transition-colors"
+                          className="text-ink-400 hover:text-crimson-600 rounded-lg p-1 transition-colors"
                           aria-label={`Remove ${email}`}
                         >
-                          <Trash2 className="w-3.5 h-3.5 stroke-[2]" />
+                          <Trash2 className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
                         </button>
                       </div>
                     ))}

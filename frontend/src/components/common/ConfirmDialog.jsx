@@ -22,16 +22,16 @@ export const ConfirmDialog = ({
             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
               variant === 'danger'
                 ? 'bg-crimson-50 text-crimson-600'
-                : 'bg-ochre-50 text-ochre-600'
+                : 'bg-sakura-100 text-sakura-700'
             }`}
           >
             {variant === 'danger' ? (
-              <Trash2 className="w-5 h-5 stroke-[2]" />
+              <Trash2 className="w-5 h-5 stroke-[1.85]" aria-hidden="true" />
             ) : (
-              <AlertTriangle className="w-5 h-5 stroke-[2]" />
+              <AlertTriangle className="w-5 h-5 stroke-[1.85]" aria-hidden="true" />
             )}
           </div>
-          <h4 className="font-heading font-bold text-base text-ink leading-snug">
+          <h4 className="font-display font-semibold text-base text-forest-900 leading-snug">
             {title}
           </h4>
         </div>

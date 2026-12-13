@@ -7,83 +7,111 @@ export default {
   theme: {
     extend: {
       colors: {
+        cream: {
+          DEFAULT: '#FAF3E7', // Warm Honey-Ivory paper canvas
+          50: '#FDF9F2',      // Elevated warm cream surface
+          100: '#FAF3E7',     // Primary Warm Cream background
+          200: '#F2E7D3',     // Rich parchment inset wells
+          300: '#E3D4BA',     // Warm border lines
+          400: '#CBB99B',     // Muted accent borders
+        },
+        ivory: '#FAF3E7',
         paper: {
-          50: '#FAF8F5',   // Warm ivory canvas
-          100: '#F3EFE8',  // Soft sand tint (sidebar & wells)
-          200: '#E7E1D6',  // Hairline borders & subtle dividers
-          300: '#D6CEC0',  // Muted border hover
-          400: '#AFA595',
-        },
-        ink: {
-          DEFAULT: '#1C1917', // Warm espresso charcoal
-          900: '#1C1917',
-          800: '#292524',
-          700: '#44403C',
-          600: '#57534E',     // Secondary readable body
-          500: '#78716C',     // Muted metadata
-          400: '#A8A29E',     // Placeholders & subtle icons
-        },
-        signal: {
-          DEFAULT: '#CA4D2B', // Warm editorial terracotta (AA contrast with white)
-          50: '#FDF3EF',
-          100: '#FAE2D8',
-          200: '#F4C2AE',
-          400: '#E06A47',
-          500: '#CA4D2B',
-          600: '#B23E1F',
-          700: '#8F3017',
-        },
-        ochre: {
-          50: '#FFFBEB',
-          100: '#FEF3C7',
-          200: '#FDE68A',
-          400: '#F59E0B',     // Warm honey amber
-          500: '#D97706',
-          600: '#B45309',
-          700: '#92400E',
+          50: '#FDF9F2',
+          100: '#FAF3E7',
+          200: '#E4D8C5',
+          300: '#CFC0AA',
+          400: '#A6957E',
         },
         forest: {
-          50: '#ECF7F1',
-          100: '#D1EFE0',     // Soft sage tint
-          200: '#A7E0C5',
-          500: '#1F7A54',     // Deep botanical sage
-          600: '#176243',
-          700: '#114A32',
+          DEFAULT: '#163D32',
+          950: '#0B221B',     // Enchanted Midnight Canopy
+          900: '#163D32',     // Deep Forest Green (primary anchor)
+          800: '#1D5242',
+          700: '#236B50',     // Emerald Green
+          600: '#2E7D5E',
+          500: '#526745',     // Deep Moss (WCAG AA w/ cream text)
+          400: '#748C65',     // Moss Green
+          300: '#A8BFA5',     // Sage Green
+          200: '#C5D6C0',
+          100: '#DCEAD9',     // Soft Botanical Mint
+          50: '#EEF5EC',
         },
-        cobalt: {
-          50: '#EEF7F6',
-          100: '#D5ECEA',     // Calm coastal teal tint
-          200: '#ACD8D4',
-          500: '#1D706B',     // Muted editorial teal
-          600: '#165955',
-          700: '#114441',
+        sakura: {
+          DEFAULT: '#F2B8C6',
+          900: '#3D1120',
+          800: '#5A1E32',
+          700: '#6B213B',     // Deep Mulberry Blossom Ink
+          500: '#B95D7A',
+          400: '#D98FA5',     // Dusty Rose
+          300: '#E5A1B4',
+          200: '#F2B8C6',     // Sakura Pink
+          100: '#F9E5E9',     // Blush
+          50: '#FFF4F6',      // Pale Sakura Mist
         },
         peach: {
-          50: '#FDF4F0',
-          100: '#FBE5DC',
-          200: '#F5C7B6',
-          400: '#E89275',
+          DEFAULT: '#EFC3A4', // Warm Peach
+          50: '#FDF4EC',
+          100: '#F8DFCC',
+          200: '#EFC3A4',
+          300: '#E2A57D',
+          500: '#B85E34',
+          700: '#7E3818',
+        },
+        charcoal: {
+          DEFAULT: '#252B29',
+          900: '#252B29',
+          800: '#313936',
+          700: '#3F4945',
+          600: '#495450',
+          500: '#5A6662',
+          400: '#7B8782',
+        },
+        ink: {
+          DEFAULT: '#252B29',
+          900: '#252B29',
+          800: '#313936',
+          700: '#3F4945',
+          600: '#495450',
+          500: '#5A6662',
+          400: '#7B8782',
+        },
+        amber: {
+          50: '#FCF6E8',
+          100: '#F7EBD0',
+          200: '#E7D19E',
+          400: '#C98A2C',
+          500: '#A86914',
+          700: '#7D4B0E',
         },
         crimson: {
-          50: '#FEF2F2',
-          100: '#FEE2E2',
-          200: '#FECACA',
-          500: '#DC2626',
-          600: '#B91C1C',
-          700: '#991B1B',
+          50: '#FDEEEF',
+          100: '#FADADD',
+          200: '#F0C0C6',
+          500: '#B83B3D',
+          600: '#9E2A2B',
+          700: '#7C1F20',
         },
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
         heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        'xs': '0 1px 2px 0 rgba(28, 25, 23, 0.05)',
-        'soft': '0 2px 8px -2px rgba(28, 25, 23, 0.07), 0 1px 3px -1px rgba(28, 25, 23, 0.04)',
-        'elevated': '0 10px 25px -5px rgba(28, 25, 23, 0.08), 0 4px 10px -4px rgba(28, 25, 23, 0.04)',
-        'modal': '0 24px 48px -12px rgba(28, 25, 23, 0.16), 0 4px 16px -4px rgba(28, 25, 23, 0.06)',
+        'xs': '0 1px 3px 0 rgba(11, 34, 27, 0.06)',
+        'soft': '0 10px 26px -8px rgba(11, 34, 27, 0.12), 0 2px 6px -1px rgba(22, 61, 50, 0.05)',
+        'elevated': '0 18px 40px -10px rgba(11, 34, 27, 0.18), 0 4px 12px -2px rgba(22, 61, 50, 0.08)',
+        'modal': '0 28px 60px -12px rgba(11, 34, 27, 0.30), 0 8px 24px -4px rgba(22, 61, 50, 0.12)',
+        'postal': '6px 6px 0px 0px #163D32',
+        'postal-sm': '4px 4px 0px 0px #163D32',
+        'postal-sakura': '6px 6px 0px 0px #D98FA5',
+        'postal-emerald': '6px 6px 0px 0px #236B50',
+      },
+      transitionTimingFunction: {
+        'botanical': 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },

@@ -1,74 +1,65 @@
 {
-  "schemaVersion": 2,
-  "generatedAt": "2026-12-13T14:35:00Z",
-  "title": "Design System: TeamFlow Warm Editorial Workspace",
-  "extensions": {
-    "colorMeta": {
-      "signal": {
-        "role": "primary",
-        "displayName": "Warm Terracotta",
-        "canonical": "#CA4D2B",
-        "tonalRamp": ["#FDF3EF", "#FAE2D8", "#F4C2AE", "#E06A47", "#CA4D2B", "#B23E1F", "#8F3017"]
-      },
-      "paper-50": {
-        "role": "neutral",
-        "displayName": "Warm Ivory Canvas",
-        "canonical": "#FAF8F5",
-        "tonalRamp": ["#FFFFFF", "#FAF8F5", "#F3EFE8", "#E7E1D6", "#D6CEC0"]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Warm Charcoal Ink",
-        "canonical": "#1C1917",
-        "tonalRamp": ["#1C1917", "#292524", "#44403C", "#57534E", "#78716C"]
-      },
-      "forest-500": {
-        "role": "semantic",
-        "displayName": "Botanical Sage",
-        "canonical": "#1F7A54",
-        "tonalRamp": ["#ECF7F1", "#D1EFE0", "#A7E0C5", "#1F7A54", "#114A32"]
-      },
-      "ochre-400": {
-        "role": "semantic",
-        "displayName": "Honey Amber",
-        "canonical": "#F59E0B",
-        "tonalRamp": ["#FFFBEB", "#FEF3C7", "#FDE68A", "#F59E0B", "#92400E"]
-      },
-      "cobalt-500": {
-        "role": "semantic",
-        "displayName": "Coastal Slate Teal",
-        "canonical": "#1D706B",
-        "tonalRamp": ["#EEF7F6", "#D5ECEA", "#ACD8D4", "#1D706B", "#114441"]
-      },
-      "crimson-500": {
-        "role": "semantic",
-        "displayName": "Coral Alert",
-        "canonical": "#DC2626",
-        "tonalRamp": ["#FEF2F2", "#FEE2E2", "#DC2626", "#991B1B"]
-      }
+  "name": "TeamFlow Lush Forest & Cherry Blossom",
+  "version": "3.0.0",
+  "theme": "light",
+  "direction": "Lush Forest Canopy & Cherry Blossom Garden SaaS Sanctuary",
+  "palette": {
+    "ground": {
+      "cream": "#FAF8F1",
+      "ivory": "#F5F1E8",
+      "surface": "#FFFFFF",
+      "border": "#E3DFD3",
+      "borderHover": "#C9C4B5"
     },
-    "typographyMeta": {
-      "display": { "displayName": "Plus Jakarta Sans Bold", "purpose": "Hero headings and page titles." },
-      "headline": { "displayName": "Plus Jakarta Sans Semibold", "purpose": "Section titles, card headings, and controls." },
-      "body": { "displayName": "DM Sans", "purpose": "Comfortable daily workspace UI copy and descriptions." },
-      "label": { "displayName": "Plus Jakarta Sans Medium", "purpose": "Form labels and navigation links." },
-      "micro": { "displayName": "JetBrains Mono", "purpose": "Tabular counters, OTP inputs, and timestamps." }
+    "forest": {
+      "deepest": "#0F2B23",
+      "deep": "#163D32",
+      "hover": "#1C4E40",
+      "emerald": "#236B50",
+      "deepMossInk": "#3E5233",
+      "moss": "#748C65",
+      "sage": "#A8BFA5",
+      "mint": "#E5F0E7",
+      "mintTint": "#F2F8F3"
     },
-    "shadows": [
-      { "name": "xs", "value": "0 1px 2px 0 rgba(28, 25, 23, 0.05)", "purpose": "Inputs, buttons, and cards." },
-      { "name": "soft", "value": "0 2px 8px -2px rgba(28, 25, 23, 0.07), 0 1px 3px -1px rgba(28, 25, 23, 0.04)", "purpose": "Interactive hover elevation and main auth cards." },
-      { "name": "elevated", "value": "0 10px 25px -5px rgba(28, 25, 23, 0.08), 0 4px 10px -4px rgba(28, 25, 23, 0.04)", "purpose": "Dropdowns, popovers, toasts, and hero showcase window." },
-      { "name": "modal", "value": "0 24px 48px -12px rgba(28, 25, 23, 0.16), 0 4px 16px -4px rgba(28, 25, 23, 0.06)", "purpose": "Modals, drawers, and command search palette." }
-    ],
-    "breakpoints": [
-      { "name": "sm", "value": "640px" },
-      { "name": "md", "value": "768px" },
-      { "name": "lg", "value": "1024px" },
-      { "name": "xl", "value": "1280px" }
-    ]
+    "sakura": {
+      "pink": "#F2B8C6",
+      "blush": "#F9E5E9",
+      "dustyRose": "#D98FA5",
+      "pale": "#FFF4F6",
+      "deepBlossomInk": "#7A3047"
+    },
+    "ink": {
+      "charcoal": "#252B29",
+      "secondary": "#4A5550",
+      "muted": "#5B6762",
+      "subtle": "#7D8883"
+    },
+    "semantic": {
+      "amberBg": "#FCF6E8",
+      "amberInk": "#7D4B0E",
+      "crimsonBg": "#FDEEEF",
+      "crimsonInk": "#7C1F20"
+    }
   },
-  "narrative": {
-    "northStar": "Warm Editorial Workspace",
-    "overview": "Clean daylight SaaS design built with warm alabaster surfaces, terracotta coral, botanical sage, honey amber, Plus Jakarta Sans headings, and DM Sans copy."
+  "typography": {
+    "display": "Shippori Mincho",
+    "sans": "Manrope",
+    "mono": "JetBrains Mono",
+    "hosting": "self-hosted woff2 under /assets/fonts/"
+  },
+  "layout": {
+    "shell": "Deep Forest Canopy Sidebar (#163D32) + Warm Cream Canvas (#FAF8F1)",
+    "radius": {
+      "card": "1rem",
+      "control": "0.75rem",
+      "pill": "9999px"
+    },
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+  },
+  "motifs": {
+    "module": "src/components/common/BotanicalMotifs.jsx",
+    "exports": ["BrandMark", "SakuraCrest", "BotanicalDivider", "CherryBranchCorner"],
+    "scope": "Landing, Auth Sanctuary, Onboarding, and Empty States only"
   }
 }

@@ -93,11 +93,11 @@ export const TeamMembersPage = () => {
   const getRoleBadgeVariant = (role) => {
     switch (role) {
       case 'workspace_owner':
-        return 'signal';
+        return 'solid';
       case 'admin':
         return 'forest';
       case 'project_manager':
-        return 'ochre';
+        return 'sakura';
       default:
         return 'ink';
     }
@@ -118,13 +118,16 @@ export const TeamMembersPage = () => {
 
   return (
     <div className="space-y-6 text-left">
-      {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-paper-200">
+      {/* Page Header Banner */}
+      <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-8 border-2 border-forest-950 shadow-elevated flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
-            Team &amp; Roles
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
+            Team{' '}
+            <span className="font-editorial italic font-normal text-sakura-200 text-[1.12em]">
+              &amp; Roles
+            </span>
           </h1>
-          <p className="text-sm text-ink-500 mt-1">
+          <p className="text-sm text-peach-100/90 mt-1.5 font-medium">
             Manage workspace membership, permissions, and functional squads.
           </p>
         </div>
@@ -132,7 +135,7 @@ export const TeamMembersPage = () => {
         <div className="flex items-center gap-2.5">
           {activeTab === 'members' ? (
             <Button
-              variant="primary"
+              variant="sakura"
               size="sm"
               leftIcon={UserPlus}
               onClick={() => setIsInviteModalOpen(true)}
@@ -141,7 +144,7 @@ export const TeamMembersPage = () => {
             </Button>
           ) : (
             <Button
-              variant="primary"
+              variant="sakura"
               size="sm"
               leftIcon={Plus}
               onClick={() => setIsCreateTeamOpen(true)}
@@ -174,17 +177,17 @@ export const TeamMembersPage = () => {
             />
           </div>
 
-          <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
-            <div className="overflow-x-auto">
+          <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm">
+            <div className="overflow-x-auto pb-8 sm:pb-0">
               <table className="w-full text-left text-xs text-ink">
-                <thead className="bg-paper-50 border-b border-paper-200 font-heading font-semibold text-xs text-ink-600">
+                <thead className="bg-peach-cream-grad/80 border-b-2 border-forest-900 font-display font-bold text-xs text-forest-900">
                   <tr>
-                    <th className="py-3.5 px-4 sm:px-6">Member</th>
+                    <th className="py-3.5 px-4 sm:px-6 first:rounded-tl-2xl">Member</th>
                     <th className="py-3.5 px-4">Role</th>
                     <th className="py-3.5 px-4 hidden sm:table-cell">
                       Status
                     </th>
-                    <th className="py-3.5 px-4 text-right">Actions</th>
+                    <th className="py-3.5 px-4 text-right last:rounded-tr-2xl">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200">
@@ -194,7 +197,7 @@ export const TeamMembersPage = () => {
                     const isOwner = member.role === 'workspace_owner';
 
                     return (
-                      <tr key={memberId} className="hover:bg-paper-50/60 transition-colors">
+                      <tr key={memberId} className="hover:bg-ivory/50 transition-colors">
                         <td className="py-3.5 px-4 sm:px-6">
                           <div className="flex items-center gap-3">
                             <Avatar
@@ -207,7 +210,7 @@ export const TeamMembersPage = () => {
                                 <span>{userObj.name}</span>
                                 {isOwner && (
                                   <Crown
-                                    className="w-3.5 h-3.5 text-ochre-500 inline stroke-[2]"
+                                    className="w-3.5 h-3.5 text-amber-500 inline stroke-[2]"
                                     title="Workspace Owner"
                                   />
                                 )}
@@ -227,7 +230,7 @@ export const TeamMembersPage = () => {
 
                         <td className="py-3.5 px-4 hidden sm:table-cell">
                           <span className="inline-flex items-center gap-1.5 text-xs font-medium capitalize text-forest-700">
-                            <span className="w-2 h-2 rounded-full bg-forest-500" />
+                            <span className="w-2 h-2 rounded-full bg-forest-700" />
                             {member.status || 'active'}
                           </span>
                         </td>
@@ -239,7 +242,7 @@ export const TeamMembersPage = () => {
                               trigger={
                                 <button
                                   type="button"
-                                  className="p-1.5 rounded-lg text-ink-400 hover:text-ink hover:bg-paper-100 transition-colors"
+                                  className="p-1.5 rounded-lg text-ink-400 hover:text-forest-900 hover:bg-ivory transition-colors"
                                   aria-label="Member actions"
                                 >
                                   <MoreHorizontal className="w-4 h-4 stroke-[2]" />
@@ -303,15 +306,15 @@ export const TeamMembersPage = () => {
             return (
               <div
                 key={teamId}
-                className="bg-white border border-paper-200 rounded-2xl shadow-xs hover:shadow-soft transition-shadow overflow-hidden flex flex-col justify-between"
+                className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm hover:-translate-y-1 transition-transform overflow-hidden flex flex-col justify-between"
               >
                 <div className="p-5 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 bg-signal-50 text-signal rounded-lg flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 bg-sakura-200 text-forest-900 border border-forest-900/20 rounded-xl flex items-center justify-center shrink-0">
                         <FolderGit2 className="w-4 h-4 stroke-[2]" />
                       </div>
-                      <h3 className="font-heading font-bold text-sm text-ink">
+                      <h3 className="font-display font-bold text-base text-forest-900">
                         {team.name}
                       </h3>
                     </div>
@@ -319,6 +322,7 @@ export const TeamMembersPage = () => {
                     <button
                       type="button"
                       onClick={() => deleteTeam(teamId)}
+                      aria-label={`Delete ${team.name}`}
                       className="text-ink-400 hover:text-crimson-600 rounded-lg p-1.5 hover:bg-crimson-50 transition-colors"
                       title="Delete team"
                     >
@@ -331,7 +335,7 @@ export const TeamMembersPage = () => {
                   </p>
                 </div>
 
-                <div className="px-5 py-3 border-t border-paper-200 bg-paper-50/50 flex items-center justify-between text-xs text-ink-600 font-medium">
+                <div className="px-5 py-3 border-t border-paper-200 bg-ivory/60 flex items-center justify-between text-xs text-ink-600 font-medium">
                   <span className="tabular-nums">{memberCount} members</span>
                   {team.leadId && (
                     <span>

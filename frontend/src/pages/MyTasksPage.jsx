@@ -103,15 +103,24 @@ export const MyTasksPage = () => {
     .slice(0, 4);
 
   return (
-    <div className="space-y-6 text-left max-w-5xl mx-auto">
-      {/* Page Header */}
-      <div className="pb-5 border-b border-paper-200">
-        <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
-          My Tasks
-        </h1>
-        <p className="text-sm text-ink-500 mt-1">
-          Direct assignments and upcoming deadlines across your workspace projects.
-        </p>
+    <div className="space-y-6 text-left max-w-6xl mx-auto">
+      {/* Lush Peach-Blush Editorial Page Banner */}
+      <div className="bg-peach-cream-grad border-2 border-forest-900 rounded-3xl p-6 sm:p-7 shadow-postal-sm flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-forest-900 tracking-tight">
+            My{' '}
+            <span className="font-editorial italic font-normal text-sakura-800 text-[1.12em]">
+              Tasks
+            </span>
+          </h1>
+          <p className="text-sm text-forest-900/80 font-medium mt-1">
+            Direct assignments and upcoming deadlines across your workspace projects.
+          </p>
+        </div>
+
+        <Badge variant="forest" size="md">
+          {myTasksList.length} tracked deliverables
+        </Badge>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
@@ -120,7 +129,7 @@ export const MyTasksPage = () => {
           {/* Quick Create Task Form */}
           <form
             onSubmit={handleCreatePersonalTask}
-            className="flex items-center gap-2 p-2 bg-white border border-paper-200 rounded-xl shadow-xs"
+            className="flex items-center gap-2 p-2.5 bg-cream-50 border-2 border-forest-900 focus-within:border-forest-700 rounded-2xl shadow-postal-sm transition-colors"
           >
             <input
               type="text"
@@ -164,9 +173,9 @@ export const MyTasksPage = () => {
           </div>
 
           {/* Task Items */}
-          <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden divide-y divide-paper-200">
+          <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm overflow-hidden divide-y divide-cream-300">
             {isLoading && myTasksList.length === 0 ? (
-              <div className="py-12 text-center text-xs text-ink-500">
+              <div className="py-12 text-center text-xs font-medium text-ink-500">
                 Loading your assignments...
               </div>
             ) : (
@@ -177,16 +186,16 @@ export const MyTasksPage = () => {
                 return (
                   <div
                     key={taskId}
-                    className="p-4 flex items-center justify-between hover:bg-paper-50/60 transition-colors gap-3"
+                    className="p-4 px-5 flex items-center justify-between hover:bg-peach-50/75 transition-colors gap-3"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
                       <button
                         type="button"
                         onClick={() => handleToggleTaskStatus(task)}
-                        className={`w-5 h-5 rounded-full border flex items-center justify-center transition-colors shrink-0 ${
+                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors shrink-0 ${
                           isDone
-                            ? 'bg-forest-500 border-forest-500 text-white'
-                            : 'bg-white border-paper-300 hover:border-forest-500'
+                            ? 'bg-forest-900 border-forest-900 text-sakura-200'
+                            : 'bg-cream-50 border-forest-900/40 hover:border-forest-900'
                         }`}
                         aria-label="Toggle task status"
                       >
@@ -219,7 +228,13 @@ export const MyTasksPage = () => {
 
                     <div className="shrink-0">
                       <Badge
-                        variant={task.priority === 'urgent' ? 'crimson' : 'ochre'}
+                        variant={
+                          task.priority === 'urgent'
+                            ? 'crimson'
+                            : task.priority === 'high'
+                            ? 'sakura'
+                            : 'ochre'
+                        }
                         size="sm"
                         className="capitalize"
                       >
@@ -239,30 +254,30 @@ export const MyTasksPage = () => {
           </div>
         </div>
 
-        {/* Sidebar Widget: Upcoming Deadlines */}
+        {/* Sidebar Widget: Upcoming Deadlines — Deep Forest Canopy Card */}
         <div className="space-y-4">
-          <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
-            <div className="px-4 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-ochre-600 stroke-[2]" />
-              <h3 className="font-heading font-bold text-xs text-ink">
+          <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream border-2 border-forest-950 rounded-3xl shadow-elevated overflow-hidden">
+            <div className="px-5 py-4 border-b border-sakura-200/20 flex items-center gap-2.5">
+              <Calendar className="w-4 h-4 text-sakura-200 stroke-[2.2]" />
+              <h3 className="font-display font-bold text-base text-cream">
                 Upcoming Deadlines
               </h3>
             </div>
 
-            <div className="divide-y divide-paper-200">
+            <div className="p-3.5 space-y-2.5">
               {upcomingDeadlines.map((t) => (
                 <div
                   key={t._id || t.id}
-                  className="p-3.5 space-y-1.5 text-xs bg-white hover:bg-paper-50/50 transition-colors"
+                  className="p-3.5 space-y-1.5 text-xs bg-cream-50 border border-forest-950/20 hover:bg-sakura-50 rounded-2xl transition-colors text-forest-900"
                 >
-                  <p className="font-heading font-semibold text-ink line-clamp-1">
+                  <p className="font-display font-bold text-sm text-forest-900 line-clamp-1">
                     {t.title}
                   </p>
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-crimson-600 font-medium font-mono tabular-nums">
+                    <span className="text-crimson-600 font-bold font-mono tabular-nums">
                       Due {new Date(t.dueDate).toLocaleDateString()}
                     </span>
-                    <Badge variant="ink" size="sm" className="capitalize">
+                    <Badge variant="sakura" size="sm" className="capitalize">
                       {t.priority}
                     </Badge>
                   </div>
@@ -270,7 +285,7 @@ export const MyTasksPage = () => {
               ))}
 
               {upcomingDeadlines.length === 0 && (
-                <p className="text-xs text-ink-400 py-8 text-center">
+                <p className="text-xs text-peach-100/80 py-8 text-center">
                   No upcoming deadlines queued.
                 </p>
               )}

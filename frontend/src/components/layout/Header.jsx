@@ -30,27 +30,27 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
   const displayAvatar = user?.avatarUrl || currentUser?.avatar;
 
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-paper-200 px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-cream-300 px-4 md:px-8 py-3 flex items-center justify-between gap-4">
       {/* Left: Mobile menu toggle & Command Search */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileSidebar}
-          className="md:hidden p-2 bg-white border border-paper-200 rounded-lg text-ink-600 hover:text-ink hover:bg-paper-50 transition-colors focus-visible:outline-none"
+          className="md:hidden p-2 bg-cream-50 border-2 border-forest-900 rounded-xl text-forest-900 hover:bg-sakura-100 transition-colors focus-visible:outline-none"
           aria-label="Open navigation menu"
         >
-          <Menu className="w-4 h-4 stroke-[2]" />
+          <Menu className="w-4 h-4 stroke-[2]" aria-hidden="true" />
         </button>
 
         {/* Global Search Trigger */}
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex items-center gap-2.5 px-3 py-2 bg-paper-50 border border-paper-200 rounded-lg text-ink-500 hover:bg-paper-100/70 hover:text-ink transition-colors text-xs w-44 sm:w-64 md:w-80 text-left focus-visible:outline-none"
+          className="flex items-center gap-2.5 px-3.5 py-2 bg-cream-50 border border-forest-900/20 rounded-xl text-forest-900/75 hover:bg-peach-50 hover:border-forest-900 transition-[background-color,border-color,box-shadow] shadow-xs text-xs w-44 sm:w-64 md:w-80 text-left focus-visible:outline-none"
         >
-          <Search className="w-4 h-4 flex-shrink-0 text-ink-400 stroke-[2]" />
-          <span className="truncate">Search tasks, projects...</span>
-          <kbd className="ml-auto hidden sm:inline-flex items-center px-1.5 py-0.5 bg-white rounded text-[10px] text-ink-500 font-mono border border-paper-200">
+          <Search className="w-4 h-4 flex-shrink-0 text-forest-700 stroke-[2]" aria-hidden="true" />
+          <span className="truncate font-medium">Search tasks, projects, members...</span>
+          <kbd className="ml-auto hidden sm:inline-flex items-center px-1.5 py-0.5 bg-sakura-100 rounded-md text-[11px] text-sakura-700 font-mono font-bold border border-sakura-300">
             Ctrl K
           </kbd>
         </button>
@@ -59,7 +59,7 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
       {/* Right Actions: New Task, Notifications & Profile */}
       <div ref={actionsRef} className="flex items-center gap-2.5">
         <Button
-          variant="primary"
+          variant="sakura"
           size="sm"
           leftIcon={Plus}
           onClick={onOpenNewTask}
@@ -76,12 +76,12 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
               setIsNotifOpen(!isNotifOpen);
               setIsProfileOpen(false);
             }}
-            className="p-2 bg-white border border-paper-200 rounded-lg text-ink-600 hover:text-ink hover:bg-paper-50 transition-colors relative focus-visible:outline-none"
+            className="p-2 bg-cream-50 border border-forest-900/20 rounded-xl text-forest-900 hover:bg-sakura-100 hover:border-forest-900 transition-colors relative focus-visible:outline-none min-w-[38px] min-h-[38px] flex items-center justify-center shadow-xs"
             aria-label="View notifications"
           >
-            <Bell className="w-4 h-4 stroke-[2]" />
+            <Bell className="w-4 h-4 stroke-[2]" aria-hidden="true" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-signal text-white rounded-full text-[10px] font-mono font-bold flex items-center justify-center tabular-nums ring-2 ring-white">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[19px] h-[19px] px-1 bg-forest-900 text-sakura-200 border border-sakura-200 rounded-full text-[11px] font-mono font-bold flex items-center justify-center tabular-nums">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
@@ -101,7 +101,7 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
               setIsProfileOpen(!isProfileOpen);
               setIsNotifOpen(false);
             }}
-            className="flex items-center rounded-full border border-paper-200 bg-white hover:ring-2 hover:ring-signal/20 transition-all focus-visible:outline-none p-0.5"
+            className="flex items-center rounded-full border-2 border-forest-900/25 bg-cream-50 hover:border-forest-900 hover:ring-2 hover:ring-sakura-200 transition-[border-color,box-shadow] focus-visible:outline-none p-0.5 shadow-xs"
             aria-label="User profile menu"
           >
             <Avatar

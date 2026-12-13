@@ -1,98 +1,35 @@
----
-name: TeamFlow Warm Editorial Workspace
-description: Clean, calm, high-legibility warm ivory and terracotta SaaS design system for real-time project management and team collaboration.
-colors:
-  paper-50: "#FAF8F5"
-  paper-100: "#F3EFE8"
-  paper-200: "#E7E1D6"
-  paper-300: "#D6CEC0"
-  paper-400: "#AFA595"
-  surface: "#FFFFFF"
-  ink: "#1C1917"
-  ink-700: "#44403C"
-  ink-600: "#57534E"
-  ink-500: "#78716C"
-  signal: "#CA4D2B"
-  signal-600: "#B23E1F"
-  forest-500: "#1F7A54"
-  forest-50: "#ECF7F1"
-  ochre-500: "#D97706"
-  ochre-400: "#F59E0B"
-  ochre-50: "#FFFBEB"
-  cobalt-500: "#1D706B"
-  cobalt-50: "#EEF7F6"
-  crimson-500: "#DC2626"
-typography:
-  display:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 800
-    lineHeight: 1.12
-    letterSpacing: "-0.02em"
-  headline:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
-    fontSize: "1.875rem"
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
-  body:
-    fontFamily: "DM Sans, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "Plus Jakarta Sans, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 600
-    lineHeight: 1.3
-  caption:
-    fontFamily: "Plus Jakarta Sans, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 500
-    lineHeight: 1.2
-  micro:
-    fontFamily: "JetBrains Mono, monospace"
-    fontSize: "0.625rem"
-    fontWeight: 500
-    lineHeight: 1.2
-rounded:
-  md: "8px"
-  lg: "12px"
-  xl: "16px"
-  "2xl": "20px"
-  full: "9999px"
-spacing:
-  xs: "4px"
-  sm: "8px"
-  md: "16px"
-  lg: "24px"
-  xl: "32px"
-components:
-  button-primary:
-    backgroundColor: "{colors.signal}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.md}"
-    padding: "10px 16px"
-  button-secondary:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    padding: "10px 16px"
-  card:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "20px"
----
+# TeamFlow Design System — Lush Forest & Cherry Blossom Editorial Maximalism
 
-# Design System: TeamFlow Warm Editorial Workspace
+## 1. Visual Direction
+TeamFlow merges an enchanted **Lush Forest** botanical structure (`#163D32`, `#236B50`, `#748C65`, `#A8BFA5`) with expressive **Cherry Blossom** artistry (`#F2B8C6`, `#D98FA5`, `#F9E5E9`), **Warm Cream Washi Paper** (`#FAF3E7`), and **Sunset Peach** highlights (`#EFC3A4`) inside a colorful, tactile, asymmetric bento SaaS workspace.
+- **No Plain White Monotony:** All resting cards, modals, inputs, and panels replace sterile flat white with warm cream parchment (`#FDF9F2` / `#FAF3E7`), layered woodblock grain textures (`bg-washi-grain`), Japanese garden *seigaiha* / lattice weaves (`pattern-seigaiha-dark`, `pattern-lattice-sage`), architectural offset borders (`shadow-postal`, `shadow-postal-sm`, `shadow-postal-sakura`), and multi-hue bento surfaces.
 
-## Overview
+## 2. Color Palette (`tailwind.config.js` & `src/index.css`)
 
-TeamFlow uses a clean, modern, inviting daylight SaaS aesthetic built on warm ivory surfaces (`#FAF8F5`), crisp white cards (`#FFFFFF`), subtle stone borders (`#E7E1D6`), and a refined warm terracotta primary accent (`#CA4D2B`) supported by botanical sage (`#1F7A54`), honey amber (`#D97706`), and coastal slate-teal (`#1D706B`).
+| Role | Token | Hex | Contrast & Usage |
+| --- | --- | --- | --- |
+| Deepest Canopy | `forest-950` | `#0B221B` | Dark canopy bands, deep footers, accessible ink on Moss & Dusty Rose |
+| Deep Forest Green | `forest-900` | `#163D32` | Structural canopy anchors, architectural postal borders, H1/H2 ink (`10.89:1` on Cream) |
+| Emerald Green | `forest-700` | `#236B50` | Enchanted gradients (`bg-forest-emerald-grad`), interactive controls |
+| Moss Green | `forest-400` / `forest-500` | `#748C65` / `#526745` | Moss garden cards, secondary organic depth |
+| Sage Green | `forest-300` | `#A8BFA5` | Sage bento cards (`bg-sage-moss-grad`, `#163D32` text `6.10:1`), scrollbars |
+| Botanical Mint | `forest-100` | `#DCEAD9` | Review stages, light botanical pills |
+| Sakura Pink | `sakura-200` | `#F2B8C6` | Active canopy sidebar gradient, vibrant badges, stat highlights (`7.12:1` on `#163D32`) |
+| Dusty Rose | `sakura-400` | `#D98FA5` | Blossom borders, rose highlights |
+| Blush | `sakura-100` | `#F9E5E9` | Todo column tint, unread highlights, text selection |
+| Deep Mulberry Ink | `sakura-700` / `sakura-800` | `#6B213B` / `#5A1E32` | Ultra-high contrast editorial accents (`9.99:1` on Cream) |
+| Warm Cream | `cream` / `cream-50` | `#FAF3E7` / `#FDF9F2` | Textured paper ground & warm elevated card surfaces |
+| Warm Peach | `peach-200` | `#EFC3A4` | Warm sunset gradients (`bg-sakura-peach-grad`, `bg-peach-cream-grad`), active pills |
+| Dark Charcoal | `charcoal` | `#252B29` | Body copy & readable UI text (`13.07:1` on Cream) |
 
-## Key Principles
+## 3. Typography (`src/index.css` & `public/assets/fonts/`)
+- **Display Serif (`font-display`):** `Playfair Display` (Bold/ExtraBold + Italic) for commanding hero headlines, section titles, card titles, and oversized stat figures.
+- **Editorial Italic Accent (`font-editorial`):** `Instrument Serif` (400 & Italic) for expressive signature words nestled inside headlines and studio sublabels.
+- **UI & Body Sans (`font-sans`):** `Plus Jakarta Sans` (400–800) for clear body copy, buttons, tables, forms, and chat messages.
+- **Monospace Telemetry (`font-mono`):** `JetBrains Mono` (`tabular-nums`) for sprint dates, IDs, shortcuts, and health readouts.
 
-- **Clean & Realistic SaaS Craft:** Crisp `1px` borders, soft elevation shadows (`shadow-xs`, `shadow-soft`, `shadow-elevated`), and generous whitespace replace heavy dark borders, hard drop shadows, or exaggerated visual gimmicks.
-- **Warm, Harmonious Palette:** Warm alabaster canvas + espresso charcoal text (`#1C1917`) paired with warm terracotta coral, sage green, amber, and coastal teal — zero dark-theme default, zero neon glows, zero purple gradients.
-- **Typography:** `Plus Jakarta Sans` for headings and UI controls, `DM Sans` for comfortable long-form legibility, and `JetBrains Mono` with `tabular-nums` for metrics, timestamps, and verification codes.
+## 4. Bespoke Artwork & Motifs
+- Custom illustrations stored locally in `public/assets/art/`:
+  - `hero-botanical-sanctuary.jpg` (Japanese woodblock-inspired emerald pine hills, morning sunbeams, and sakura boughs)
+  - `auth-sakura-forest.jpg` (Vertical forest grove framing a weeping cherry blossom tree over stone garden steps)
+- Inline SVG motif library in `src/components/common/BotanicalMotifs.jsx`: `BrandMark`, `SakuraCrest`, `BotanicalDivider`, `CherryBranchCorner`, `CanopySealStamp`, `KaresansuiWaveStrip`.

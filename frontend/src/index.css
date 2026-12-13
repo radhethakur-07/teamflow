@@ -1,3 +1,104 @@
+/* Self-hosted Maximalist Editorial Typography: Playfair Display + Instrument Serif + Plus Jakarta Sans + JetBrains Mono */
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/playfair-display-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/playfair-display-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/playfair-display-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/playfair-display-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-400-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-400-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-400-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/instrument-serif-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,29 +106,63 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg-canvas: #FAF8F5;
-    --bg-surface: #FFFFFF;
-    --border-subtle: #E7E1D6;
-    --ink: #1C1917;
-    --accent: #CA4D2B;
+    --bg-cream: #FAF3E7;
+    --bg-cream-elevated: #FDF9F2;
+    --bg-parchment: #F2E7D3;
+    --forest-midnight: #0B221B;
+    --forest-deep: #163D32;
+    --forest-emerald: #236B50;
+    --forest-moss: #748C65;
+    --forest-sage: #A8BFA5;
+    --forest-mint: #DCEAD9;
+    --sakura-pink: #F2B8C6;
+    --sakura-rose: #D98FA5;
+    --sakura-blush: #F9E5E9;
+    --sakura-mulberry: #6B213B;
+    --peach-warm: #EFC3A4;
+    --charcoal: #252B29;
   }
 
   * {
-    border-color: #E7E1D6;
+    border-color: #E4D8C5;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
   }
 
   body {
-    background-color: #FAF8F5;
-    color: #1C1917;
-    font-family: 'DM Sans', system-ui, sans-serif;
-    caret-color: #CA4D2B;
+    background-color: #FAF3E7;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 8% -5%, rgba(239, 195, 164, 0.34) 0%, transparent 60%),
+      radial-gradient(ellipse 65% 50% at 96% 12%, rgba(242, 184, 198, 0.28) 0%, transparent 62%),
+      radial-gradient(ellipse 60% 55% at 85% 95%, rgba(168, 191, 165, 0.24) 0%, transparent 60%);
+    background-attachment: fixed;
+    color: #252B29;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    caret-color: #163D32;
     -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: rgba(242, 184, 198, 0.30);
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1, h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  h3, h4, h5, h6 {
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    color: #1C1917;
-    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   code, pre, kbd {
@@ -35,17 +170,75 @@
   }
 
   :focus-visible {
-    outline: 2px solid #CA4D2B;
+    outline: 2.5px solid #236B50;
     outline-offset: 2px;
+  }
+
+  button, a, select, input, textarea {
+    touch-action: manipulation;
   }
 }
 
-::selection {
-  background-color: #FAE2D8;
-  color: #8F3017;
+/* Tactile Paper Grain & Botanical Surface Treatments */
+.bg-washi-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
 }
 
-/* Subtle clean scrollbar */
+.pattern-seigaiha-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='32' viewBox='0 0 64 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 32a32 32 0 0 1 64 0M10 32a22 22 0 0 1 44 0M20 32a12 12 0 0 1 24 0' fill='none' stroke='%23FAF3E7' stroke-opacity='0.065' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+.pattern-seigaiha-forest {
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='32' viewBox='0 0 64 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 32a32 32 0 0 1 64 0M10 32a22 22 0 0 1 44 0M20 32a12 12 0 0 1 24 0' fill='none' stroke='%23163D32' stroke-opacity='0.065' stroke-width='1.1'/%3E%3C/svg%3E");
+}
+
+.pattern-lattice-sage {
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='none' stroke='%23163D32' stroke-opacity='0.055' stroke-width='1'/%3E%3Ccircle cx='20' cy='20' r='3' fill='none' stroke='%236B213B' stroke-opacity='0.075' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.bg-forest-emerald-grad {
+  background: linear-gradient(135deg, #0B221B 0%, #163D32 52%, #236B50 100%);
+}
+
+.bg-sakura-peach-grad {
+  background: linear-gradient(135deg, #F9E5E9 0%, #F2B8C6 46%, #EFC3A4 100%);
+}
+
+.bg-sage-moss-grad {
+  background: linear-gradient(135deg, #DCEAD9 0%, #A8BFA5 62%, #8BA685 100%);
+}
+
+.bg-deep-moss-grad {
+  background: linear-gradient(135deg, #236B50 0%, #526745 55%, #748C65 100%);
+}
+
+.bg-peach-cream-grad {
+  background: linear-gradient(135deg, #FDF4EC 0%, #F8DFCC 58%, #F9E5E9 100%);
+}
+
+.bg-dusty-rose-grad {
+  background: linear-gradient(135deg, #F9E5E9 0%, #D98FA5 58%, #EFC3A4 100%);
+}
+
+@keyframes petal-drift {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(3deg);
+  }
+}
+
+.animate-petal-slow {
+  animation: petal-drift 7s ease-in-out infinite;
+}
+
+::selection {
+  background-color: #F2B8C6;
+  color: #163D32;
+}
+
+/* Custom Botanical Scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -56,14 +249,27 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D6CEC0;
+  background: #A8BFA5;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #AFA595;
+  background: #748C65;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(242, 184, 198, 0.30);
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(242, 184, 198, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

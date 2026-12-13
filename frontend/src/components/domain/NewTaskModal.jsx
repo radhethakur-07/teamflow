@@ -100,7 +100,7 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
       <form onSubmit={handleSubmit} className="space-y-4 text-left">
         <Input
           label="Task Title"
-          placeholder="e.g. Implement heartbeat timeout event handler"
+          placeholder="e.g. Implement heartbeat timeout event handler…"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           required
@@ -146,7 +146,7 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
 
         <Textarea
           label="Description (Optional)"
-          placeholder="Add acceptance criteria, technical specifications, or notes..."
+          placeholder="Add acceptance criteria, technical specifications, or notes…"
           rows={3}
           value={description}
           onChange={(e) => setDescription(e.target.value)}

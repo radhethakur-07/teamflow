@@ -16,6 +16,7 @@ import { checkBackendConnection } from '../store/slices/systemSlice.js';
 import Button from '../components/common/Button.jsx';
 import Badge from '../components/common/Badge.jsx';
 import Card from '../components/common/Card.jsx';
+import { BrandMark } from '../components/common/BotanicalMotifs.jsx';
 
 export const ConnectionTestPage = () => {
   const dispatch = useDispatch();
@@ -36,24 +37,25 @@ export const ConnectionTestPage = () => {
   const isTesting = status === 'loading';
 
   return (
-    <div className="min-h-screen bg-paper-50 text-ink px-4 py-8 md:py-10 text-left">
-      <div className="max-w-4xl mx-auto space-y-6">
-        {/* Header */}
-        <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-paper-200">
+    <div className="min-h-screen bg-washi-grain text-ink px-4 py-8 md:py-10 text-left">
+      <div className="max-w-5xl mx-auto space-y-6">
+        {/* Canopy Status Header Banner */}
+        <header className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream border-2 border-forest-950 rounded-3xl p-6 sm:p-7 shadow-elevated flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 bg-signal rounded-xl text-white flex items-center justify-center font-heading font-bold text-base shadow-xs">
-              TF
-            </div>
+            <BrandMark size={42} variant="sakura" />
             <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-2xl font-heading font-bold text-ink">
-                  Infrastructure Status
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="text-2xl sm:text-3xl font-display font-bold text-cream">
+                  Infrastructure{' '}
+                  <span className="font-editorial italic font-normal text-sakura-200 text-[1.12em]">
+                    Status
+                  </span>
                 </h1>
-                <Badge variant="ink" size="sm">
+                <Badge variant="sakura" size="sm">
                   Live Probe
                 </Badge>
               </div>
-              <p className="text-xs text-ink-500 mt-0.5">
+              <p className="text-xs text-peach-100/90 mt-0.5 font-medium">
                 API health, CORS negotiation, and MongoDB Atlas connectivity
               </p>
             </div>
@@ -61,7 +63,7 @@ export const ConnectionTestPage = () => {
 
           <div className="flex items-center gap-3">
             {isConnected ? (
-              <Badge variant="forest" size="md" dot>
+              <Badge variant="peach" size="md" dot>
                 Backend Online
               </Badge>
             ) : isTesting ? (
@@ -75,7 +77,7 @@ export const ConnectionTestPage = () => {
             )}
 
             <Button
-              variant="primary"
+              variant="sakura"
               size="sm"
               leftIcon={RefreshCw}
               isLoading={isTesting}
@@ -86,168 +88,162 @@ export const ConnectionTestPage = () => {
           </div>
         </header>
 
-        {/* Live Metrics Grid */}
+        {/* Live Telemetry Colorful Bento Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Status Metric */}
-          <Card padding="md" className="space-y-3">
-            <div className="flex items-center justify-between text-ink-500">
-              <span className="text-xs font-medium">
-                REST API Status
-              </span>
-              <div className="w-8 h-8 rounded-lg bg-signal-50 text-signal flex items-center justify-center">
+          {/* Status Metric — Deep Forest Card */}
+          <Card padding="md" tone="forest" className="space-y-3">
+            <div className="flex items-center justify-between text-peach-100">
+              <span className="text-xs font-bold">REST API Status</span>
+              <div className="w-8 h-8 rounded-xl bg-sakura-200 text-forest-900 flex items-center justify-center">
                 <Server className="w-4 h-4 stroke-[2]" />
               </div>
             </div>
             <div className="flex items-center gap-2.5">
               {isConnected ? (
-                <CheckCircle2 className="w-5 h-5 text-forest-500 flex-shrink-0 stroke-[2]" />
+                <CheckCircle2 className="w-5 h-5 text-sakura-200 flex-shrink-0 stroke-[2]" />
               ) : (
-                <XCircle className="w-5 h-5 text-crimson-500 flex-shrink-0 stroke-[2]" />
+                <XCircle className="w-5 h-5 text-sakura-200 flex-shrink-0 stroke-[2]" />
               )}
-              <span className="text-xl font-heading font-bold text-ink">
+              <span className="text-2xl font-display font-bold text-cream">
                 {isConnected ? 'Operational' : isTesting ? 'Testing...' : 'Offline'}
               </span>
             </div>
-            <div className="text-xs text-ink-500 pt-2 border-t border-paper-200 flex justify-between">
+            <div className="text-xs text-peach-100/85 pt-2 border-t border-sakura-200/20 flex justify-between">
               <span>Endpoint:</span>
-              <code className="text-ink font-medium">/api/health</code>
+              <code className="text-sakura-200 font-semibold">/api/health</code>
             </div>
           </Card>
 
-          {/* Latency Metric */}
-          <Card padding="md" className="space-y-3">
-            <div className="flex items-center justify-between text-ink-500">
-              <span className="text-xs font-medium">
-                Round-Trip Latency
-              </span>
-              <div className="w-8 h-8 rounded-lg bg-ochre-50 text-ochre-600 flex items-center justify-center">
+          {/* Latency Metric — Sakura Peach Sunset Card */}
+          <Card padding="md" tone="sakura" elevation="postal" className="space-y-3">
+            <div className="flex items-center justify-between text-forest-900">
+              <span className="text-xs font-bold">Round-Trip Latency</span>
+              <div className="w-8 h-8 rounded-xl bg-forest-900 text-sakura-200 flex items-center justify-center">
                 <Activity className="w-4 h-4 stroke-[2]" />
               </div>
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-2xl font-heading font-bold text-ink tabular-nums">
+              <span className="text-4xl font-display font-bold text-forest-900 tabular-nums leading-none">
                 {latencyMs !== null ? latencyMs : '--'}
               </span>
-              <span className="text-xs font-mono text-ink-500">ms</span>
+              <span className="text-xs font-mono font-bold text-forest-900/75">ms</span>
             </div>
-            <div className="text-xs text-ink-500 pt-2 border-t border-paper-200 flex justify-between">
+            <div className="text-xs text-forest-900/80 pt-2 border-t border-forest-900/15 flex justify-between">
               <span>Checked:</span>
-              <span className="font-mono text-ink">
+              <span className="font-mono font-bold text-forest-900">
                 {lastChecked ? new Date(lastChecked).toLocaleTimeString() : 'Never'}
               </span>
             </div>
           </Card>
 
-          {/* Database Metric */}
-          <Card padding="md" className="space-y-3">
-            <div className="flex items-center justify-between text-ink-500">
-              <span className="text-xs font-medium">
-                Database Service
-              </span>
-              <div className="w-8 h-8 rounded-lg bg-cobalt-50 text-cobalt-600 flex items-center justify-center">
+          {/* Database Metric — Sage Botanical Card */}
+          <Card padding="md" tone="sage" className="space-y-3">
+            <div className="flex items-center justify-between text-forest-950">
+              <span className="text-xs font-bold">Database Service</span>
+              <div className="w-8 h-8 rounded-xl bg-forest-950 text-cream flex items-center justify-center">
                 <Database className="w-4 h-4 stroke-[2]" />
               </div>
             </div>
             <div>
-              <span className="text-xl font-heading font-bold text-ink capitalize">
+              <span className="text-2xl font-display font-bold text-forest-950 capitalize">
                 {healthData?.services?.database ||
                   (isConnected ? 'Connected' : 'Unavailable')}
               </span>
             </div>
-            <div className="text-xs text-ink-500 pt-2 border-t border-paper-200 flex justify-between">
+            <div className="text-xs text-forest-950/80 pt-2 border-t border-forest-950/15 flex justify-between">
               <span>Driver:</span>
-              <span className="font-medium text-ink">Mongoose / Atlas</span>
+              <span className="font-bold text-forest-950">Mongoose / Atlas</span>
             </div>
           </Card>
         </div>
 
         {/* Error Banner */}
         {error && (
-          <div className="bg-crimson-50 border border-crimson-200 rounded-xl p-4 flex items-start gap-3">
-            <XCircle className="w-5 h-5 text-crimson-600 flex-shrink-0 mt-0.5 stroke-[2]" />
+          <div className="bg-crimson-100 border-2 border-crimson-500 rounded-2xl p-4 flex items-start gap-3 shadow-xs">
+            <XCircle className="w-5 h-5 text-crimson-700 flex-shrink-0 mt-0.5 stroke-[2]" />
             <div className="text-sm">
-              <p className="font-heading font-semibold text-crimson-700">
+              <p className="font-display font-bold text-crimson-700">
                 Connection Probe Failed
               </p>
-              <p className="text-ink-700 mt-0.5 text-xs">{error}</p>
-              <p className="text-xs font-mono text-ink-500 mt-1.5">
-                Target URL: <code className="font-semibold text-ink">{import.meta.env.VITE_API_URL || '/api'}</code>
+              <p className="text-crimson-700/90 mt-0.5 text-xs font-medium">{error}</p>
+              <p className="text-xs font-mono text-crimson-700 mt-1.5">
+                Target URL: <code className="font-bold">{import.meta.env.VITE_API_URL || '/api'}</code>
               </p>
             </div>
           </div>
         )}
 
         {/* Runtime Specification */}
-        <Card padding="none" elevation="sm">
-          <div className="px-6 py-4 bg-paper-50/70 border-b border-paper-200 flex flex-wrap items-center justify-between gap-2">
+        <Card padding="none" tone="postal" elevation="postal">
+          <div className="px-6 py-4 bg-peach-cream-grad/75 border-b border-cream-300 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Layers className="w-4 h-4 text-signal stroke-[2]" />
-              <h3 className="font-heading font-semibold text-xs text-ink">
+              <Layers className="w-4 h-4 text-forest-900 stroke-[2]" />
+              <h3 className="font-display font-bold text-base text-forest-900">
                 Active Runtime &amp; Server Info
               </h3>
             </div>
             {healthData?.uptime && (
-              <span className="text-xs font-mono text-ink-500 flex items-center gap-1.5">
+              <span className="text-xs font-mono text-forest-900 flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 stroke-[2]" />
-                Uptime: <strong className="text-ink">{healthData.uptime}</strong>
+                Uptime: <strong className="text-forest-900">{healthData.uptime}</strong>
               </span>
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 border-b border-paper-200 divide-y md:divide-y-0 md:divide-x divide-paper-200 text-sm">
-            <div className="p-4 space-y-1">
-              <span className="text-xs font-medium text-ink-500">
+          <div className="grid grid-cols-1 md:grid-cols-2 border-b border-cream-300 divide-y md:divide-y-0 md:divide-x divide-cream-300 text-sm">
+            <div className="p-5 space-y-1">
+              <span className="text-xs font-semibold text-ink-500">
                 Frontend Stack
               </span>
-              <p className="text-ink font-heading font-semibold">
+              <p className="text-forest-900 font-display font-bold text-lg">
                 React 18 + Vite
               </p>
-              <p className="text-xs text-ink-500">
+              <p className="text-xs text-ink-600">
                 Axios, Redux Toolkit, and Socket.IO Client
               </p>
             </div>
 
-            <div className="p-4 space-y-1">
-              <span className="text-xs font-medium text-ink-500">
+            <div className="p-5 space-y-1">
+              <span className="text-xs font-semibold text-ink-500">
                 Backend Runtime
               </span>
-              <p className="text-ink font-heading font-semibold">
+              <p className="text-forest-900 font-display font-bold text-lg">
                 Node.js {healthData?.meta?.nodeVersion || 'v20+'} &amp; Express.js
               </p>
-              <p className="text-xs font-mono text-ink-500">
+              <p className="text-xs font-mono text-ink-600">
                 Mode: {String(healthData?.environment || 'production')} &bull; Mem:{' '}
                 {healthData?.meta?.memoryUsageMb || '--'} MB
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 border-b border-paper-200 divide-y md:divide-y-0 md:divide-x divide-paper-200 text-sm">
-            <div className="p-4 space-y-1">
-              <span className="text-xs font-medium text-ink-500">
+          <div className="grid grid-cols-1 md:grid-cols-2 border-b border-cream-300 divide-y md:divide-y-0 md:divide-x divide-cream-300 text-sm">
+            <div className="p-5 space-y-1">
+              <span className="text-xs font-semibold text-ink-500">
                 Configured API Target
               </span>
-              <code className="text-xs font-mono font-semibold text-signal block truncate">
+              <code className="text-xs font-mono font-bold text-forest-700 block truncate">
                 {import.meta.env.VITE_API_URL || '/api'}
               </code>
             </div>
 
-            <div className="p-4 space-y-1">
-              <span className="text-xs font-medium text-ink-500">
+            <div className="p-5 space-y-1">
+              <span className="text-xs font-semibold text-ink-500">
                 Transport Security
               </span>
-              <p className="text-xs font-medium text-ink flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-forest-500 stroke-[2]" />
+              <p className="text-xs font-bold text-forest-900 flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-forest-700 stroke-[2]" />
                 Helmet, CORS whitelist &amp; rate limiting active
               </p>
             </div>
           </div>
 
           {/* Toggle Raw JSON Response */}
-          <div className="p-4 bg-paper-50/40">
+          <div className="p-4 px-6 bg-cream-200/70">
             <button
               type="button"
               onClick={() => setShowRawJson(!showRawJson)}
-              className="text-xs font-medium text-ink-600 hover:text-signal flex items-center gap-1.5 transition-colors"
+              className="text-xs font-bold text-forest-900 hover:text-sakura-700 flex items-center gap-1.5 transition-colors"
             >
               <Code className="w-4 h-4 stroke-[2]" />
               {showRawJson
@@ -256,7 +252,7 @@ export const ConnectionTestPage = () => {
             </button>
 
             {showRawJson && (
-              <pre className="mt-3 p-4 bg-ink text-paper-50 rounded-xl text-xs font-mono overflow-x-auto">
+              <pre className="mt-3 p-4 bg-forest-950 text-cream rounded-xl text-xs font-mono overflow-x-auto">
                 {JSON.stringify(
                   healthData || { error: error || 'No payload received' },
                   null,

@@ -23,7 +23,7 @@ export const Textarea = React.forwardRef(
         {label && (
           <label
             htmlFor={textareaId}
-            className="block text-xs font-heading font-semibold text-ink-800"
+            className="block text-xs font-sans font-semibold text-charcoal-800"
           >
             {label}
           </label>
@@ -35,10 +35,10 @@ export const Textarea = React.forwardRef(
           rows={rows}
           disabled={disabled}
           className={cn(
-            'w-full rounded-lg bg-white text-ink border py-2.5 px-3.5 text-sm transition-colors duration-150 placeholder:text-ink-400 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed resize-none shadow-xs',
+            'w-full rounded-xl bg-cream-50 text-charcoal border py-2.5 px-3.5 text-sm transition-colors duration-200 ease-botanical placeholder:text-ink-400 focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed resize-none shadow-xs',
             error
               ? 'border-crimson-500 focus:ring-2 focus:ring-crimson-500/20'
-              : 'border-paper-200 hover:border-paper-300 focus:border-signal focus:ring-2 focus:ring-signal/15',
+              : 'border-cream-300 hover:border-forest-700 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/70',
             className
           )}
           {...props}

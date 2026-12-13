@@ -42,24 +42,27 @@ export const WorkspaceSettingsPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
-      {/* Header */}
-      <div className="pb-5 border-b border-paper-200">
-        <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
-          Workspace Settings
+      {/* Enchanted Canopy Workspace Header Banner */}
+      <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-7 border-2 border-forest-950 shadow-elevated">
+        <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
+          Workspace{' '}
+          <span className="font-editorial italic font-normal text-sakura-200 text-[1.12em]">
+            Settings
+          </span>
         </h1>
-        <p className="text-sm text-ink-500 mt-1">
-          Manage settings and plan allocation for {workspace?.name || 'your workspace'}.
+        <p className="text-sm text-peach-100/90 font-medium mt-1">
+          Manage identity and plan allocation for {workspace?.name || 'your workspace'}.
         </p>
       </div>
 
       <form onSubmit={handleSaveSettings} className="space-y-6">
         {/* General Settings */}
-        <Card padding="none" elevation="sm">
-          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center justify-between">
-            <h3 className="font-heading font-semibold text-xs text-ink">
+        <Card padding="none" tone="postal" elevation="postal">
+          <div className="px-5 py-3.5 bg-peach-cream-grad/75 border-b border-cream-300 flex items-center justify-between">
+            <h3 className="font-display font-bold text-sm text-forest-900">
               General Settings
             </h3>
-            <Badge variant="signal" size="sm">
+            <Badge variant="sakura" size="sm">
               Owner Tier
             </Badge>
           </div>
@@ -89,7 +92,7 @@ export const WorkspaceSettingsPage = () => {
             />
           </div>
 
-          <div className="px-5 py-3.5 border-t border-paper-200 bg-paper-50/50 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-cream-300 bg-cream-200/75 flex justify-end">
             <Button
               type="submit"
               variant="primary"
@@ -102,36 +105,36 @@ export const WorkspaceSettingsPage = () => {
           </div>
         </Card>
 
-        {/* Subscription & Tier */}
-        <Card padding="none" elevation="sm">
-          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center justify-between">
+        {/* Subscription & Tier — Lush Forest Plan Banner Card */}
+        <Card padding="none" tone="forest" elevation="lg">
+          <div className="px-5 py-3.5 border-b border-sakura-200/20 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-ink-600 stroke-[2]" />
-              <h3 className="font-heading font-semibold text-xs text-ink">
+              <CreditCard className="w-4 h-4 text-sakura-200 stroke-[2]" />
+              <h3 className="font-display font-bold text-sm text-cream">
                 Plan &amp; Allocation
               </h3>
             </div>
-            <Badge variant="forest" size="sm">
+            <Badge variant="peach" size="sm">
               Active
             </Badge>
           </div>
 
-          <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+          <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
-                <span className="font-heading font-bold capitalize text-base text-ink">
+                <span className="font-display font-bold capitalize text-xl text-sakura-200">
                   {workspace?.plan || 'Starter'} Tier
                 </span>
-                <span className="text-xs text-ink-500">
+                <span className="text-xs text-peach-100/90">
                   &bull; Unlimited boards
                 </span>
               </div>
-              <p className="text-xs text-ink-600">
-                Active seats: <strong className="text-ink">{members.length}</strong> members
+              <p className="text-xs text-cream/85">
+                Active seats: <strong className="text-sakura-200 font-mono">{members.length}</strong> members
               </p>
             </div>
 
-            <Button variant="secondary" size="sm">
+            <Button variant="sakura" size="sm">
               Manage Billing
             </Button>
           </div>

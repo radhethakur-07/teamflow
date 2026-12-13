@@ -16,6 +16,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import Input from '../components/common/Input.jsx';
 import Button from '../components/common/Button.jsx';
 import { Checkbox } from '../components/common/Checkbox.jsx';
+import { BrandMark, CherryBranchCorner } from '../components/common/BotanicalMotifs.jsx';
 
 export const RegisterPage = () => {
   const navigate = useNavigate();
@@ -127,55 +128,71 @@ export const RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        {/* Left Warm Overview Panel */}
-        <div className="hidden lg:flex lg:col-span-5 bg-paper-100/80 border border-paper-200 rounded-2xl p-8 flex-col justify-between text-left min-h-[530px]">
-          <div className="space-y-6">
+    <div className="min-h-screen bg-washi-grain flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        {/* Left Botanical Illustration Panel */}
+        <div className="relative overflow-hidden hidden lg:flex lg:col-span-5 border-2 border-forest-900 text-cream rounded-3xl p-8 flex-col justify-between text-left min-h-[560px] shadow-postal bg-forest-950">
+          <img
+            src="/assets/art/auth-sakura-forest.jpg"
+            alt="Enchanted emerald forest framing a weeping sakura tree"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-forest-950/90 via-forest-950/60 to-forest-950/95"
+          />
+
+          <div className="relative z-10 space-y-5">
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-9 h-9 bg-signal rounded-lg text-white flex items-center justify-center font-heading font-bold text-base shadow-xs">
-                TF
+              <BrandMark size={36} variant="sakura" />
+              <div className="flex items-baseline gap-1.5">
+                <span className="font-display font-bold text-xl text-cream tracking-tight">
+                  TeamFlow
+                </span>
+                <span className="font-editorial italic text-base text-sakura-200">
+                  studio
+                </span>
               </div>
-              <span className="font-heading font-bold text-xl text-ink tracking-tight">
-                TeamFlow
-              </span>
             </Link>
 
-            <div className="space-y-2.5">
-              <h2 className="text-2xl font-heading font-bold text-ink leading-snug">
-                Launch your team workspace in under a minute.
+            <div className="space-y-2 pt-2">
+              <h2 className="text-3xl font-display font-bold text-cream leading-[1.1]">
+                Build your team sanctuary in{' '}
+                <span className="font-editorial italic font-normal text-sakura-200 text-[1.15em]">
+                  seconds.
+                </span>
               </h2>
-              <p className="text-sm text-ink-600 leading-relaxed">
-                Organize projects, invite collaborators, and track deliverables with zero configuration drag.
+              <p className="text-sm text-cream/90 leading-relaxed font-medium">
+                Organize sprints, invite collaborators, and track deliverables inside lush editorial clarity.
               </p>
             </div>
           </div>
 
-          <div className="space-y-3 pt-6">
-            <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-forest-50 text-forest-600 flex items-center justify-center text-xs font-bold shrink-0">
+          <div className="relative z-10 space-y-3 pt-6">
+            <div className="bg-forest-950/85 backdrop-blur-sm border border-forest-400/40 rounded-2xl p-4 flex items-start gap-3">
+              <div className="w-6 h-6 rounded-full bg-forest-100 text-forest-900 flex items-center justify-center text-xs font-bold shrink-0">
                 1
               </div>
               <div>
-                <p className="text-xs font-heading font-semibold text-ink">
+                <p className="text-xs font-sans font-bold text-cream">
                   Email verified via Brevo OTP
                 </p>
-                <p className="text-xs text-ink-500 mt-0.5">
-                  Confirm ownership with a secure one-time 6-digit code.
+                <p className="text-xs text-peach-100/90 mt-0.5 leading-relaxed">
+                  Confirm ownership with a secure hashed 6-digit code.
                 </p>
               </div>
             </div>
 
-            <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs flex items-start gap-3">
-              <div className="w-6 h-6 rounded-full bg-signal-50 text-signal flex items-center justify-center text-xs font-bold shrink-0">
+            <div className="bg-forest-950/85 backdrop-blur-sm border border-sakura-200/35 rounded-2xl p-4 flex items-start gap-3">
+              <div className="w-6 h-6 rounded-full bg-sakura-200 text-forest-900 flex items-center justify-center text-xs font-bold shrink-0">
                 2
               </div>
               <div>
-                <p className="text-xs font-heading font-semibold text-ink">
-                  Real-time Kanban &amp; chat ready
+                <p className="text-xs font-sans font-bold text-cream">
+                  Kanban &amp; team rooms ready
                 </p>
-                <p className="text-xs text-ink-500 mt-0.5">
-                  Start inviting engineers, designers, and project leads immediately.
+                <p className="text-xs text-peach-100/90 mt-0.5 leading-relaxed">
+                  Invite engineers, designers, and leads immediately.
                 </p>
               </div>
             </div>
@@ -183,24 +200,31 @@ export const RegisterPage = () => {
         </div>
 
         {/* Right Form Card */}
-        <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
-          <div className="flex lg:hidden items-center justify-between">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <div className="w-8 h-8 bg-signal rounded-lg text-white flex items-center justify-center font-heading font-bold text-sm">
-                TF
-              </div>
-              <span className="font-heading font-bold text-xl text-ink tracking-tight">
-                TeamFlow
-              </span>
-            </Link>
+        <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
+          {/* Mobile Botanical Header */}
+          <div className="lg:hidden relative rounded-2xl overflow-hidden border-2 border-forest-900 shadow-postal-sm h-28 bg-forest-950">
+            <img
+              src="/assets/art/hero-botanical-sanctuary.jpg"
+              alt="Enchanted forest and sakura illustration"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-950/60 to-transparent flex items-center px-5">
+              <Link to="/" className="inline-flex items-center gap-2.5">
+                <BrandMark size={32} variant="sakura" />
+                <span className="font-display font-bold text-xl text-cream tracking-tight">
+                  TeamFlow
+                </span>
+              </Link>
+            </div>
           </div>
 
-          <div className="bg-white border border-paper-200 rounded-2xl shadow-soft overflow-hidden">
-            <div className="px-6 py-5 border-b border-paper-200 bg-paper-50/60 text-left">
-              <h1 className="text-xl font-heading font-bold text-ink">
+          <div className="bg-cream-50 bg-washi-grain border-2 border-forest-900 rounded-3xl shadow-postal overflow-hidden">
+            <div className="h-2 w-full bg-gradient-to-r from-forest-900 via-sakura-200 to-peach-200" />
+            <div className="px-6 py-5 border-b border-cream-300 bg-peach-cream-grad/75 text-left">
+              <h1 className="text-2xl sm:text-3xl font-display font-bold text-forest-900">
                 {step === 'form' ? 'Create your workspace' : 'Verify your email'}
               </h1>
-              <p className="text-xs text-ink-500 mt-1">
+              <p className="text-xs text-forest-900/75 font-medium mt-1">
                 {step === 'form'
                   ? 'Set up a dedicated workspace for your team.'
                   : `Enter the 6-digit verification code sent to ${email}.`}
@@ -209,8 +233,11 @@ export const RegisterPage = () => {
 
             <div className="p-6 sm:p-8 space-y-5 text-left">
               {formError && (
-                <div className="p-3.5 bg-crimson-50 border border-crimson-200 rounded-xl flex items-start gap-2.5 text-xs font-medium text-crimson-700">
-                  <AlertCircle className="w-4 h-4 text-crimson-600 shrink-0 mt-0.5 stroke-[2]" />
+                <div
+                  role="alert"
+                  className="p-3.5 bg-crimson-50 border border-crimson-200 rounded-xl flex items-start gap-2.5 text-xs font-medium text-crimson-700"
+                >
+                  <AlertCircle className="w-4 h-4 text-crimson-600 shrink-0 mt-0.5 stroke-[2]" aria-hidden="true" />
                   <div className="leading-relaxed">{formError}</div>
                 </div>
               )}
@@ -221,7 +248,7 @@ export const RegisterPage = () => {
                     label="Full Name"
                     type="text"
                     leftIcon={User}
-                    placeholder="e.g. Maya Lin"
+                    placeholder="e.g. Maya Lin…"
                     value={name}
                     error={errors.name}
                     onChange={(e) => {
@@ -236,7 +263,7 @@ export const RegisterPage = () => {
                     label="Work Email"
                     type="email"
                     leftIcon={Mail}
-                    placeholder="maya@studio.com"
+                    placeholder="maya@studio.com…"
                     value={email}
                     error={errors.email}
                     onChange={(e) => {
@@ -244,6 +271,8 @@ export const RegisterPage = () => {
                       if (formError) setFormError('');
                     }}
                     required
+                    spellCheck={false}
+                    autoComplete="email"
                   />
 
                   <div className="space-y-2">
@@ -251,7 +280,7 @@ export const RegisterPage = () => {
                       label="Password"
                       type={showPassword ? 'text' : 'password'}
                       leftIcon={Lock}
-                      placeholder="At least 8 characters"
+                      placeholder="At least 8 characters…"
                       value={password}
                       error={errors.password}
                       onChange={(e) => {
@@ -261,26 +290,26 @@ export const RegisterPage = () => {
                       rightElement={
                         <button
                           type="button"
-                          tabIndex={-1}
                           onClick={() => setShowPassword(!showPassword)}
-                          className="text-ink-400 hover:text-ink transition-colors focus:outline-none p-1"
+                          className="text-ink-400 hover:text-forest-900 transition-colors focus-visible:outline-none p-1"
                           aria-label={showPassword ? 'Hide password' : 'Show password'}
                         >
                           {showPassword ? (
-                            <EyeOff className="w-4 h-4 stroke-[2]" />
+                            <EyeOff className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
                           ) : (
-                            <Eye className="w-4 h-4 stroke-[2]" />
+                            <Eye className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
                           )}
                         </button>
                       }
                       required
+                      autoComplete="new-password"
                     />
 
                     {password && (
                       <div className="space-y-1.5 pt-1">
                         <div className="flex items-center justify-between text-[11px] font-medium text-ink-600">
                           <span>Password strength</span>
-                          <span className="font-semibold">
+                          <span className="font-semibold text-forest-900">
                             {strength >= 100 ? 'Strong' : strength >= 50 ? 'Good' : 'Weak'}
                           </span>
                         </div>
@@ -291,10 +320,10 @@ export const RegisterPage = () => {
                               className={`rounded-full ${
                                 strength >= threshold
                                   ? strength >= 100
-                                    ? 'bg-forest-500'
+                                    ? 'bg-forest-700'
                                     : strength >= 50
-                                    ? 'bg-ochre-400'
-                                    : 'bg-signal'
+                                    ? 'bg-amber-400'
+                                    : 'bg-sakura-500'
                                   : 'bg-paper-200'
                               }`}
                             />
@@ -328,18 +357,19 @@ export const RegisterPage = () => {
                 </form>
               ) : (
                 <form onSubmit={handleVerifyOtp} className="space-y-4">
-                  <div className="flex items-center gap-3 p-3.5 bg-forest-50 border border-forest-200 rounded-xl">
-                    <div className="w-9 h-9 bg-forest-500 text-white rounded-lg flex items-center justify-center shrink-0">
-                      <CheckCircle2 className="w-4 h-4 stroke-[2.25]" />
+                  <div className="flex items-center gap-3 p-3.5 bg-forest-100 border border-forest-200 rounded-xl">
+                    <div className="w-9 h-9 bg-forest-900 text-cream rounded-lg flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4 stroke-[2]" aria-hidden="true" />
                     </div>
-                    <p className="text-xs text-ink-700 leading-snug">
-                      Enter the 6-digit OTP sent to <strong className="font-mono text-ink">{email}</strong> via Brevo transactional email.
+                    <p className="text-xs text-forest-900 leading-snug">
+                      Enter the 6-digit OTP sent to <strong className="font-mono">{email}</strong> via Brevo transactional email.
                     </p>
                   </div>
 
                   <Input
                     label="6-Digit Verification Code"
                     type="text"
+                    inputMode="numeric"
                     placeholder="123456"
                     maxLength={6}
                     value={otp}
@@ -350,6 +380,7 @@ export const RegisterPage = () => {
                     }}
                     className="font-mono text-center tracking-[0.35em] text-lg font-semibold"
                     required
+                    spellCheck={false}
                     autoFocus
                   />
 
@@ -364,7 +395,7 @@ export const RegisterPage = () => {
                     Confirm Code &amp; Continue
                   </Button>
 
-                  <div className="flex items-center justify-between text-xs pt-2 font-medium">
+                  <div className="flex items-center justify-between text-xs pt-2 font-semibold">
                     <button
                       type="button"
                       onClick={() => {
@@ -372,7 +403,7 @@ export const RegisterPage = () => {
                         setOtp('');
                         setFormError('');
                       }}
-                      className="text-ink-600 hover:text-ink underline"
+                      className="text-ink-600 hover:text-forest-900 underline"
                     >
                       Change email
                     </button>
@@ -381,9 +412,9 @@ export const RegisterPage = () => {
                       type="button"
                       onClick={handleResend}
                       disabled={resendCooldown > 0 || isLoading}
-                      className="inline-flex items-center gap-1 text-signal hover:text-signal-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-1 text-forest-700 hover:text-forest-900 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <RefreshCw className="w-3 h-3" />
+                      <RefreshCw className="w-3 h-3" aria-hidden="true" />
                       <span>
                         {resendCooldown > 0
                           ? `Resend in ${resendCooldown}s`
@@ -398,9 +429,9 @@ export const RegisterPage = () => {
                 Already registered?{' '}
                 <Link
                   to="/login"
-                  className="font-semibold text-signal hover:text-signal-600 transition-colors"
+                  className="font-semibold text-forest-700 hover:text-forest-900 underline underline-offset-4"
                 >
-                  Sign in
+                  Sign in here
                 </Link>
               </div>
             </div>

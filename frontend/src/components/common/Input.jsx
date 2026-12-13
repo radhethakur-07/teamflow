@@ -27,7 +27,7 @@ export const Input = React.forwardRef(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-xs font-heading font-semibold text-ink-800"
+            className="block text-xs font-sans font-semibold text-charcoal-800"
           >
             {label}
           </label>
@@ -36,7 +36,7 @@ export const Input = React.forwardRef(
         <div className="relative">
           {LeftIcon && (
             <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-400 z-10">
-              <LeftIcon className="w-4 h-4 stroke-[1.85]" />
+              <LeftIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             </div>
           )}
 
@@ -46,12 +46,12 @@ export const Input = React.forwardRef(
             type={type}
             disabled={disabled}
             className={cn(
-              'w-full rounded-lg bg-white text-ink border py-2.5 text-sm transition-colors duration-150 placeholder:text-ink-400 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed shadow-xs',
+              'w-full rounded-xl bg-cream-50 text-charcoal border py-2.5 text-sm transition-colors duration-200 ease-botanical placeholder:text-ink-400 focus:bg-cream-50 focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed shadow-xs',
               LeftIcon ? 'pl-10' : 'pl-3.5',
               RightIcon || rightElement ? 'pr-10' : 'pr-3.5',
               error
                 ? 'border-crimson-500 focus:ring-2 focus:ring-crimson-500/20'
-                : 'border-paper-200 hover:border-paper-300 focus:border-signal focus:ring-2 focus:ring-signal/15',
+                : 'border-cream-300 hover:border-forest-700 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/70',
               className
             )}
             {...props}
@@ -66,12 +66,12 @@ export const Input = React.forwardRef(
               className={cn(
                 'absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink-400 z-10',
                 onRightIconClick
-                  ? 'cursor-pointer hover:text-ink transition-colors'
+                  ? 'cursor-pointer hover:text-forest-900 transition-colors'
                   : 'pointer-events-none'
               )}
               onClick={onRightIconClick}
             >
-              <RightIcon className="w-4 h-4 stroke-[1.85]" />
+              <RightIcon className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
             </div>
           ) : null}
         </div>

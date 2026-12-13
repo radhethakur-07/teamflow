@@ -41,20 +41,20 @@ export const Checkbox = React.forwardRef(
           />
           <div
             className={cn(
-              'w-4 h-4 rounded border transition-all duration-150 flex items-center justify-center',
+              'w-4 h-4 rounded-md border transition-colors duration-200 ease-botanical flex items-center justify-center',
               checked
-                ? 'bg-signal border-signal text-white shadow-xs'
-                : 'bg-white border-paper-300 group-hover:border-signal/60 peer-focus-visible:ring-2 peer-focus-visible:ring-signal/30'
+                ? 'bg-forest-900 border-forest-900 text-sakura-200 shadow-xs'
+                : 'bg-cream-50 border-cream-400 group-hover:border-forest-700 peer-focus-visible:ring-2 peer-focus-visible:ring-forest-700/30'
             )}
           >
-            {checked && <Check className="w-3 h-3 stroke-[3]" />}
+            {checked && <Check className="w-3 h-3 stroke-[2.75]" aria-hidden="true" />}
           </div>
         </div>
 
         {(label || description) && (
           <div className="text-left">
             {label && (
-              <span className="text-sm font-medium text-ink leading-snug block">
+              <span className="text-sm font-medium text-charcoal leading-snug block">
                 {label}
               </span>
             )}
@@ -85,7 +85,7 @@ export const Toggle = ({
         className
       )}
     >
-      {label && <span className="text-sm font-medium text-ink">{label}</span>}
+      {label && <span className="text-sm font-medium text-charcoal">{label}</span>}
       <button
         type="button"
         role="switch"
@@ -93,15 +93,15 @@ export const Toggle = ({
         disabled={disabled}
         onClick={() => onChange && onChange(!checked)}
         className={cn(
-          'w-11 h-6 rounded-full border transition-colors duration-150 relative p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40',
+          'w-11 h-6 rounded-full border transition-colors duration-200 ease-botanical relative p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-700/40',
           checked
-            ? 'bg-forest-500 border-forest-500'
-            : 'bg-paper-200 border-paper-300'
+            ? 'bg-forest-700 border-forest-700'
+            : 'bg-ivory border-paper-300'
         )}
       >
         <span
           className={cn(
-            'w-4.5 h-4.5 w-4 h-4 rounded-full bg-white shadow-xs block transition-transform duration-150 mt-[1px]',
+            'w-4 h-4 rounded-full bg-white shadow-xs block transition-transform duration-200 ease-botanical mt-[1px]',
             checked ? 'translate-x-5' : 'translate-x-0.5'
           )}
         />

@@ -35,12 +35,15 @@ export const ToastProvider = ({ children }) => {
     <ToastContext.Provider value={toast}>
       {children}
       {/* Toast Notification Viewport */}
-      <div className="fixed bottom-5 right-5 z-[10000] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+      <div
+        className="fixed bottom-5 right-5 z-[10000] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"
+        aria-live="polite"
+      >
         {toasts.map((t) => {
           const typeConfigs = {
             success: {
               icon: CheckCircle2,
-              iconWrap: 'bg-forest-50 text-forest-600',
+              iconWrap: 'bg-forest-100 text-forest-700',
               border: 'border-forest-200',
             },
             error: {
@@ -50,13 +53,13 @@ export const ToastProvider = ({ children }) => {
             },
             warning: {
               icon: AlertTriangle,
-              iconWrap: 'bg-ochre-50 text-ochre-600',
-              border: 'border-ochre-200',
+              iconWrap: 'bg-amber-50 text-amber-700',
+              border: 'border-amber-200',
             },
             info: {
               icon: Info,
-              iconWrap: 'bg-cobalt-50 text-cobalt-600',
-              border: 'border-cobalt-200',
+              iconWrap: 'bg-sakura-100 text-sakura-700',
+              border: 'border-sakura-200',
             },
           };
 
@@ -66,24 +69,24 @@ export const ToastProvider = ({ children }) => {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-center gap-3 p-3.5 bg-white border ${config.border} rounded-xl shadow-elevated text-left`}
+              className={`pointer-events-auto flex items-center gap-3 p-3.5 bg-cream-50 border-2 border-forest-900 rounded-2xl shadow-postal-sm text-left`}
               role="status"
             >
               <div
-                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${config.iconWrap}`}
+                className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${config.iconWrap}`}
               >
-                <Icon className="w-4 h-4 stroke-[2.25]" />
+                <Icon className="w-4 h-4 stroke-[2]" aria-hidden="true" />
               </div>
-              <p className="flex-1 text-xs font-medium text-ink leading-snug">
+              <p className="flex-1 text-xs font-medium text-charcoal leading-snug">
                 {t.message}
               </p>
               <button
                 type="button"
                 onClick={() => removeToast(t.id)}
-                className="text-ink-400 hover:text-ink hover:bg-paper-100 rounded-md p-1 transition-colors shrink-0"
+                className="text-ink-400 hover:text-forest-900 hover:bg-ivory rounded-lg p-1 transition-colors shrink-0"
                 aria-label="Close notification"
               >
-                <X className="w-3.5 h-3.5 stroke-[2]" />
+                <X className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
               </button>
             </div>
           );

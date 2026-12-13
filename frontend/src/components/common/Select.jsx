@@ -24,7 +24,7 @@ export const Select = React.forwardRef(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-xs font-heading font-semibold text-ink-800"
+            className="block text-xs font-sans font-semibold text-charcoal-800"
           >
             {label}
           </label>
@@ -35,10 +35,10 @@ export const Select = React.forwardRef(
             ref={ref}
             id={selectId}
             className={cn(
-              'w-full appearance-none rounded-lg bg-white text-ink border py-2.5 pl-3.5 pr-9 text-sm transition-colors duration-150 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed cursor-pointer shadow-xs',
+              'w-full appearance-none rounded-xl bg-cream-50 text-charcoal border py-2.5 pl-3.5 pr-9 text-sm transition-colors duration-200 ease-botanical focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed cursor-pointer shadow-xs',
               error
                 ? 'border-crimson-500 focus:ring-2 focus:ring-crimson-500/20'
-                : 'border-paper-200 hover:border-paper-300 focus:border-signal focus:ring-2 focus:ring-signal/15',
+                : 'border-cream-300 hover:border-forest-700 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/70',
               className
             )}
             {...props}
@@ -52,7 +52,7 @@ export const Select = React.forwardRef(
           </select>
 
           <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-ink-500">
-            <ChevronDown className="w-4 h-4 stroke-[2]" />
+            <ChevronDown className="w-4 h-4 stroke-[1.85]" aria-hidden="true" />
           </div>
         </div>
 

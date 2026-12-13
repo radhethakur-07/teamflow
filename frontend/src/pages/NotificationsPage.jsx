@@ -42,20 +42,23 @@ export const NotificationsPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-4xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-paper-200">
+      {/* Enchanted Canopy Notifications Banner */}
+      <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-7 border-2 border-forest-950 shadow-elevated flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
-            Notifications
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
+            Notifications{' '}
+            <span className="font-editorial italic font-normal text-sakura-200 text-[1.12em]">
+              &amp; Alerts
+            </span>
           </h1>
-          <p className="text-sm text-ink-500 mt-1">
+          <p className="text-sm text-peach-100/90 font-medium mt-1">
             Real-time mentions, task assignments, and activity updates.
           </p>
         </div>
 
         {unreadCount > 0 && (
           <Button
-            variant="secondary"
+            variant="sakura"
             size="sm"
             leftIcon={CheckCheck}
             onClick={markAllNotificationsRead}
@@ -78,7 +81,7 @@ export const NotificationsPage = () => {
       />
 
       {/* Notification List */}
-      <div className="bg-white border border-paper-200 rounded-2xl shadow-xs divide-y divide-paper-200 overflow-hidden">
+      <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm divide-y divide-cream-300 overflow-hidden">
         {filteredNotifications.length > 0 ? (
           filteredNotifications.map((n) => {
             const Icon = getTypeIcon(n.type);
@@ -98,15 +101,15 @@ export const NotificationsPage = () => {
               <div
                 key={notifId}
                 onClick={() => markNotificationRead(notifId)}
-                className={`p-4 flex items-start gap-4 hover:bg-paper-50/70 transition-colors cursor-pointer ${
-                  !n.read ? 'bg-signal-50/40' : 'bg-white'
+                className={`p-4 px-5 flex items-start gap-4 hover:bg-peach-50/75 transition-colors cursor-pointer ${
+                  !n.read ? 'bg-sakura-100/75' : 'bg-cream-50'
                 }`}
               >
                 <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                  className={`w-10 h-10 rounded-2xl border flex items-center justify-center flex-shrink-0 ${
                     !n.read
-                      ? 'bg-signal-50 text-signal'
-                      : 'bg-paper-100 text-ink-500'
+                      ? 'bg-sakura-200 border-forest-900 text-forest-900 shadow-xs'
+                      : 'bg-cream-200 border-cream-300 text-ink-600'
                   }`}
                 >
                   <Icon className="w-4 h-4 stroke-[2]" />
@@ -131,7 +134,7 @@ export const NotificationsPage = () => {
                     <div className="pt-1">
                       <Link
                         to={n.link}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-signal hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-forest-700 hover:text-forest-900 hover:underline"
                       >
                         <span>Open resource</span>
                         <ExternalLink className="w-3 h-3" />
@@ -141,13 +144,13 @@ export const NotificationsPage = () => {
                 </div>
 
                 {!n.read && (
-                  <span className="w-2 h-2 rounded-full bg-signal flex-shrink-0 mt-2" />
+                  <span className="w-2 h-2 rounded-full bg-sakura-500 flex-shrink-0 mt-2" />
                 )}
               </div>
             );
           })
         ) : (
-          <div className="p-10 bg-paper-50/40">
+          <div className="p-10 bg-ivory/40">
             <EmptyState
               icon={Bell}
               title="All caught up"

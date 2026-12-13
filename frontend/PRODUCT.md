@@ -16,7 +16,7 @@ TeamFlow is a real-time multi-tenant workspace and Kanban execution platform bui
 
 ## Positioning
 
-A warm, calm, modern workspace built for daily team clarity: warm ivory daylight canvas, refined terracotta & sage semantics, real-time Kanban boards, team chat, and live database-driven analytics.
+An editorial maximalist SaaS workspace fusing an enchanted lush forest canopy (`#163D32`, `#236B50`, `#748C65`, `#A8BFA5`), sakura cherry blossoms (`#F2B8C6`, `#D98FA5`, `#F9E5E9`), and warm sunset peach on cream (`#FAF3E7`, `#EFC3A4`) across live Kanban pipelines, scoped team chat, and MongoDB Atlas analytics.
 
 ## Capabilities and Constraints
 

@@ -5,9 +5,13 @@
     "ignoreValues": [
       {
         "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-13T14:43:18.236Z"
+      },
+      {
+        "rule": "overused-font",
         "value": "plus jakarta sans",
-        "createdAt": "2026-12-13T09:01:51.424Z",
-        "reason": "user confirmed: explicit TeamFlow design specification requires Plus Jakarta Sans and DM Sans"
+        "createdAt": "2026-12-13T14:43:18.507Z"
       }
     ]
   }

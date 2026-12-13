@@ -22,7 +22,7 @@ export const ProjectsPage = () => {
   const [description, setDescription] = useState('');
   const [coverImage, setCoverImage] = useState('');
   const [dueDate, setDueDate] = useState('');
-  const [color, setColor] = useState('#CA4D2B');
+  const [color, setColor] = useState('#163D32');
   const [teamId, setTeamId] = useState('');
 
   const filteredProjects = projects.filter((p) => {
@@ -65,28 +65,31 @@ export const ProjectsPage = () => {
   };
 
   const projectColorOptions = [
-    { label: 'Warm Terracotta', color: '#CA4D2B' },
-    { label: 'Botanical Sage', color: '#1F7A54' },
-    { label: 'Honey Amber', color: '#D97706' },
-    { label: 'Coastal Teal', color: '#1D706B' },
-    { label: 'Espresso Charcoal', color: '#44403C' },
+    { label: 'Deep Forest', color: '#163D32' },
+    { label: 'Emerald Leaf', color: '#236B50' },
+    { label: 'Sakura Rose', color: '#D98FA5' },
+    { label: 'Moss Sage', color: '#748C65' },
+    { label: 'Warm Bark', color: '#8A5312' },
   ];
 
   return (
     <div className="space-y-6 text-left">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-paper-200">
+      {/* Enchanted Canopy Header Banner */}
+      <div className="relative overflow-hidden bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-8 border-2 border-forest-950 shadow-elevated flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
-            Projects Directory
+          <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
+            Projects{' '}
+            <span className="font-editorial italic font-normal text-sakura-200 text-[1.12em]">
+              Directory
+            </span>
           </h1>
-          <p className="text-sm text-ink-500 mt-1">
+          <p className="text-sm text-peach-100/90 mt-1.5 font-medium">
             Manage workspace initiatives, active Kanban pipelines, and delivery targets.
           </p>
         </div>
 
         <Button
-          variant="primary"
+          variant="sakura"
           size="sm"
           leftIcon={Plus}
           onClick={() => setIsModalOpen(true)}
@@ -96,7 +99,7 @@ export const ProjectsPage = () => {
       </div>
 
       {/* Control Bar: Filter Tabs & Search */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-3 bg-cream-50/90 border border-cream-300 rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <Tabs
           activeTab={activeTab}
           onChange={setActiveTab}
@@ -202,8 +205,9 @@ export const ProjectsPage = () => {
                     key={opt.color}
                     type="button"
                     onClick={() => setColor(opt.color)}
-                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                      isSelected ? 'ring-2 ring-offset-2 ring-ink scale-105' : 'opacity-85 hover:opacity-100'
+                    aria-label={opt.label}
+                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-[transform,opacity] ${
+                      isSelected ? 'ring-2 ring-offset-2 ring-forest-900 scale-105' : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{ backgroundColor: opt.color }}
                     title={opt.label}

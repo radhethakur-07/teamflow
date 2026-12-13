@@ -11,7 +11,7 @@ export const Avatar = ({
   const [imgError, setImgError] = useState(false);
 
   const sizes = {
-    xs: 'w-6 h-6 text-[10px]',
+    xs: 'w-6 h-6 text-[11px]',
     sm: 'w-8 h-8 text-xs',
     md: 'w-9 h-9 text-xs',
     lg: 'w-11 h-11 text-sm',
@@ -32,17 +32,17 @@ export const Avatar = ({
       {src && !imgError ? (
         <img
           src={src}
-          alt={name}
+          alt={name || 'User avatar'}
           onError={() => setImgError(true)}
           className={cn(
-            'rounded-full object-cover ring-1 ring-paper-200 bg-paper-100',
+            'rounded-full object-cover ring-1 ring-forest-300/60 bg-ivory',
             sizes[size] || sizes.md
           )}
         />
       ) : (
         <div
           className={cn(
-            'rounded-full bg-peach-100 text-signal-700 font-heading font-bold flex items-center justify-center ring-1 ring-signal-200/70',
+            'rounded-full bg-sakura-100 text-sakura-700 font-sans font-bold flex items-center justify-center ring-1 ring-sakura-200',
             sizes[size] || sizes.md
           )}
         >
@@ -54,10 +54,11 @@ export const Avatar = ({
         <span
           className={cn(
             'absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ring-white',
-            status === 'online' && 'bg-forest-500',
-            status === 'busy' && 'bg-signal-500',
+            status === 'online' && 'bg-forest-700',
+            status === 'busy' && 'bg-sakura-400',
             status === 'offline' && 'bg-ink-400'
           )}
+          aria-hidden="true"
         />
       )}
     </div>
@@ -88,7 +89,7 @@ export const AvatarGroup = ({
       {remainingCount > 0 && (
         <div
           className={cn(
-            'rounded-full bg-paper-100 text-ink-700 font-mono font-semibold flex items-center justify-center ring-2 ring-white text-[10px] tabular-nums',
+            'rounded-full bg-forest-100 text-forest-900 font-mono font-semibold flex items-center justify-center ring-2 ring-white text-[11px] tabular-nums',
             size === 'xs' ? 'w-6 h-6' : size === 'sm' ? 'w-8 h-8' : 'w-9 h-9'
           )}
         >

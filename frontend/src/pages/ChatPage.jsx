@@ -303,28 +303,31 @@ export const ChatPage = () => {
       : null;
 
   return (
-    <div className="flex h-[calc(100vh-7rem)] max-w-7xl mx-auto border border-paper-200 rounded-2xl bg-white shadow-soft overflow-hidden text-left relative">
-      {/* LEFT SIDEBAR: Channels & Direct Messages */}
+    <div className="flex h-[calc(100vh-7.5rem)] max-w-7xl mx-auto border-2 border-forest-900 rounded-3xl bg-cream-50 shadow-postal overflow-hidden text-left relative">
+      {/* LEFT SIDEBAR: Deep Forest Canopy Channels */}
       <div
-        className={`w-72 sm:w-80 border-r border-paper-200 bg-paper-50/75 flex flex-col shrink-0 transition-transform duration-150 absolute md:static inset-y-0 left-0 z-30 ${
+        className={`w-72 sm:w-80 border-r-2 border-forest-950 bg-forest-emerald-grad pattern-seigaiha-dark text-cream flex flex-col shrink-0 transition-transform duration-150 absolute md:static inset-y-0 left-0 z-30 ${
           isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
       >
         {/* Sidebar Header */}
-        <div className="p-4 border-b border-paper-200 bg-white flex items-center justify-between">
+        <div className="p-4 border-b border-sakura-200/15 bg-forest-950/40 flex items-center justify-between">
           <div>
-            <h2 className="text-sm font-heading font-bold text-ink">
-              Team Messages
-            </h2>
+            <h1 className="text-lg font-display font-bold text-cream">
+              Team{' '}
+              <span className="font-editorial italic font-normal text-sakura-200 text-[1.15em]">
+                Messages
+              </span>
+            </h1>
             <p className="text-[11px] font-medium mt-0.5">
               {isConnected ? (
-                <span className="flex items-center gap-1.5 text-forest-600">
-                  <span className="w-2 h-2 rounded-full bg-forest-500 inline-block" />
-                  Connected
+                <span className="flex items-center gap-1.5 text-sakura-200">
+                  <span className="w-2 h-2 rounded-full bg-sakura-200 inline-block" />
+                  Connected live
                 </span>
               ) : (
-                <span className="flex items-center gap-1.5 text-ink-500">
-                  <span className="w-2 h-2 rounded-full bg-ochre-400 inline-block" />
+                <span className="flex items-center gap-1.5 text-peach-200">
+                  <span className="w-2 h-2 rounded-full bg-peach-200 inline-block" />
                   Reconnecting...
                 </span>
               )}
@@ -333,34 +336,35 @@ export const ChatPage = () => {
           <button
             type="button"
             onClick={() => setIsMobileSidebarOpen(false)}
-            className="md:hidden p-1.5 border border-paper-200 rounded-lg bg-white text-ink-600"
+            aria-label="Close channels sidebar"
+            className="md:hidden p-1.5 border border-sakura-200/30 rounded-lg bg-forest-900 text-sakura-200 hover:bg-forest-800"
           >
             <ChevronLeft className="w-4 h-4 stroke-[2]" />
           </button>
         </div>
 
         {/* Member Search */}
-        <div className="p-3 border-b border-paper-200">
+        <div className="p-3 border-b border-sakura-200/15">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-ink-400 absolute left-3 top-2.5 stroke-[2]" />
+            <Search className="w-3.5 h-3.5 text-sakura-200/80 absolute left-3 top-2.5 stroke-[2]" />
             <input
               type="text"
               placeholder="Filter members..."
               value={searchMemberQuery}
               onChange={(e) => setSearchMemberQuery(e.target.value)}
-              className="w-full bg-white border border-paper-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-ink placeholder:text-ink-400 focus:outline-none focus:border-signal"
+              className="w-full bg-forest-950/60 border border-sakura-200/25 rounded-xl pl-8 pr-3 py-1.5 text-xs text-cream placeholder:text-cream/60 focus:outline-none focus:border-sakura-200 transition-colors"
             />
           </div>
         </div>
 
         {/* Channels & Direct Messages */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-5">
+        <div className="flex-1 overflow-y-auto p-3 space-y-5 sidebar-scroll">
           {/* Workspace Channels */}
           <div>
-            <span className="text-[11px] font-heading font-semibold text-ink-500 px-2 block mb-1.5">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sakura-200/80 px-2 block mb-1.5">
               Channels
             </span>
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               <button
                 type="button"
                 onClick={() => {
@@ -372,18 +376,18 @@ export const ChatPage = () => {
                   });
                   setIsMobileSidebarOpen(false);
                 }}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
                   activeChat.mode === 'channel' && activeChat.id === 'general'
-                    ? 'bg-white text-signal font-semibold shadow-xs border border-paper-200'
-                    : 'text-ink-700 hover:bg-white/70 hover:text-ink'
+                    ? 'bg-sakura-peach-grad text-forest-900 font-bold shadow-xs'
+                    : 'text-cream/90 hover:bg-forest-800/75 hover:text-sakura-100'
                 }`}
               >
                 <div className="flex items-center gap-2 truncate">
-                  <Hash className="w-3.5 h-3.5 shrink-0 stroke-[2]" />
+                  <Hash className="w-3.5 h-3.5 shrink-0 stroke-[2.2]" />
                   <span className="truncate">general</span>
                 </div>
                 {unreadCounts?.channelCounts?.general > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-signal text-white text-[10px] font-mono font-semibold">
+                  <span className="px-2 py-0.5 rounded-full bg-forest-900 text-sakura-200 text-[11px] font-mono font-bold">
                     {unreadCounts.channelCounts.general}
                   </span>
                 )}
@@ -407,21 +411,21 @@ export const ChatPage = () => {
                       });
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
                       isActive
-                        ? 'bg-white text-signal font-semibold shadow-xs border border-paper-200'
-                        : 'text-ink-700 hover:bg-white/70 hover:text-ink'
+                        ? 'bg-sakura-peach-grad text-forest-900 font-bold shadow-xs'
+                        : 'text-cream/90 hover:bg-forest-800/75 hover:text-sakura-100'
                     }`}
                   >
                     <div className="flex items-center gap-2 truncate">
                       <FolderKanban
                         className="w-3.5 h-3.5 shrink-0 stroke-[2]"
-                        style={{ color: p.color || '#CA4D2B' }}
+                        style={{ color: isActive ? '#163D32' : p.color || '#F2B8C6' }}
                       />
                       <span className="truncate">{p.name}</span>
                     </div>
                     {unread > 0 && (
-                      <span className="px-1.5 py-0.5 rounded-full bg-signal text-white text-[10px] font-mono font-semibold">
+                      <span className="px-2 py-0.5 rounded-full bg-forest-900 text-sakura-200 text-[11px] font-mono font-bold">
                         {unread}
                       </span>
                     )}
@@ -433,10 +437,10 @@ export const ChatPage = () => {
 
           {/* Direct Messages */}
           <div>
-            <span className="text-[11px] font-heading font-semibold text-ink-500 px-2 block mb-1.5">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-sakura-200/80 px-2 block mb-1.5">
               Direct Messages ({filteredMembers.length})
             </span>
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               {filteredMembers.map((m) => {
                 const mUserId = (m.user?._id || m.user?.id || m._id).toString();
                 const mName = m.name || m.user?.name || 'Member';
@@ -459,10 +463,10 @@ export const ChatPage = () => {
                       });
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-colors ${
                       isActive
-                        ? 'bg-white text-ink font-semibold shadow-xs border border-paper-200'
-                        : 'text-ink-700 hover:bg-white/70 hover:text-ink'
+                        ? 'bg-sakura-peach-grad text-forest-900 font-bold shadow-xs'
+                        : 'text-cream/90 hover:bg-forest-800/75'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
@@ -473,14 +477,14 @@ export const ChatPage = () => {
                         status={isOnline ? 'online' : 'offline'}
                       />
                       <div className="truncate text-left">
-                        <p className="truncate leading-tight font-medium">{mName}</p>
-                        <p className="text-[10px] text-ink-400">
+                        <p className="truncate leading-tight font-semibold">{mName}</p>
+                        <p className={`text-[11px] ${isActive ? 'text-forest-900/75' : 'text-peach-100/75'}`}>
                           {isOnline ? 'Online' : 'Offline'}
                         </p>
                       </div>
                     </div>
                     {unread > 0 && (
-                      <span className="px-1.5 py-0.5 rounded-full bg-signal text-white text-[10px] font-mono font-semibold shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-forest-900 text-sakura-200 text-[11px] font-mono font-bold shrink-0">
                         {unread}
                       </span>
                     )}
@@ -493,14 +497,15 @@ export const ChatPage = () => {
       </div>
 
       {/* RIGHT MAIN CHAT AREA */}
-      <div className="flex-1 flex flex-col h-full bg-paper-50/40 relative min-w-0">
+      <div className="flex-1 flex flex-col h-full bg-cream pattern-seigaiha-forest relative min-w-0">
         {/* Chat Header */}
-        <div className="px-5 py-3.5 border-b border-paper-200 flex items-center justify-between bg-white">
+        <div className="px-5 py-3.5 border-b border-cream-300 flex items-center justify-between bg-peach-cream-grad/75">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setIsMobileSidebarOpen(true)}
-              className="md:hidden p-1.5 border border-paper-200 rounded-lg bg-paper-50 text-ink-600"
+              aria-label="Open channels sidebar"
+              className="md:hidden p-1.5 border-2 border-forest-900 rounded-lg bg-cream-50 text-forest-900 hover:bg-sakura-100"
             >
               <Users className="w-4 h-4 stroke-[2]" />
             </button>
@@ -514,24 +519,24 @@ export const ChatPage = () => {
                   status={isUserOnline(activeChat.id) ? 'online' : 'offline'}
                 />
                 <div>
-                  <h3 className="text-sm font-heading font-bold text-ink leading-tight">
+                  <h3 className="text-base font-display font-bold text-forest-900 leading-tight">
                     {activeChat.name}
                   </h3>
-                  <p className="text-[11px] text-ink-500">
+                  <p className="text-[11px] font-semibold text-forest-700">
                     {isUserOnline(activeChat.id) ? 'Online now' : 'Offline'}
                   </p>
                 </div>
               </div>
             ) : (
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-signal-50 text-signal rounded-lg flex items-center justify-center">
-                  <Hash className="w-4 h-4 stroke-[2]" />
+                <div className="w-9 h-9 bg-forest-900 text-sakura-200 rounded-xl flex items-center justify-center shadow-xs">
+                  <Hash className="w-4 h-4 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-heading font-bold text-ink leading-tight">
+                  <h3 className="text-base font-display font-bold text-forest-900 leading-tight">
                     #{activeChat.name}
                   </h3>
-                  <p className="text-xs text-ink-500 truncate max-w-sm">
+                  <p className="text-xs text-forest-900/75 font-medium truncate max-w-sm">
                     {activeChat.description}
                   </p>
                 </div>
@@ -548,7 +553,7 @@ export const ChatPage = () => {
                 <div className="w-8 h-8 bg-paper-200 rounded-full" />
                 <div className="space-y-1.5 flex-1">
                   <div className="w-24 h-3 bg-paper-200 rounded" />
-                  <div className="w-48 h-10 bg-white border border-paper-200 rounded-xl" />
+                  <div className="w-48 h-10 bg-cream-50 border border-cream-300 rounded-xl" />
                 </div>
               </div>
             </div>
@@ -604,10 +609,10 @@ export const ChatPage = () => {
                     )}
 
                     <div
-                      className={`px-4 py-2.5 text-xs sm:text-sm leading-relaxed text-left shadow-xs ${
+                      className={`px-4 py-2.5 text-xs sm:text-sm leading-relaxed text-left shadow-soft ${
                         isMine
-                          ? 'bg-signal text-white rounded-2xl rounded-br-sm'
-                          : 'bg-white border border-paper-200 text-ink rounded-2xl rounded-bl-sm'
+                          ? 'bg-forest-emerald-grad text-cream rounded-2xl rounded-br-sm border border-forest-900'
+                          : 'bg-cream-50 border border-forest-900/20 text-charcoal rounded-2xl rounded-bl-sm'
                       } ${msg.isOptimistic ? 'opacity-70' : ''}`}
                     >
                       <p className="whitespace-pre-wrap break-words">{msg.content}</p>
@@ -623,7 +628,7 @@ export const ChatPage = () => {
                         <span>
                           {isReadByOthers ? (
                             <CheckCheck
-                              className="w-3.5 h-3.5 text-forest-500 stroke-[2]"
+                              className="w-3.5 h-3.5 text-forest-700 stroke-[2]"
                               title="Read"
                             />
                           ) : (
@@ -645,7 +650,8 @@ export const ChatPage = () => {
 
         {/* Typing Indicator */}
         {typingText && (
-          <div className="px-5 py-1.5 bg-paper-50 text-xs text-ink-500 flex items-center gap-2 border-t border-paper-200">
+          <div className="px-5 py-1.5 bg-sakura-100 text-xs font-bold text-sakura-800 flex items-center gap-2 border-t border-sakura-300">
+            <span className="w-2 h-2 rounded-full bg-sakura-700 animate-pulse" />
             <span>{typingText}</span>
           </div>
         )}
@@ -653,14 +659,14 @@ export const ChatPage = () => {
         {/* Message Input Bar */}
         <form
           onSubmit={handleSendMessage}
-          className="p-3 sm:p-4 border-t border-paper-200 bg-white flex items-center gap-3"
+          className="p-3 sm:p-4 border-t border-cream-300 bg-cream-50 flex items-center gap-3"
         >
           <input
             type="text"
             placeholder={`Message #${activeChat.name}...`}
             value={inputText}
             onChange={handleInputChange}
-            className="flex-1 bg-paper-50 border border-paper-200 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-ink placeholder:text-ink-400 focus:outline-none focus:bg-white focus:border-signal transition-colors"
+            className="flex-1 bg-cream border-2 border-forest-900/20 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-charcoal placeholder:text-ink-400 focus:outline-none focus:bg-cream-50 focus:border-forest-900 transition-colors"
           />
 
           <Button

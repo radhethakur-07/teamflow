@@ -110,21 +110,24 @@ export const ProfileSettingsPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
-      {/* Header */}
-      <div className="pb-5 border-b border-paper-200">
-        <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
-          Profile Settings
+      {/* Warm Peach-Blush Header Banner */}
+      <div className="bg-peach-cream-grad border-2 border-forest-900 rounded-3xl p-6 sm:p-7 shadow-postal-sm">
+        <h1 className="text-3xl md:text-4xl font-display font-bold text-forest-900 tracking-tight">
+          Profile{' '}
+          <span className="font-editorial italic font-normal text-sakura-800 text-[1.12em]">
+            Settings
+          </span>
         </h1>
-        <p className="text-sm text-ink-500 mt-1">
-          Update your identity, notification channels, and account password.
+        <p className="text-sm text-forest-900/80 font-medium mt-1">
+          Update your identity, notification channels, and account credentials.
         </p>
       </div>
 
       <form onSubmit={handleSaveProfile} className="space-y-6">
         {/* Avatar Section */}
-        <Card padding="none" elevation="sm">
-          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200">
-            <h3 className="font-heading font-semibold text-xs text-ink">
+        <Card padding="none" tone="postal" elevation="postal">
+          <div className="px-5 py-3.5 bg-forest-900 text-cream border-b-2 border-forest-950">
+            <h3 className="font-display font-bold text-sm text-sakura-200">
               Avatar &amp; Visual Identity
             </h3>
           </div>
@@ -146,9 +149,9 @@ export const ProfileSettingsPage = () => {
         </Card>
 
         {/* General Details */}
-        <Card padding="none" elevation="sm">
-          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200">
-            <h3 className="font-heading font-semibold text-xs text-ink">
+        <Card padding="none" tone="postal" elevation="postal">
+          <div className="px-5 py-3.5 bg-peach-cream-grad/75 border-b border-cream-300">
+            <h3 className="font-display font-bold text-sm text-forest-900">
               Personal Details
             </h3>
           </div>
@@ -189,16 +192,16 @@ export const ProfileSettingsPage = () => {
         </Card>
 
         {/* Notification Preferences */}
-        <Card padding="none" elevation="sm">
-          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center gap-2">
-            <BellRing className="w-4 h-4 text-signal stroke-[2]" />
-            <h3 className="font-heading font-semibold text-xs text-ink">
+        <Card padding="none" tone="postal" elevation="postal">
+          <div className="px-5 py-3.5 bg-sage-moss-grad/75 border-b border-forest-400/50 flex items-center gap-2">
+            <BellRing className="w-4 h-4 text-forest-950 stroke-[2.2]" />
+            <h3 className="font-display font-bold text-sm text-forest-950">
               Notification Preferences
             </h3>
           </div>
 
-          <div className="divide-y divide-paper-200">
-            <div className="p-4 bg-white">
+          <div className="divide-y divide-cream-300">
+            <div className="p-4 bg-cream-50">
               <Checkbox
                 checked={emailTaskAssigned}
                 onChange={(checked) => setEmailTaskAssigned(Boolean(checked))}
@@ -207,7 +210,7 @@ export const ProfileSettingsPage = () => {
               />
             </div>
 
-            <div className="p-4 bg-white">
+            <div className="p-4 bg-cream-50">
               <Checkbox
                 checked={emailComments}
                 onChange={(checked) => setEmailComments(Boolean(checked))}
@@ -216,7 +219,7 @@ export const ProfileSettingsPage = () => {
               />
             </div>
 
-            <div className="p-4 bg-white">
+            <div className="p-4 bg-cream-50">
               <Checkbox
                 checked={emailDueSoon}
                 onChange={(checked) => setEmailDueSoon(Boolean(checked))}
@@ -225,7 +228,7 @@ export const ProfileSettingsPage = () => {
               />
             </div>
 
-            <div className="p-4 bg-white">
+            <div className="p-4 bg-cream-50">
               <Checkbox
                 checked={inAppNotifications}
                 onChange={(checked) => setInAppNotifications(Boolean(checked))}
@@ -235,7 +238,7 @@ export const ProfileSettingsPage = () => {
             </div>
           </div>
 
-          <div className="px-5 py-3.5 border-t border-paper-200 bg-paper-50/50 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-cream-300 bg-cream-200/75 flex justify-end">
             <Button
               type="submit"
               variant="primary"
@@ -251,10 +254,10 @@ export const ProfileSettingsPage = () => {
 
       {/* Security Credentials Section */}
       <form onSubmit={handleUpdatePassword}>
-        <Card padding="none" elevation="sm">
-          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center gap-2">
-            <Lock className="w-4 h-4 text-ink-600 stroke-[2]" />
-            <h3 className="font-heading font-semibold text-xs text-ink">
+        <Card padding="none" tone="postal" elevation="postal">
+          <div className="px-5 py-3.5 bg-sakura-peach-grad/75 border-b border-sakura-300 flex items-center gap-2">
+            <Lock className="w-4 h-4 text-forest-900 stroke-[2.2]" />
+            <h3 className="font-display font-bold text-sm text-forest-900">
               Change Password
             </h3>
           </div>
@@ -279,7 +282,7 @@ export const ProfileSettingsPage = () => {
             />
           </div>
 
-          <div className="px-5 py-3.5 border-t border-paper-200 bg-paper-50/50 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-cream-300 bg-cream-200/75 flex justify-end">
             <Button
               type="submit"
               variant="secondary"

@@ -10,44 +10,52 @@ export const Badge = ({
   title,
 }) => {
   const baseStyles =
-    'inline-flex items-center font-heading font-semibold rounded-md border select-none whitespace-nowrap';
+    'inline-flex items-center font-sans font-semibold rounded-full border select-none whitespace-nowrap leading-none';
 
   const variants = {
-    signal: 'bg-signal-50 text-signal-700 border-signal-200',
-    terracotta: 'bg-signal-50 text-signal-700 border-signal-200',
-    forest: 'bg-forest-50 text-forest-700 border-forest-200',
-    sage: 'bg-forest-50 text-forest-700 border-forest-200',
-    ochre: 'bg-ochre-50 text-ochre-700 border-ochre-200',
-    mustard: 'bg-ochre-50 text-ochre-700 border-ochre-200',
-    cobalt: 'bg-cobalt-50 text-cobalt-700 border-cobalt-200',
-    lavender: 'bg-cobalt-50 text-cobalt-700 border-cobalt-200',
-    peach: 'bg-peach-50 text-signal-700 border-peach-200',
-    crimson: 'bg-crimson-50 text-crimson-700 border-crimson-200',
-    ink: 'bg-paper-100 text-ink-700 border-paper-200',
-    charcoal: 'bg-paper-100 text-ink-700 border-paper-200',
-    solid: 'bg-ink text-white border-ink',
+    forest: 'bg-forest-900 text-sakura-200 border-forest-800',
+    sage: 'bg-forest-100 text-forest-900 border-forest-300',
+    mint: 'bg-forest-100 text-forest-900 border-forest-300',
+    moss: 'bg-forest-50 text-forest-700 border-forest-300',
+    sakura: 'bg-sakura-200 text-forest-900 border-sakura-400',
+    blush: 'bg-sakura-100 text-sakura-800 border-sakura-300',
+    signal: 'bg-sakura-200 text-forest-900 border-sakura-400',
+    terracotta: 'bg-peach-200 text-forest-900 border-peach-300',
+    peach: 'bg-peach-200 text-forest-900 border-peach-300',
+    ochre: 'bg-amber-100 text-amber-700 border-amber-200',
+    mustard: 'bg-amber-100 text-amber-700 border-amber-200',
+    cobalt: 'bg-forest-100 text-forest-900 border-forest-300',
+    lavender: 'bg-sakura-100 text-sakura-800 border-sakura-300',
+    crimson: 'bg-crimson-100 text-crimson-700 border-crimson-200',
+    ink: 'bg-cream-200 text-charcoal-800 border-cream-300',
+    charcoal: 'bg-cream-200 text-charcoal-800 border-cream-300',
+    solid: 'bg-forest-950 text-cream border-forest-900',
   };
 
   const dotColors = {
-    signal: 'bg-signal-500',
-    terracotta: 'bg-signal-500',
-    forest: 'bg-forest-500',
-    sage: 'bg-forest-500',
-    ochre: 'bg-ochre-500',
-    mustard: 'bg-ochre-500',
-    cobalt: 'bg-cobalt-500',
-    lavender: 'bg-cobalt-500',
-    peach: 'bg-signal-500',
-    crimson: 'bg-crimson-500',
-    ink: 'bg-ink-500',
-    charcoal: 'bg-ink-500',
-    solid: 'bg-ochre-400',
+    forest: 'bg-sakura-200',
+    sage: 'bg-forest-700',
+    mint: 'bg-forest-700',
+    moss: 'bg-forest-500',
+    sakura: 'bg-forest-900',
+    blush: 'bg-sakura-700',
+    signal: 'bg-forest-900',
+    terracotta: 'bg-forest-900',
+    peach: 'bg-forest-900',
+    ochre: 'bg-amber-500',
+    mustard: 'bg-amber-500',
+    cobalt: 'bg-forest-700',
+    lavender: 'bg-sakura-700',
+    crimson: 'bg-crimson-600',
+    ink: 'bg-charcoal-600',
+    charcoal: 'bg-charcoal-600',
+    solid: 'bg-sakura-200',
   };
 
   const sizes = {
-    sm: 'text-[11px] px-2 py-0.5 gap-1.5',
-    md: 'text-xs px-2.5 py-0.5 gap-1.5',
-    lg: 'text-xs px-3 py-1 gap-2',
+    sm: 'text-[11px] px-2.5 py-1 gap-1.5',
+    md: 'text-xs px-3 py-1 gap-1.5',
+    lg: 'text-xs px-3.5 py-1.5 gap-2',
   };
 
   return (
@@ -66,6 +74,7 @@ export const Badge = ({
             'w-1.5 h-1.5 rounded-full shrink-0',
             dotColors[variant] || dotColors.ink
           )}
+          aria-hidden="true"
         />
       )}
       <span>{children}</span>

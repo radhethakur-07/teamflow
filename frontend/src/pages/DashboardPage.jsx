@@ -16,6 +16,7 @@ import StatWidget from '../components/domain/StatWidget.jsx';
 import Button from '../components/common/Button.jsx';
 import Badge from '../components/common/Badge.jsx';
 import Avatar from '../components/common/Avatar.jsx';
+import { CherryBranchCorner, SakuraCrest } from '../components/common/BotanicalMotifs.jsx';
 
 export const DashboardPage = () => {
   const { onOpenNewTask } = useOutletContext() || {};
@@ -95,69 +96,76 @@ export const DashboardPage = () => {
     .slice(0, 5);
 
   return (
-    <div className="space-y-8 text-left">
-      {/* Top Control Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-paper-200">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
-              Good to see you, {firstName}
-            </h1>
-            <Badge variant="signal" size="md">
-              {workspace?.name || 'Workspace'}
-            </Badge>
-          </div>
-          <p className="text-sm text-ink-500">
-            Real-time database aggregations and sprint progress across your workspace.
-          </p>
-        </div>
+    <div className="space-y-7 text-left">
+      {/* Enchanted Canopy Editorial Banner */}
+      <div className="relative overflow-hidden bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-8 border-2 border-forest-950 shadow-elevated">
+        <CherryBranchCorner className="hidden md:block absolute -top-2 -right-4 w-72 opacity-20" />
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {/* Clean Timeframe Switcher */}
-          <div className="inline-flex items-center gap-0.5 p-1 bg-paper-100 border border-paper-200 rounded-xl">
-            {['7d', '30d', '90d', 'all'].map((tf) => (
-              <button
-                key={tf}
-                type="button"
-                onClick={() => setTimeframe(tf)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                  timeframe === tf
-                    ? 'bg-white text-ink font-semibold shadow-xs'
-                    : 'text-ink-600 hover:text-ink'
-                }`}
-              >
-                {tf === '7d' ? '7D' : tf === '30d' ? '30D' : tf === '90d' ? '90D' : 'All'}
-              </button>
-            ))}
+        <div className="relative z-10 flex flex-col xl:flex-row xl:items-end justify-between gap-6">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-3xl sm:text-4xl font-display font-bold text-cream tracking-tight leading-tight">
+                Good to see you,{' '}
+                <span className="font-editorial italic font-normal text-sakura-200 text-[1.15em]">
+                  {firstName}
+                </span>
+              </h1>
+              <Badge variant="peach" size="md">
+                {workspace?.name || 'Workspace'}
+              </Badge>
+            </div>
+            <p className="text-sm text-peach-100/90 font-medium max-w-2xl">
+              Real-time database aggregations, workflow cadence, and live team momentum across your sanctuary.
+            </p>
           </div>
 
-          <Button
-            variant="secondary"
-            size="sm"
-            leftIcon={RefreshCw}
-            onClick={fetchAnalytics}
-            isLoading={isLoadingAnalytics}
-            title="Refresh database aggregations"
-          >
-            Sync
-          </Button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {/* Dark Canopy Timeframe Switcher */}
+            <div className="inline-flex items-center gap-1 p-1 bg-forest-950/70 border border-sakura-200/30 rounded-2xl">
+              {['7d', '30d', '90d', 'all'].map((tf) => (
+                <button
+                  key={tf}
+                  type="button"
+                  onClick={() => setTimeframe(tf)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                    timeframe === tf
+                      ? 'bg-sakura-200 text-forest-900 shadow-xs'
+                      : 'text-cream/85 hover:text-sakura-100'
+                  }`}
+                >
+                  {tf === '7d' ? '7D' : tf === '30d' ? '30D' : tf === '90d' ? '90D' : 'All'}
+                </button>
+              ))}
+            </div>
 
-          <Button
-            variant="primary"
-            size="sm"
-            leftIcon={Plus}
-            onClick={onOpenNewTask}
-          >
-            New Task
-          </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={RefreshCw}
+              onClick={fetchAnalytics}
+              isLoading={isLoadingAnalytics}
+              title="Refresh database aggregations"
+            >
+              Sync
+            </Button>
+
+            <Button
+              variant="sakura"
+              size="sm"
+              leftIcon={Plus}
+              onClick={onOpenNewTask}
+            >
+              New Task
+            </Button>
+          </div>
         </div>
       </div>
 
       {/* Explicit Analytics Error Banner */}
       {analyticsError && (
-        <div className="p-4 bg-crimson-50 border border-crimson-200 rounded-xl flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs font-medium text-crimson-700">
-            <AlertCircle className="w-4 h-4 shrink-0 stroke-[2]" />
+        <div className="p-4 bg-crimson-100 border-2 border-crimson-500 rounded-2xl flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs font-bold text-crimson-700">
+            <AlertCircle className="w-4 h-4 shrink-0 stroke-[2.2]" />
             <span>{analyticsError}</span>
           </div>
           <Button variant="secondary" size="sm" onClick={fetchAnalytics}>
@@ -166,14 +174,14 @@ export const DashboardPage = () => {
         </div>
       )}
 
-      {/* Primary KPI Grid */}
+      {/* Primary KPI Bento Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatWidget
           title="Active Projects"
           value={projects.filter((p) => p.status === 'active').length}
           change={`${projects.length} total projects`}
           trend="up"
-          color="signal"
+          color="forest"
           icon={FolderKanban}
         />
         <StatWidget
@@ -181,7 +189,7 @@ export const DashboardPage = () => {
           value={`${completionRate}%`}
           change={`${taskBreakdown.done || 0} of ${taskBreakdown.total || 0} completed`}
           trend={completionRate >= 50 ? 'up' : 'neutral'}
-          color="forest"
+          color="sakura"
           icon={CheckCircle2}
         />
         <StatWidget
@@ -191,7 +199,7 @@ export const DashboardPage = () => {
             overdueSummary.count === 0 ? 'All tasks on schedule' : 'Needs immediate attention'
           }
           trend={overdueSummary.count === 0 ? 'up' : 'down'}
-          color={overdueSummary.count > 0 ? 'crimson' : 'ochre'}
+          color={overdueSummary.count > 0 ? 'crimson' : 'moss'}
           icon={AlertCircle}
         />
         <StatWidget
@@ -199,149 +207,154 @@ export const DashboardPage = () => {
           value={activityVelocity}
           change="Audited team events"
           trend="up"
-          color="cobalt"
+          color="peach"
           icon={Flame}
         />
       </div>
 
-      {/* Workflow Stage Distribution */}
-      <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
-        <div className="px-5 py-4 border-b border-paper-200 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-signal stroke-[2]" />
-            <h2 className="text-sm font-heading font-bold text-ink">
-              Workflow Stage Distribution ({taskBreakdown.total} tasks)
-            </h2>
+      {/* Asymmetric Editorial Row 1 (7 / 5) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Workflow Stage Distribution — Warm Cream Poster Card */}
+        <div className="lg:col-span-7 bg-cream-50 bg-washi-grain border-2 border-forest-900 rounded-3xl shadow-postal-sm overflow-hidden flex flex-col justify-between">
+          <div className="px-6 py-4 border-b border-cream-300 bg-peach-cream-grad/75 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-forest-900 text-sakura-200 flex items-center justify-center">
+                <BarChart3 className="w-4 h-4 stroke-[2]" />
+              </div>
+              <h2 className="text-base font-display font-bold text-forest-900">
+                Workflow Stage Distribution ({taskBreakdown.total})
+              </h2>
+            </div>
+            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-cream-50 border border-forest-900/20 text-forest-900 uppercase">
+              Window: {timeframe}
+            </span>
           </div>
-          <span className="text-xs font-mono text-ink-500 uppercase">
-            Window: {timeframe}
-          </span>
+
+          <div className="p-6 space-y-5 flex-1 flex flex-col justify-center">
+            {/* Multi-Hue Segmented Progress Track */}
+            <div className="w-full h-4 bg-cream-200 border border-forest-900/20 rounded-full overflow-hidden flex gap-0.5 p-0.5">
+              {taskBreakdown.total > 0 ? (
+                <>
+                  {taskBreakdown.done > 0 && (
+                    <div
+                      style={{
+                        width: `${(taskBreakdown.done / taskBreakdown.total) * 100}%`,
+                      }}
+                      className="bg-forest-900 rounded-full transition-[width] duration-300"
+                      title={`Completed: ${taskBreakdown.done}`}
+                    />
+                  )}
+                  {taskBreakdown.review > 0 && (
+                    <div
+                      style={{
+                        width: `${(taskBreakdown.review / taskBreakdown.total) * 100}%`,
+                      }}
+                      className="bg-forest-700 rounded-full transition-[width] duration-300"
+                      title={`In Review: ${taskBreakdown.review}`}
+                    />
+                  )}
+                  {taskBreakdown.inprogress > 0 && (
+                    <div
+                      style={{
+                        width: `${(taskBreakdown.inprogress / taskBreakdown.total) * 100}%`,
+                      }}
+                      className="bg-peach-300 rounded-full transition-[width] duration-300"
+                      title={`In Progress: ${taskBreakdown.inprogress}`}
+                    />
+                  )}
+                  {taskBreakdown.todo > 0 && (
+                    <div
+                      style={{
+                        width: `${(taskBreakdown.todo / taskBreakdown.total) * 100}%`,
+                      }}
+                      className="bg-sakura-200 rounded-full transition-[width] duration-300"
+                      title={`To Do: ${taskBreakdown.todo}`}
+                    />
+                  )}
+                </>
+              ) : (
+                <div className="w-full flex items-center justify-center text-[11px] text-ink-400" />
+              )}
+            </div>
+
+            {/* 4 Distinctly Colored Stage Bento Tiles */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div className="p-3.5 bg-sakura-100 border border-sakura-300 rounded-2xl space-y-1.5 text-forest-900">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sakura-500 shrink-0" />
+                  <span className="font-bold">To Do</span>
+                </div>
+                <p className="text-2xl font-display font-bold tabular-nums leading-none">
+                  {taskBreakdown.todo}
+                </p>
+              </div>
+
+              <div className="p-3.5 bg-peach-100 border border-peach-300 rounded-2xl space-y-1.5 text-forest-900">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-peach-500 shrink-0" />
+                  <span className="font-bold">In Progress</span>
+                </div>
+                <p className="text-2xl font-display font-bold tabular-nums leading-none">
+                  {taskBreakdown.inprogress}
+                </p>
+              </div>
+
+              <div className="p-3.5 bg-forest-100 border border-forest-300 rounded-2xl space-y-1.5 text-forest-900">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-forest-700 shrink-0" />
+                  <span className="font-bold">In Review</span>
+                </div>
+                <p className="text-2xl font-display font-bold tabular-nums leading-none">
+                  {taskBreakdown.review}
+                </p>
+              </div>
+
+              <div className="p-3.5 bg-forest-900 border border-forest-950 rounded-2xl space-y-1.5 text-cream">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-sakura-200 shrink-0" />
+                  <span className="font-bold text-sakura-100">Completed</span>
+                </div>
+                <p className="text-2xl font-display font-bold text-sakura-200 tabular-nums leading-none">
+                  {taskBreakdown.done}
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div className="p-5 space-y-4">
-          {/* Segmented Progress Bar */}
-          <div className="w-full h-3 bg-paper-100 rounded-full overflow-hidden flex gap-0.5">
-            {taskBreakdown.total > 0 ? (
-              <>
-                {taskBreakdown.done > 0 && (
-                  <div
-                    style={{
-                      width: `${(taskBreakdown.done / taskBreakdown.total) * 100}%`,
-                    }}
-                    className="bg-forest-500 transition-all duration-300 first:rounded-l-full last:rounded-r-full"
-                    title={`Completed: ${taskBreakdown.done}`}
-                  />
-                )}
-                {taskBreakdown.review > 0 && (
-                  <div
-                    style={{
-                      width: `${(taskBreakdown.review / taskBreakdown.total) * 100}%`,
-                    }}
-                    className="bg-cobalt-500 transition-all duration-300 first:rounded-l-full last:rounded-r-full"
-                    title={`In Review: ${taskBreakdown.review}`}
-                  />
-                )}
-                {taskBreakdown.inprogress > 0 && (
-                  <div
-                    style={{
-                      width: `${(taskBreakdown.inprogress / taskBreakdown.total) * 100}%`,
-                    }}
-                    className="bg-ochre-400 transition-all duration-300 first:rounded-l-full last:rounded-r-full"
-                    title={`In Progress: ${taskBreakdown.inprogress}`}
-                  />
-                )}
-                {taskBreakdown.todo > 0 && (
-                  <div
-                    style={{
-                      width: `${(taskBreakdown.todo / taskBreakdown.total) * 100}%`,
-                    }}
-                    className="bg-signal transition-all duration-300 first:rounded-l-full last:rounded-r-full"
-                    title={`To Do: ${taskBreakdown.todo}`}
-                  />
-                )}
-              </>
-            ) : (
-              <div className="w-full flex items-center justify-center text-[11px] text-ink-400" />
-            )}
-          </div>
-
-          {/* 4-Column Stage Summary */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-signal shrink-0" />
-                <span className="font-medium text-ink-700">To Do</span>
-              </div>
-              <span className="font-mono font-semibold text-ink tabular-nums">
-                {taskBreakdown.todo}
-              </span>
-            </div>
-            <div className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-ochre-400 shrink-0" />
-                <span className="font-medium text-ink-700">In Progress</span>
-              </div>
-              <span className="font-mono font-semibold text-ink tabular-nums">
-                {taskBreakdown.inprogress}
-              </span>
-            </div>
-            <div className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-cobalt-500 shrink-0" />
-                <span className="font-medium text-ink-700">In Review</span>
-              </div>
-              <span className="font-mono font-semibold text-ink tabular-nums">
-                {taskBreakdown.review}
-              </span>
-            </div>
-            <div className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-forest-500 shrink-0" />
-                <span className="font-medium text-ink-700">Completed</span>
-              </div>
-              <span className="font-mono font-semibold text-ink tabular-nums">
-                {taskBreakdown.done}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Two Column Overview */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Project Completion Progress */}
-        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-paper-200 flex items-center justify-between">
+        {/* Project Completion Progress — Soft Blush & Sakura Botanical Card */}
+        <div className="lg:col-span-5 bg-gradient-to-br from-sakura-100 via-sakura-50 to-peach-100 border-2 border-forest-900 rounded-3xl shadow-postal-sakura overflow-hidden flex flex-col">
+          <div className="px-6 py-4 border-b border-sakura-300/70 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-heading font-bold text-ink">
+              <h2 className="text-base font-display font-bold text-forest-900">
                 Project Progress
               </h2>
-              <p className="text-xs text-ink-500">
-                Completion percentage and overdue indicators
+              <p className="text-xs text-sakura-800 font-medium">
+                Live milestone completion
               </p>
             </div>
             <Link
               to="/projects"
-              className="text-xs font-medium text-signal hover:text-signal-600 inline-flex items-center gap-1 transition-colors"
+              className="text-xs font-bold text-forest-900 hover:text-forest-700 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cream-50/90 border border-forest-900/20 transition-colors"
             >
               <span>Manage</span>
-              <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />
             </Link>
           </div>
 
-          <div className="divide-y divide-paper-200 flex-1">
+          <div className="divide-y divide-sakura-300/50 flex-1">
             {projectMetrics.map((pm, idx) => (
               <div
                 key={pm.projectId || pm._id || pm.id || idx}
-                className="p-4 space-y-2 hover:bg-paper-50/60 transition-colors"
+                className="p-4 space-y-2 hover:bg-cream-50/55 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0"
-                      style={{ backgroundColor: pm.color || '#CA4D2B' }}
+                      className="w-3 h-3 rounded-full shrink-0 ring-2 ring-cream-50"
+                      style={{ backgroundColor: pm.color || '#163D32' }}
                     />
-                    <span className="font-heading font-semibold text-ink truncate">
+                    <span className="font-display font-bold text-sm text-forest-900 truncate">
                       {pm.name}
                     </span>
                     {pm.overdueTasks > 0 && (
@@ -350,14 +363,14 @@ export const DashboardPage = () => {
                       </Badge>
                     )}
                   </div>
-                  <span className="font-mono font-semibold text-ink tabular-nums shrink-0">
+                  <span className="font-mono font-bold text-forest-900 tabular-nums shrink-0">
                     {pm.completionPercentage}% ({pm.completedTasks}/{pm.totalTasks})
                   </span>
                 </div>
 
-                <div className="w-full h-2 bg-paper-100 rounded-full overflow-hidden">
+                <div className="w-full h-2.5 bg-cream-50/85 border border-forest-900/15 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-forest-500 rounded-full transition-all duration-300"
+                    className="h-full bg-forest-900 rounded-full transition-[width] duration-300"
                     style={{ width: `${pm.completionPercentage}%` }}
                   />
                 </div>
@@ -365,43 +378,46 @@ export const DashboardPage = () => {
             ))}
 
             {projectMetrics.length === 0 && (
-              <div className="p-8 text-center text-xs text-ink-500">
+              <div className="p-8 text-center text-xs font-medium text-forest-900/75">
                 No active projects indexed yet.
               </div>
             )}
           </div>
         </div>
+      </div>
 
-        {/* Team Workload */}
-        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden flex flex-col">
-          <div className="px-5 py-4 border-b border-paper-200 flex items-center justify-between">
+      {/* Asymmetric Editorial Row 2 (5 / 7) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Team Workload — Rich Sage-Moss Gradient Bento Card */}
+        <div className="lg:col-span-5 bg-sage-moss-grad border-2 border-forest-900/85 rounded-3xl shadow-soft overflow-hidden flex flex-col">
+          <div className="px-6 py-4 border-b border-forest-900/15 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-heading font-bold text-ink">
-                Team Workload &amp; Capacity
+              <h2 className="text-base font-display font-bold text-forest-950">
+                Team Workload
               </h2>
-              <p className="text-xs text-ink-500">
-                Active queue versus completed deliverables
+              <p className="text-xs text-forest-900/85 font-medium">
+                Active queue vs completed deliverables
               </p>
             </div>
             <Link
               to="/members"
-              className="text-xs font-medium text-signal hover:text-signal-600 inline-flex items-center gap-1 transition-colors"
+              className="text-xs font-bold text-forest-950 hover:text-forest-700 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cream-50/90 border border-forest-900/20 transition-colors"
             >
               <span>Roster</span>
-              <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />
             </Link>
           </div>
 
-          <div className="divide-y divide-paper-200 flex-1">
+          <div className="p-4 space-y-2.5 flex-1">
             {teamWorkload.map((tw, idx) => (
               <div
                 key={tw.userId || tw._id || tw.email || idx}
-                className="p-4 flex items-center justify-between gap-3 hover:bg-paper-50/60 transition-colors"
+                className="p-3 bg-cream-50/95 border border-forest-900/15 rounded-2xl flex items-center justify-between gap-3 hover:border-forest-900 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={tw.name} size="sm" />
                   <div className="min-w-0">
-                    <h4 className="text-xs font-heading font-semibold text-ink truncate">
+                    <h4 className="text-xs font-sans font-bold text-forest-900 truncate">
                       {tw.name}
                     </h4>
                     <p className="text-[11px] text-ink-500 truncate">
@@ -410,8 +426,8 @@ export const DashboardPage = () => {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <Badge variant="ink" size="sm" title="Active pending tasks">
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <Badge variant="peach" size="sm" title="Active pending tasks">
                     {tw.activeCount ?? tw.active ?? 0} active
                   </Badge>
                   <Badge variant="forest" size="sm" title="Completed tasks">
@@ -422,72 +438,75 @@ export const DashboardPage = () => {
             ))}
 
             {teamWorkload.length === 0 && (
-              <div className="p-8 text-center text-xs text-ink-500">
+              <div className="p-6 text-center text-xs font-medium text-forest-950/80">
                 No team task assignments recorded yet.
               </div>
             )}
           </div>
         </div>
-      </div>
 
-      {/* Urgent & High Priority Queue */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-base font-heading font-bold text-ink">
-              Urgent &amp; High Priority Tasks
-            </h2>
-            <p className="text-xs text-ink-500">
-              Tickets requiring prompt review across workspace projects
-            </p>
-          </div>
-
-          <Link
-            to="/board"
-            className="text-xs font-medium text-signal hover:text-signal-600 inline-flex items-center gap-1 transition-colors"
-          >
-            <span>Open Kanban Board</span>
-            <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
-          </Link>
-        </div>
-
-        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs divide-y divide-paper-200 overflow-hidden">
-          {urgentTasks.map((t) => (
-            <div
-              key={t._id || t.id}
-              className="p-4 flex items-center justify-between gap-4 hover:bg-paper-50/60 transition-colors"
-            >
-              <div className="space-y-1 min-w-0">
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <Badge
-                    variant={t.priority === 'urgent' ? 'crimson' : 'ochre'}
-                    size="sm"
-                    className="capitalize"
-                  >
-                    {t.priority}
-                  </Badge>
-                  <span className="text-sm font-heading font-semibold text-ink truncate">
-                    {t.title}
-                  </span>
-                </div>
-                <p className="text-xs text-ink-500 line-clamp-1">
-                  {t.description || 'No description provided'}
+        {/* Urgent & High Priority Queue — Expressive Deep Forest Header Table */}
+        <div className="lg:col-span-7 bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm overflow-hidden">
+          <div className="px-6 py-4 bg-forest-900 text-cream flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5">
+              <SakuraCrest size={20} petalColor="#F2B8C6" strokeColor="#FAF3E7" coreColor="#EFC3A4" />
+              <div>
+                <h2 className="text-base font-display font-bold text-cream">
+                  Urgent &amp; High Priority Queue
+                </h2>
+                <p className="text-xs text-peach-100/85">
+                  Tickets requiring prompt attention across projects
                 </p>
               </div>
+            </div>
 
-              <div className="shrink-0">
-                <Badge variant="ink" size="sm" className="capitalize">
-                  {t.column}
-                </Badge>
+            <Link
+              to="/board"
+              className="text-xs font-bold text-forest-900 bg-sakura-200 hover:bg-sakura-100 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1 transition-colors"
+            >
+              <span>Open Board</span>
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />
+            </Link>
+          </div>
+
+          <div className="divide-y divide-cream-300">
+            {urgentTasks.map((t) => (
+              <div
+                key={t._id || t.id}
+                className="p-4 px-6 flex items-center justify-between gap-4 hover:bg-peach-50/75 transition-colors"
+              >
+                <div className="space-y-1 min-w-0">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <Badge
+                      variant={t.priority === 'urgent' ? 'crimson' : 'sakura'}
+                      size="sm"
+                      className="capitalize"
+                    >
+                      {t.priority}
+                    </Badge>
+                    <span className="text-sm font-display font-bold text-forest-900 truncate">
+                      {t.title}
+                    </span>
+                  </div>
+                  <p className="text-xs text-ink-600 line-clamp-1">
+                    {t.description || 'No description provided'}
+                  </p>
+                </div>
+
+                <div className="shrink-0">
+                  <Badge variant="ink" size="sm" className="capitalize">
+                    {t.column}
+                  </Badge>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
 
-          {urgentTasks.length === 0 && (
-            <div className="py-10 text-center text-ink-500 text-xs">
-              You&apos;re clear &mdash; no urgent or high-priority tasks pending.
-            </div>
-          )}
+            {urgentTasks.length === 0 && (
+              <div className="py-12 text-center text-ink-500 text-xs font-medium">
+                You&apos;re clear &mdash; no urgent or high-priority tasks pending.
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
