@@ -25,7 +25,7 @@ export const AppLayout = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-washi-grain text-charcoal flex">
+    <div className="min-h-screen mat-washi text-charcoal flex">
       <a
         href="#main-workspace"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[10001] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-forest-900 focus:text-cream focus:text-xs focus:font-semibold focus:shadow-elevated"

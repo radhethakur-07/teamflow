@@ -130,8 +130,8 @@ export const ProjectDetailsPage = () => {
         ]}
       />
 
-      {/* Project Overview Card — Botanical Framed Poster */}
-      <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal overflow-hidden">
+      {/* Project Overview Card — Botanical Framed Monolith */}
+      <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
         {currentProject?.coverImage && (
           <div className="h-48 w-full bg-cream-200 border-b-2 border-forest-900 overflow-hidden">
             <img
@@ -142,12 +142,12 @@ export const ProjectDetailsPage = () => {
           </div>
         )}
 
-        <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream p-6 sm:p-7 space-y-6">
+        <div className="mat-forest-lacquer text-cream p-6 sm:p-7 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
                 <span
-                  className="w-4 h-4 rounded-full ring-2 ring-cream flex-shrink-0"
+                  className="w-4 h-4 rounded-none border border-cream flex-shrink-0"
                   style={{ backgroundColor: currentProject?.color || '#F2B8C6' }}
                 />
                 <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
@@ -200,24 +200,24 @@ export const ProjectDetailsPage = () => {
             </div>
           </div>
 
-          {/* 4 Colorful Botanical Bento Metrics */}
+          {/* 4 Distinct Sculpted Material Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
-            <div className="p-4 bg-sakura-peach-grad text-forest-900 border border-cream/70 rounded-2xl space-y-1">
+            <div className="p-4 mat-sakura-petal text-forest-900 border-[1.5px] border-forest-950 shape-leaf space-y-1">
               <p className="text-xs font-bold text-forest-900/80">Completion</p>
               <p className="text-3xl font-display font-bold text-forest-900 tabular-nums leading-none">
                 {progressPercent}%
               </p>
             </div>
 
-            <div className="p-4 bg-sage-moss-grad text-forest-950 border border-cream/50 rounded-2xl space-y-1">
+            <div className="p-4 mat-moss-stone text-forest-950 border-[1.5px] border-forest-950 shape-leaf-flip space-y-1">
               <p className="text-xs font-bold text-forest-950/80">Task Ratio</p>
               <p className="text-3xl font-display font-bold text-forest-950 tabular-nums leading-none">
                 {currentProject?.completedCount || 0}/{currentProject?.taskCount || 0}
               </p>
             </div>
 
-            <div className="p-4 bg-peach-cream-grad text-forest-900 border border-peach-300 rounded-2xl space-y-1">
-              <p className="text-xs font-bold text-peach-700">Target Due</p>
+            <div className="p-4 mat-peach-plaster text-forest-900 border-[1.5px] border-forest-950 shape-chamfer space-y-1">
+              <p className="text-xs font-bold text-peach-800">Target Due</p>
               <p className="text-sm font-mono font-bold text-forest-900 pt-1.5">
                 {currentProject?.dueDate
                   ? new Date(currentProject.dueDate).toLocaleDateString()
@@ -225,7 +225,7 @@ export const ProjectDetailsPage = () => {
               </p>
             </div>
 
-            <div className="p-4 bg-forest-950/85 text-cream border border-sakura-200/35 rounded-2xl space-y-1.5">
+            <div className="p-4 bg-forest-950/85 text-cream border border-sakura-200/35 rounded-none space-y-1.5">
               <p className="text-xs font-bold text-sakura-200">Assignees</p>
               <div>
                 {memberList.length > 0 ? (
@@ -251,7 +251,7 @@ export const ProjectDetailsPage = () => {
 
       {/* TAB 1: TASKS */}
       <TabPanel id="overview" activeTab={activeTab}>
-        <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm overflow-hidden">
+        <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
           <div className="divide-y divide-cream-300">
             {projectTasks.map((t) => (
               <div
@@ -293,8 +293,8 @@ export const ProjectDetailsPage = () => {
 
       {/* TAB 2: AUDIT ACTIVITY HISTORY */}
       <TabPanel id="activities" activeTab={activeTab}>
-        <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-cream-300 bg-peach-cream-grad/75 flex items-center gap-2">
+        <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-forest-900/20 mat-peach-plaster flex items-center gap-2">
             <Activity className="w-4 h-4 text-forest-700 stroke-[2]" />
             <h3 className="font-display font-bold text-sm text-forest-900">
               Project Activity Log

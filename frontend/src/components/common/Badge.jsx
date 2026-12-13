@@ -1,6 +1,9 @@
 import React from 'react';
 import { cn } from '../../utils/cn.js';
 
+/**
+ * Architectural Editorial Stamp — Crisp geometric micro-label replacing bubbly candy pills.
+ */
 export const Badge = ({
   children,
   variant = 'ink',
@@ -10,26 +13,26 @@ export const Badge = ({
   title,
 }) => {
   const baseStyles =
-    'inline-flex items-center font-sans font-semibold rounded-full border select-none whitespace-nowrap leading-none';
+    'inline-flex items-center font-mono font-bold uppercase tracking-wider rounded-[2px] border select-none whitespace-nowrap leading-none';
 
   const variants = {
-    forest: 'bg-forest-900 text-sakura-200 border-forest-800',
-    sage: 'bg-forest-100 text-forest-900 border-forest-300',
-    mint: 'bg-forest-100 text-forest-900 border-forest-300',
-    moss: 'bg-forest-50 text-forest-700 border-forest-300',
-    sakura: 'bg-sakura-200 text-forest-900 border-sakura-400',
-    blush: 'bg-sakura-100 text-sakura-800 border-sakura-300',
-    signal: 'bg-sakura-200 text-forest-900 border-sakura-400',
-    terracotta: 'bg-peach-200 text-forest-900 border-peach-300',
-    peach: 'bg-peach-200 text-forest-900 border-peach-300',
-    ochre: 'bg-amber-100 text-amber-700 border-amber-200',
-    mustard: 'bg-amber-100 text-amber-700 border-amber-200',
-    cobalt: 'bg-forest-100 text-forest-900 border-forest-300',
-    lavender: 'bg-sakura-100 text-sakura-800 border-sakura-300',
-    crimson: 'bg-crimson-100 text-crimson-700 border-crimson-200',
-    ink: 'bg-cream-200 text-charcoal-800 border-cream-300',
-    charcoal: 'bg-cream-200 text-charcoal-800 border-cream-300',
-    solid: 'bg-forest-950 text-cream border-forest-900',
+    forest: 'bg-forest-900 text-sakura-200 border-forest-900',
+    sage: 'bg-forest-100 text-forest-900 border-forest-900/35',
+    mint: 'bg-forest-100 text-forest-900 border-forest-900/35',
+    moss: 'bg-forest-50 text-forest-700 border-forest-400',
+    sakura: 'bg-sakura-200 text-forest-900 border-forest-900/50',
+    blush: 'bg-sakura-100 text-sakura-800 border-sakura-400',
+    signal: 'bg-sakura-200 text-forest-900 border-forest-900/50',
+    terracotta: 'bg-peach-200 text-forest-900 border-forest-900/50',
+    peach: 'bg-peach-200 text-forest-900 border-forest-900/45',
+    ochre: 'bg-amber-100 text-amber-700 border-amber-500/45',
+    mustard: 'bg-amber-100 text-amber-700 border-amber-500/45',
+    cobalt: 'bg-forest-100 text-forest-900 border-forest-900/35',
+    lavender: 'bg-sakura-100 text-sakura-800 border-sakura-400',
+    crimson: 'bg-crimson-100 text-crimson-700 border-crimson-500/60',
+    ink: 'bg-cream-200 text-charcoal-800 border-forest-900/25',
+    charcoal: 'bg-cream-200 text-charcoal-800 border-forest-900/25',
+    solid: 'bg-forest-950 text-cream border-forest-950',
   };
 
   const dotColors = {
@@ -53,9 +56,9 @@ export const Badge = ({
   };
 
   const sizes = {
-    sm: 'text-[11px] px-2.5 py-1 gap-1.5',
-    md: 'text-xs px-3 py-1 gap-1.5',
-    lg: 'text-xs px-3.5 py-1.5 gap-2',
+    sm: 'text-[10.5px] px-2 py-1 gap-1.5',
+    md: 'text-[11px] px-2.5 py-1 gap-1.5',
+    lg: 'text-xs px-3 py-1.5 gap-2',
   };
 
   return (
@@ -71,7 +74,7 @@ export const Badge = ({
       {dot && (
         <span
           className={cn(
-            'w-1.5 h-1.5 rounded-full shrink-0',
+            'w-1.5 h-1.5 shrink-0',
             dotColors[variant] || dotColors.ink
           )}
           aria-hidden="true"

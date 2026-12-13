@@ -74,16 +74,16 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
   const currentWsId = workspace?._id || workspace?.id;
 
   const sidebarContent = (
-    <div className="h-full flex flex-col justify-between bg-forest-emerald-grad pattern-seigaiha-dark border-r-2 border-forest-950 text-cream select-none overflow-y-auto sidebar-scroll">
+    <div className="h-full flex flex-col justify-between mat-forest-lacquer border-r-2 border-forest-950 text-cream select-none overflow-y-auto sidebar-scroll">
       {/* Top Section */}
       <div className="space-y-4">
         {/* Workspace Brand / Switcher Header */}
-        <div className="p-3.5 border-b border-sakura-200/15 bg-forest-950/35 relative">
+        <div className="p-3.5 border-b border-sakura-200/20 bg-forest-950/50 relative">
           <div className="flex items-center justify-between gap-1.5">
             <button
               type="button"
               onClick={() => setIsWorkspaceMenuOpen(!isWorkspaceMenuOpen)}
-              className="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none hover:bg-forest-800/75 rounded-xl p-1.5 transition-colors text-left w-full"
+              className="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none hover:bg-forest-800/75 rounded-[2px] p-1.5 transition-colors text-left w-full"
               aria-expanded={isWorkspaceMenuOpen}
               aria-label="Switch workspace"
             >
@@ -107,7 +107,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="hidden md:flex text-sakura-200/80 hover:text-cream hover:bg-forest-800 rounded-lg p-1.5 transition-colors shrink-0"
+              className="hidden md:flex text-sakura-200/80 hover:text-cream hover:bg-forest-800 rounded-[2px] p-1.5 transition-colors shrink-0"
               aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               {isCollapsed ? (
@@ -120,8 +120,8 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
 
           {/* Workspace Switcher Dropdown */}
           {isWorkspaceMenuOpen && !isCollapsed && (
-            <div className="absolute top-full left-2 right-2 mt-2 bg-cream-50 text-charcoal border-2 border-forest-900 rounded-2xl shadow-postal-sm p-2 z-50 text-left">
-              <div className="text-[11px] font-sans font-bold text-forest-900/70 px-2.5 py-1 mb-1">
+            <div className="absolute top-full left-2 right-2 mt-2 bg-cream-50 text-charcoal border-2 border-forest-900 rounded-none shadow-elevated p-2 z-50 text-left">
+              <div className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-forest-900/70 px-2.5 py-1 mb-1">
                 Switch workspace
               </div>
               <div className="max-h-48 overflow-y-auto space-y-0.5">
@@ -139,9 +139,9 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                         setIsWorkspaceMenuOpen(false);
                       }}
                       className={cn(
-                        'w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-medium transition-colors text-left',
+                        'w-full flex items-center justify-between px-2.5 py-2 rounded-[2px] text-xs font-semibold transition-colors text-left',
                         isCurrent
-                          ? 'bg-sakura-100 text-forest-900 font-bold border border-sakura-300'
+                          ? 'bg-sakura-200 text-forest-900 font-bold'
                           : 'text-charcoal hover:bg-cream-200'
                       )}
                     >
@@ -159,7 +159,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                     setIsWorkspaceMenuOpen(false);
                     setIsCreateWsOpen(true);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-bold text-forest-900 hover:bg-peach-100 transition-colors text-left"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-[2px] text-xs font-bold text-forest-900 hover:bg-peach-100 transition-colors text-left"
                 >
                   <Plus className="w-3.5 h-3.5 stroke-[2.25]" aria-hidden="true" />
                   <span>New Workspace</span>
@@ -170,7 +170,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
         </div>
 
         {/* Main Nav Links */}
-        <nav className="px-2.5 space-y-1" aria-label="Primary navigation">
+        <nav className="px-2.5 space-y-0.5" aria-label="Primary navigation">
           {navLinks.map((item) => {
             const Icon = item.icon;
             return (
@@ -180,10 +180,10 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                 onClick={onCloseMobile}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-[background-color,color,box-shadow,transform] duration-150 ease-botanical',
+                    'flex items-center gap-2.5 px-3 py-2.5 rounded-none text-xs font-semibold transition-colors duration-150 ease-botanical border-l-[3px]',
                     isActive
-                      ? 'bg-sakura-peach-grad text-forest-900 font-bold shadow-soft'
-                      : 'text-cream/90 hover:bg-forest-800/80 hover:text-sakura-100'
+                      ? 'mat-sakura-petal text-forest-900 font-bold border-forest-950'
+                      : 'text-cream/90 hover:bg-forest-800/75 hover:text-sakura-200 border-transparent'
                   )
                 }
                 title={isCollapsed ? item.label : undefined}
@@ -201,7 +201,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                     {!isCollapsed && item.badge ? (
                       <span
                         className={cn(
-                          'ml-auto text-[11px] px-2 py-0.5 rounded-full font-mono font-bold tabular-nums',
+                          'ml-auto text-[11px] px-1.5 py-0.5 font-mono font-bold tabular-nums',
                           isActive
                             ? 'bg-forest-900 text-sakura-200'
                             : 'bg-sakura-200 text-forest-900'
@@ -209,11 +209,6 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                       >
                         {item.badge}
                       </span>
-                    ) : !isCollapsed && isActive ? (
-                      <span
-                        className="ml-auto w-2 h-2 rounded-full bg-forest-900 shrink-0"
-                        aria-hidden="true"
-                      />
                     ) : null}
                   </>
                 )}
@@ -224,13 +219,13 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
 
         {/* Pinned Projects Section */}
         {!isCollapsed && (
-          <div className="px-3 space-y-2 pt-3 text-left border-t border-sakura-200/15 mx-2">
-            <div className="flex items-center justify-between text-[11px] font-sans font-bold tracking-wide text-sakura-200/90">
+          <div className="px-3 space-y-2 pt-3 text-left border-t border-sakura-200/20 mx-2">
+            <div className="flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-sakura-200/90">
               <span>Projects</span>
               <Link
                 to="/projects"
                 onClick={onCloseMobile}
-                className="text-sakura-200 hover:text-cream hover:bg-forest-800 rounded-md p-1 transition-colors"
+                className="text-sakura-200 hover:text-cream hover:bg-forest-800 p-1 transition-colors"
                 aria-label="Manage or create projects"
                 title="Add Project"
               >
@@ -248,15 +243,15 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                     onClick={onCloseMobile}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs transition-colors truncate',
+                        'flex items-center gap-2.5 px-2.5 py-2 text-xs transition-colors truncate',
                         isActive
-                          ? 'bg-forest-800/90 text-sakura-200 font-semibold border border-sakura-200/25'
+                          ? 'bg-forest-800/95 text-sakura-200 font-bold border-l-2 border-sakura-200'
                           : 'text-cream/85 hover:text-cream hover:bg-forest-800/60'
                       )
                     }
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-full flex-shrink-0 ring-1 ring-cream/30"
+                      className="w-2.5 h-2.5 flex-shrink-0"
                       style={{ backgroundColor: p.color || '#F2B8C6' }}
                       aria-hidden="true"
                     />
@@ -276,12 +271,12 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
       </div>
 
       {/* Bottom Footer Section */}
-      <div className="p-3 border-t border-sakura-200/15 space-y-2 bg-forest-950/35">
+      <div className="p-3 border-t border-sakura-200/20 space-y-2 bg-forest-950/50">
         <Link
           to="/status"
           onClick={onCloseMobile}
           className={cn(
-            'flex items-center gap-2 px-2.5 py-2 rounded-xl hover:bg-forest-800/80 text-xs font-medium text-cream/90 hover:text-sakura-200 transition-colors',
+            'flex items-center gap-2 px-2.5 py-2 hover:bg-forest-800/80 text-xs font-semibold text-cream/90 hover:text-sakura-200 transition-colors',
             isCollapsed && 'justify-center'
           )}
           title="System Status"
@@ -295,7 +290,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
           to="/settings/profile"
           onClick={onCloseMobile}
           className={cn(
-            'flex items-center gap-2.5 p-2.5 bg-forest-900/75 border border-sakura-200/25 rounded-2xl hover:border-sakura-200/60 hover:bg-forest-800/90 transition-colors',
+            'flex items-center gap-2.5 p-2.5 bg-forest-900/90 border border-sakura-200/30 hover:border-sakura-200 hover:bg-forest-800 transition-colors',
             isCollapsed && 'justify-center p-1.5'
           )}
         >

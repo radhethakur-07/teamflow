@@ -69,7 +69,7 @@ export const ToastProvider = ({ children }) => {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-center gap-3 p-3.5 bg-cream-50 border-2 border-forest-900 rounded-2xl shadow-postal-sm text-left`}
+              className="pointer-events-auto flex items-center gap-3 p-3.5 bg-cream-50 border-2 border-forest-900 rounded-none shadow-elevated text-left"
               role="status"
             >
               <div

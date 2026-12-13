@@ -35,10 +35,10 @@ export const Select = React.forwardRef(
             ref={ref}
             id={selectId}
             className={cn(
-              'w-full appearance-none rounded-xl bg-cream-50 text-charcoal border py-2.5 pl-3.5 pr-9 text-sm transition-colors duration-200 ease-botanical focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed cursor-pointer shadow-xs',
+              'w-full appearance-none rounded-[2px] bg-cream-50 text-charcoal border-[1.5px] py-2.5 pl-3.5 pr-9 text-sm transition-colors duration-150 ease-botanical focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed cursor-pointer',
               error
-                ? 'border-crimson-500 focus:ring-2 focus:ring-crimson-500/20'
-                : 'border-cream-300 hover:border-forest-700 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/70',
+                ? 'border-crimson-600 focus:ring-2 focus:ring-crimson-500/25'
+                : 'border-forest-900/35 hover:border-forest-900 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/80',
               className
             )}
             {...props}

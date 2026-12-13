@@ -8,33 +8,33 @@ export default {
     extend: {
       colors: {
         cream: {
-          DEFAULT: '#FAF3E7', // Warm Honey-Ivory paper canvas
-          50: '#FDF9F2',      // Elevated warm cream surface
-          100: '#FAF3E7',     // Primary Warm Cream background
-          200: '#F2E7D3',     // Rich parchment inset wells
-          300: '#E3D4BA',     // Warm border lines
-          400: '#CBB99B',     // Muted accent borders
+          DEFAULT: '#FAF3E7', // Warm Honey Cream paper base
+          50: '#FDF8EE',      // Light cream tactile paper
+          100: '#FAF3E7',
+          200: '#F0E3CC',     // Deep warm parchment
+          300: '#DECBA8',
+          400: '#C4AF89',
         },
         ivory: '#FAF3E7',
         paper: {
-          50: '#FDF9F2',
+          50: '#FDF8EE',
           100: '#FAF3E7',
-          200: '#E4D8C5',
-          300: '#CFC0AA',
-          400: '#A6957E',
+          200: '#DECBA8',
+          300: '#C4AF89',
+          400: '#9E8968',
         },
         forest: {
           DEFAULT: '#163D32',
-          950: '#0B221B',     // Enchanted Midnight Canopy
-          900: '#163D32',     // Deep Forest Green (primary anchor)
-          800: '#1D5242',
-          700: '#236B50',     // Emerald Green
-          600: '#2E7D5E',
-          500: '#526745',     // Deep Moss (WCAG AA w/ cream text)
-          400: '#748C65',     // Moss Green
-          300: '#A8BFA5',     // Sage Green
-          200: '#C5D6C0',
-          100: '#DCEAD9',     // Soft Botanical Mint
+          950: '#0A1E18',     // Deep Lacquer Obsidian Canopy
+          900: '#163D32',     // Deep Forest
+          800: '#1B4D3F',
+          700: '#236B50',     // Emerald
+          600: '#2D7D5F',
+          500: '#4F6543',     // Deep Mineral Moss
+          400: '#748C65',     // Moss
+          300: '#A8BFA5',     // Sage
+          200: '#C5D8C1',
+          100: '#DCEBD8',     // Soft Leaf Wash
           50: '#EEF5EC',
         },
         sakura: {
@@ -42,21 +42,25 @@ export default {
           900: '#3D1120',
           800: '#5A1E32',
           700: '#6B213B',     // Deep Mulberry Blossom Ink
-          500: '#B95D7A',
+          600: '#9A405E',
+          500: '#BA5C7B',
           400: '#D98FA5',     // Dusty Rose
           300: '#E5A1B4',
           200: '#F2B8C6',     // Sakura Pink
           100: '#F9E5E9',     // Blush
-          50: '#FFF4F6',      // Pale Sakura Mist
+          50: '#FFF4F6',
         },
         peach: {
-          DEFAULT: '#EFC3A4', // Warm Peach
-          50: '#FDF4EC',
-          100: '#F8DFCC',
+          DEFAULT: '#EFC3A4', // Warm Terracotta Peach Plaster
+          50: '#FDF1E6',
+          100: '#F7DBBF',
           200: '#EFC3A4',
-          300: '#E2A57D',
-          500: '#B85E34',
-          700: '#7E3818',
+          300: '#E2A37A',
+          400: '#D67C50',
+          500: '#B55A30',
+          600: '#96451F',
+          700: '#783414',
+          800: '#5A250C',
         },
         charcoal: {
           DEFAULT: '#252B29',
@@ -101,14 +105,10 @@ export default {
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        'xs': '0 1px 3px 0 rgba(11, 34, 27, 0.06)',
-        'soft': '0 10px 26px -8px rgba(11, 34, 27, 0.12), 0 2px 6px -1px rgba(22, 61, 50, 0.05)',
-        'elevated': '0 18px 40px -10px rgba(11, 34, 27, 0.18), 0 4px 12px -2px rgba(22, 61, 50, 0.08)',
-        'modal': '0 28px 60px -12px rgba(11, 34, 27, 0.30), 0 8px 24px -4px rgba(22, 61, 50, 0.12)',
-        'postal': '6px 6px 0px 0px #163D32',
-        'postal-sm': '4px 4px 0px 0px #163D32',
-        'postal-sakura': '6px 6px 0px 0px #D98FA5',
-        'postal-emerald': '6px 6px 0px 0px #236B50',
+        'xs': '0 1px 2px 0 rgba(10, 30, 24, 0.06)',
+        'soft': '0 10px 28px -10px rgba(10, 30, 24, 0.14)',
+        'elevated': '0 22px 48px -12px rgba(10, 30, 24, 0.22)',
+        'modal': '0 28px 64px -14px rgba(10, 30, 24, 0.34)',
       },
       transitionTimingFunction: {
         'botanical': 'cubic-bezier(0.16, 1, 0.3, 1)',

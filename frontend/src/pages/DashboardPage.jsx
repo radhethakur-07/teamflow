@@ -98,7 +98,7 @@ export const DashboardPage = () => {
   return (
     <div className="space-y-7 text-left">
       {/* Enchanted Canopy Editorial Banner */}
-      <div className="relative overflow-hidden bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-8 border-2 border-forest-950 shadow-elevated">
+      <div className="relative overflow-hidden mat-forest-lacquer text-cream rounded-none p-6 sm:p-8 border-2 border-forest-950">
         <CherryBranchCorner className="hidden md:block absolute -top-2 -right-4 w-72 opacity-20" />
 
         <div className="relative z-10 flex flex-col xl:flex-row xl:items-end justify-between gap-6">
@@ -115,21 +115,21 @@ export const DashboardPage = () => {
               </Badge>
             </div>
             <p className="text-sm text-peach-100/90 font-medium max-w-2xl">
-              Real-time database aggregations, workflow cadence, and live team momentum across your sanctuary.
+              Live delivery overview, project pace, and priority queues across your studio.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
             {/* Dark Canopy Timeframe Switcher */}
-            <div className="inline-flex items-center gap-1 p-1 bg-forest-950/70 border border-sakura-200/30 rounded-2xl">
+            <div className="inline-flex items-center p-1 bg-forest-950/75 border border-sakura-200/35 rounded-none">
               {['7d', '30d', '90d', 'all'].map((tf) => (
                 <button
                   key={tf}
                   type="button"
                   onClick={() => setTimeframe(tf)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                  className={`px-3 py-1.5 rounded-none text-xs font-bold uppercase tracking-[0.06em] transition-colors ${
                     timeframe === tf
-                      ? 'bg-sakura-200 text-forest-900 shadow-xs'
+                      ? 'bg-sakura-200 text-forest-900'
                       : 'text-cream/85 hover:text-sakura-100'
                   }`}
                 >
@@ -144,9 +144,9 @@ export const DashboardPage = () => {
               leftIcon={RefreshCw}
               onClick={fetchAnalytics}
               isLoading={isLoadingAnalytics}
-              title="Refresh database aggregations"
+              title="Refresh studio overview"
             >
-              Sync
+              Refresh
             </Button>
 
             <Button
@@ -163,7 +163,7 @@ export const DashboardPage = () => {
 
       {/* Explicit Analytics Error Banner */}
       {analyticsError && (
-        <div className="p-4 bg-crimson-100 border-2 border-crimson-500 rounded-2xl flex items-center justify-between gap-3">
+        <div className="p-4 bg-crimson-100 border-2 border-crimson-500 rounded-none flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 text-xs font-bold text-crimson-700">
             <AlertCircle className="w-4 h-4 shrink-0 stroke-[2.2]" />
             <span>{analyticsError}</span>
@@ -205,7 +205,7 @@ export const DashboardPage = () => {
         <StatWidget
           title="Activity Velocity"
           value={activityVelocity}
-          change="Audited team events"
+          change="Studio updates recorded"
           trend="up"
           color="peach"
           icon={Flame}
@@ -214,25 +214,25 @@ export const DashboardPage = () => {
 
       {/* Asymmetric Editorial Row 1 (7 / 5) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Workflow Stage Distribution — Warm Cream Poster Card */}
-        <div className="lg:col-span-7 bg-cream-50 bg-washi-grain border-2 border-forest-900 rounded-3xl shadow-postal-sm overflow-hidden flex flex-col justify-between">
-          <div className="px-6 py-4 border-b border-cream-300 bg-peach-cream-grad/75 flex flex-wrap items-center justify-between gap-2">
+        {/* Workflow Stage Distribution — Architectural Monolith */}
+        <div className="lg:col-span-7 mat-washi border-2 border-forest-900 rounded-none overflow-hidden flex flex-col justify-between">
+          <div className="px-6 py-4 border-b border-forest-900/20 mat-peach-plaster flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-forest-900 text-sakura-200 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-none bg-forest-900 text-sakura-200 flex items-center justify-center">
                 <BarChart3 className="w-4 h-4 stroke-[2]" />
               </div>
               <h2 className="text-base font-display font-bold text-forest-900">
                 Workflow Stage Distribution ({taskBreakdown.total})
               </h2>
             </div>
-            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-cream-50 border border-forest-900/20 text-forest-900 uppercase">
+            <span className="text-[11px] font-mono font-bold px-2 py-0.5 border border-forest-900/30 bg-cream-50 text-forest-900 uppercase">
               Window: {timeframe}
             </span>
           </div>
 
           <div className="p-6 space-y-5 flex-1 flex flex-col justify-center">
-            {/* Multi-Hue Segmented Progress Track */}
-            <div className="w-full h-4 bg-cream-200 border border-forest-900/20 rounded-full overflow-hidden flex gap-0.5 p-0.5">
+            {/* Crisp Flat Segmented Progress Track */}
+            <div className="w-full h-3.5 bg-cream-200 border border-forest-900/25 rounded-none overflow-hidden flex gap-0.5 p-0.5">
               {taskBreakdown.total > 0 ? (
                 <>
                   {taskBreakdown.done > 0 && (
@@ -240,7 +240,7 @@ export const DashboardPage = () => {
                       style={{
                         width: `${(taskBreakdown.done / taskBreakdown.total) * 100}%`,
                       }}
-                      className="bg-forest-900 rounded-full transition-[width] duration-300"
+                      className="bg-forest-900 rounded-none transition-[width] duration-300"
                       title={`Completed: ${taskBreakdown.done}`}
                     />
                   )}
@@ -249,7 +249,7 @@ export const DashboardPage = () => {
                       style={{
                         width: `${(taskBreakdown.review / taskBreakdown.total) * 100}%`,
                       }}
-                      className="bg-forest-700 rounded-full transition-[width] duration-300"
+                      className="bg-forest-700 rounded-none transition-[width] duration-300"
                       title={`In Review: ${taskBreakdown.review}`}
                     />
                   )}
@@ -258,7 +258,7 @@ export const DashboardPage = () => {
                       style={{
                         width: `${(taskBreakdown.inprogress / taskBreakdown.total) * 100}%`,
                       }}
-                      className="bg-peach-300 rounded-full transition-[width] duration-300"
+                      className="bg-peach-400 rounded-none transition-[width] duration-300"
                       title={`In Progress: ${taskBreakdown.inprogress}`}
                     />
                   )}
@@ -267,7 +267,7 @@ export const DashboardPage = () => {
                       style={{
                         width: `${(taskBreakdown.todo / taskBreakdown.total) * 100}%`,
                       }}
-                      className="bg-sakura-200 rounded-full transition-[width] duration-300"
+                      className="bg-sakura-400 rounded-none transition-[width] duration-300"
                       title={`To Do: ${taskBreakdown.todo}`}
                     />
                   )}
@@ -277,11 +277,11 @@ export const DashboardPage = () => {
               )}
             </div>
 
-            {/* 4 Distinctly Colored Stage Bento Tiles */}
+            {/* 4 Sculpted Material Stage Tiles */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-              <div className="p-3.5 bg-sakura-100 border border-sakura-300 rounded-2xl space-y-1.5 text-forest-900">
+              <div className="p-3.5 bg-sakura-100 border-[1.5px] border-forest-900/25 shape-leaf space-y-1.5 text-forest-900">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-sakura-500 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-none bg-sakura-600 shrink-0" />
                   <span className="font-bold">To Do</span>
                 </div>
                 <p className="text-2xl font-display font-bold tabular-nums leading-none">
@@ -289,9 +289,9 @@ export const DashboardPage = () => {
                 </p>
               </div>
 
-              <div className="p-3.5 bg-peach-100 border border-peach-300 rounded-2xl space-y-1.5 text-forest-900">
+              <div className="p-3.5 bg-peach-100 border-[1.5px] border-forest-900/25 rounded-none space-y-1.5 text-forest-900">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-peach-500 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-none bg-peach-500 shrink-0" />
                   <span className="font-bold">In Progress</span>
                 </div>
                 <p className="text-2xl font-display font-bold tabular-nums leading-none">
@@ -299,9 +299,9 @@ export const DashboardPage = () => {
                 </p>
               </div>
 
-              <div className="p-3.5 bg-forest-100 border border-forest-300 rounded-2xl space-y-1.5 text-forest-900">
+              <div className="p-3.5 bg-forest-100 border-[1.5px] border-forest-900/25 shape-leaf-flip space-y-1.5 text-forest-900">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-forest-700 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-none bg-forest-700 shrink-0" />
                   <span className="font-bold">In Review</span>
                 </div>
                 <p className="text-2xl font-display font-bold tabular-nums leading-none">
@@ -309,9 +309,9 @@ export const DashboardPage = () => {
                 </p>
               </div>
 
-              <div className="p-3.5 bg-forest-900 border border-forest-950 rounded-2xl space-y-1.5 text-cream">
+              <div className="p-3.5 mat-forest-lacquer border-[1.5px] border-forest-950 shape-chamfer space-y-1.5 text-cream">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-sakura-200 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-none bg-sakura-200 shrink-0" />
                   <span className="font-bold text-sakura-100">Completed</span>
                 </div>
                 <p className="text-2xl font-display font-bold text-sakura-200 tabular-nums leading-none">
@@ -322,36 +322,36 @@ export const DashboardPage = () => {
           </div>
         </div>
 
-        {/* Project Completion Progress — Soft Blush & Sakura Botanical Card */}
-        <div className="lg:col-span-5 bg-gradient-to-br from-sakura-100 via-sakura-50 to-peach-100 border-2 border-forest-900 rounded-3xl shadow-postal-sakura overflow-hidden flex flex-col">
-          <div className="px-6 py-4 border-b border-sakura-300/70 flex items-center justify-between">
+        {/* Project Completion Progress — Sakura Petal Leaf Sculpture */}
+        <div className="lg:col-span-5 mat-sakura-petal border-2 border-forest-900 shape-leaf overflow-hidden flex flex-col">
+          <div className="px-6 py-4 border-b border-forest-900/20 flex items-center justify-between">
             <div>
               <h2 className="text-base font-display font-bold text-forest-900">
                 Project Progress
               </h2>
-              <p className="text-xs text-sakura-800 font-medium">
-                Live milestone completion
+              <p className="text-xs text-sakura-900 font-medium">
+                Milestone completion status
               </p>
             </div>
             <Link
               to="/projects"
-              className="text-xs font-bold text-forest-900 hover:text-forest-700 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cream-50/90 border border-forest-900/20 transition-colors"
+              className="text-xs font-bold text-forest-900 hover:bg-forest-900 hover:text-cream inline-flex items-center gap-1 px-3 py-1 rounded-[2px] bg-cream-50 border border-forest-900 transition-colors"
             >
               <span>Manage</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />
             </Link>
           </div>
 
-          <div className="divide-y divide-sakura-300/50 flex-1">
+          <div className="divide-y divide-forest-900/15 flex-1">
             {projectMetrics.map((pm, idx) => (
               <div
                 key={pm.projectId || pm._id || pm.id || idx}
-                className="p-4 space-y-2 hover:bg-cream-50/55 transition-colors"
+                className="p-4 space-y-2 hover:bg-cream-50/60 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
-                      className="w-3 h-3 rounded-full shrink-0 ring-2 ring-cream-50"
+                      className="w-3 h-3 rounded-none border border-forest-900/40 shrink-0"
                       style={{ backgroundColor: pm.color || '#163D32' }}
                     />
                     <span className="font-display font-bold text-sm text-forest-900 truncate">
@@ -368,9 +368,9 @@ export const DashboardPage = () => {
                   </span>
                 </div>
 
-                <div className="w-full h-2.5 bg-cream-50/85 border border-forest-900/15 rounded-full overflow-hidden">
+                <div className="w-full h-2.5 bg-cream-50 border border-forest-900/20 rounded-none overflow-hidden">
                   <div
-                    className="h-full bg-forest-900 rounded-full transition-[width] duration-300"
+                    className="h-full bg-forest-900 rounded-none transition-[width] duration-300"
                     style={{ width: `${pm.completionPercentage}%` }}
                   />
                 </div>
@@ -379,7 +379,7 @@ export const DashboardPage = () => {
 
             {projectMetrics.length === 0 && (
               <div className="p-8 text-center text-xs font-medium text-forest-900/75">
-                No active projects indexed yet.
+                No active projects created yet.
               </div>
             )}
           </div>
@@ -388,20 +388,20 @@ export const DashboardPage = () => {
 
       {/* Asymmetric Editorial Row 2 (5 / 7) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Team Workload — Rich Sage-Moss Gradient Bento Card */}
-        <div className="lg:col-span-5 bg-sage-moss-grad border-2 border-forest-900/85 rounded-3xl shadow-soft overflow-hidden flex flex-col">
-          <div className="px-6 py-4 border-b border-forest-900/15 flex items-center justify-between">
+        {/* Team Workload — Moss Stone Organic Block */}
+        <div className="lg:col-span-5 mat-moss-stone border-2 border-forest-950 shape-leaf-flip overflow-hidden flex flex-col">
+          <div className="px-6 py-4 border-b border-forest-950/20 flex items-center justify-between">
             <div>
               <h2 className="text-base font-display font-bold text-forest-950">
                 Team Workload
               </h2>
-              <p className="text-xs text-forest-900/85 font-medium">
+              <p className="text-xs text-forest-950/80 font-medium">
                 Active queue vs completed deliverables
               </p>
             </div>
             <Link
               to="/members"
-              className="text-xs font-bold text-forest-950 hover:text-forest-700 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cream-50/90 border border-forest-900/20 transition-colors"
+              className="text-xs font-bold text-forest-950 hover:bg-forest-950 hover:text-cream inline-flex items-center gap-1 px-3 py-1 rounded-[2px] bg-cream-50 border border-forest-950 transition-colors"
             >
               <span>Roster</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />
@@ -412,7 +412,7 @@ export const DashboardPage = () => {
             {teamWorkload.map((tw, idx) => (
               <div
                 key={tw.userId || tw._id || tw.email || idx}
-                className="p-3 bg-cream-50/95 border border-forest-900/15 rounded-2xl flex items-center justify-between gap-3 hover:border-forest-900 transition-colors"
+                className="p-3 bg-cream-50 border border-forest-950/20 rounded-none flex items-center justify-between gap-3 hover:border-forest-950 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={tw.name} size="sm" />
@@ -445,9 +445,9 @@ export const DashboardPage = () => {
           </div>
         </div>
 
-        {/* Urgent & High Priority Queue — Expressive Deep Forest Header Table */}
-        <div className="lg:col-span-7 bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm overflow-hidden">
-          <div className="px-6 py-4 bg-forest-900 text-cream flex flex-wrap items-center justify-between gap-2">
+        {/* Urgent & High Priority Queue — Sharp Forest Header Ledger */}
+        <div className="lg:col-span-7 bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
+          <div className="px-6 py-4 mat-forest-lacquer text-cream flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <SakuraCrest size={20} petalColor="#F2B8C6" strokeColor="#FAF3E7" coreColor="#EFC3A4" />
               <div>
@@ -455,14 +455,14 @@ export const DashboardPage = () => {
                   Urgent &amp; High Priority Queue
                 </h2>
                 <p className="text-xs text-peach-100/85">
-                  Tickets requiring prompt attention across projects
+                  Cards requiring prompt attention across projects
                 </p>
               </div>
             </div>
 
             <Link
               to="/board"
-              className="text-xs font-bold text-forest-900 bg-sakura-200 hover:bg-sakura-100 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1 transition-colors"
+              className="text-xs font-bold text-forest-900 bg-sakura-200 hover:bg-sakura-100 px-3.5 py-1.5 rounded-[2px] border border-forest-950 inline-flex items-center gap-1 transition-colors"
             >
               <span>Open Board</span>
               <ArrowRight className="w-3.5 h-3.5 stroke-[2.2]" />

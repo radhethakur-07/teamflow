@@ -1,23 +1,18 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import {
-  Mail,
-  ArrowLeft,
-  CheckCircle2,
-  Lock,
-  KeyRound,
-  Eye,
-  EyeOff,
-  AlertCircle,
-} from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ArrowLeft, Mail, Lock, KeyRound, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
-import authService from '../services/authService.js';
-import Input from '../components/common/Input.jsx';
 import Button from '../components/common/Button.jsx';
-import { BrandMark, CherryBranchCorner } from '../components/common/BotanicalMotifs.jsx';
+import Input from '../components/common/Input.jsx';
+import {
+  BrandMark,
+  SakuraCrest,
+  BotanicalCanopyScene,
+} from '../components/common/BotanicalMotifs.jsx';
 
 export const ForgotPasswordPage = () => {
-  const navigate = useNavigate();
+  const { forgotPassword, resetPassword } = useAuth();
   const toast = useToast();
 
   const [step, setStep] = useState('request'); // 'request' | 'reset' | 'completed'
@@ -27,327 +22,268 @@ export const ForgotPasswordPage = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
-  const [isLoading, setIsLoading] = useState(false);
-  const [formError, setFormError] = useState('');
-
-  const handleRequestReset = async (e) => {
+  const handleRequestSubmit = async (e) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    setError('');
+    if (!email.trim()) {
+      setError('Enter the email address connected to your TeamFlow account.');
+      return;
+    }
 
-    setIsLoading(true);
-    setFormError('');
-
+    setLoading(true);
     try {
-      await authService.forgotPassword({ email });
-      toast.success('Recovery verification code sent to your email.');
+      await forgotPassword({ email: email.trim() });
       setStep('reset');
+      toast.success('If this email is registered, we have sent a recovery code.');
     } catch (err) {
-      setFormError(err.message || 'Failed to request password reset.');
+      setError(err?.message || 'Unable to process recovery request.');
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   };
 
-  const handleResetPassword = async (e) => {
+  const handleResetSubmit = async (e) => {
     e.preventDefault();
-    setFormError('');
-
-    if (!otp || otp.length !== 6) {
-      setFormError('Please enter the 6-digit verification code.');
+    setError('');
+    if (!otp.trim() || otp.trim().length < 6) {
+      setError('Enter the 6-digit recovery code sent to your inbox.');
       return;
     }
-
-    if (!newPassword || newPassword.length < 8) {
-      setFormError('New password must be at least 8 characters long.');
+    if (newPassword.length < 8) {
+      setError('Choose a new password with at least 8 characters.');
       return;
     }
-
     if (newPassword !== confirmPassword) {
-      setFormError('Passwords do not match. Please re-enter.');
+      setError('Passwords do not match. Re-enter both fields cleanly.');
       return;
     }
 
-    setIsLoading(true);
-
+    setLoading(true);
     try {
-      await authService.resetPassword({
-        email,
-        otp,
+      await resetPassword({
+        email: email.trim(),
+        otp: otp.trim(),
         newPassword,
       });
-
-      toast.success('Password reset complete. You can now sign in.');
       setStep('completed');
+      toast.success('Your password has been updated.');
     } catch (err) {
-      setFormError(err.message || 'Invalid or expired recovery code.');
+      setError(err?.message || 'Invalid recovery code or expired request.');
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-washi-grain flex flex-col justify-center py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        {/* Left Deep Forest & Sakura Illustration Panel */}
-        <div className="relative overflow-hidden hidden lg:flex lg:col-span-5 border-2 border-forest-900 text-cream rounded-3xl p-8 flex-col justify-between text-left min-h-[470px] shadow-postal bg-forest-950">
-          <img
-            src="/assets/art/auth-sakura-forest.jpg"
-            alt="Enchanted emerald forest framing a weeping sakura tree"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-forest-950/90 via-forest-950/60 to-forest-950/95"
-          />
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 mat-washi text-charcoal">
+      {/* Left Botanical Recovery Sanctuary */}
+      <aside className="lg:col-span-5 mat-forest-lacquer text-cream p-6 sm:p-10 lg:p-12 flex flex-col justify-between border-b-2 lg:border-b-0 lg:border-r-2 border-forest-950 relative overflow-hidden">
+        <Link to="/" className="flex items-center gap-3">
+          <BrandMark size={36} variant="sakura" />
+          <span className="font-display font-bold text-2xl tracking-tight text-cream">
+            TeamFlow
+          </span>
+        </Link>
 
-          <div className="relative z-10 space-y-5">
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <BrandMark size={36} variant="sakura" />
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-display font-bold text-xl text-cream tracking-tight">
-                  TeamFlow
-                </span>
-                <span className="font-editorial italic text-base text-sakura-200">
-                  studio
-                </span>
-              </div>
-            </Link>
-
-            <div className="space-y-2 pt-2">
-              <h2 className="text-3xl font-display font-bold text-cream leading-[1.1]">
-                Safe account{' '}
-                <span className="font-editorial italic font-normal text-sakura-200 text-[1.15em]">
-                  recovery.
-                </span>
-              </h2>
-              <p className="text-sm text-cream/90 leading-relaxed font-medium">
-                We will send a single-use 6-digit code via Brevo transactional email so you can rotate credentials safely.
-              </p>
-            </div>
+        <div className="my-10 max-w-sm mx-auto w-full">
+          <div className="shape-chamfer border-2 border-cream/30 bg-forest-950/60 overflow-hidden aspect-[4/4]">
+            <BotanicalCanopyScene className="w-full h-full object-cover" />
           </div>
-
-          <div className="relative z-10 bg-forest-950/85 backdrop-blur-sm border border-sakura-200/35 rounded-2xl p-4">
-            <p className="text-xs font-sans font-bold text-sakura-200">
-              Token protection
+          <div className="-mt-8 mx-4 relative z-10 mat-moss-stone border-2 border-forest-950 p-4 text-ink-900">
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] font-bold">
+              Account Recovery
             </p>
-            <p className="text-xs text-peach-100/90 mt-1 leading-relaxed">
-              Recovery codes are stored hashed on the server and expire automatically after use.
+            <p className="font-display font-bold text-lg mt-0.5 leading-snug">
+              Regain safe access in just two quick steps.
             </p>
           </div>
         </div>
 
-        {/* Right Card */}
-        <div className="lg:col-span-7 flex flex-col justify-center space-y-4">
-          <div className="lg:hidden relative rounded-2xl overflow-hidden border-2 border-forest-900 shadow-postal-sm h-28 bg-forest-950">
-            <img
-              src="/assets/art/hero-botanical-sanctuary.jpg"
-              alt="Enchanted forest and sakura illustration"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-forest-950/90 via-forest-950/60 to-transparent flex items-center px-5">
-              <Link to="/" className="inline-flex items-center gap-2.5">
-                <BrandMark size={32} variant="sakura" />
-                <span className="font-display font-bold text-xl text-cream tracking-tight">
-                  TeamFlow
-                </span>
-              </Link>
-            </div>
+        <p className="font-editorial italic text-lg text-sakura-200 border-t border-cream/20 pt-5">
+          Single-use recovery codes protect your workspace.
+        </p>
+      </aside>
+
+      {/* Right Form Area */}
+      <main className="lg:col-span-7 flex flex-col justify-center px-6 sm:px-12 lg:px-20 py-12">
+        <div className="w-full max-w-md mx-auto space-y-7">
+          <div className="flex items-center justify-between border-b border-forest-900/20 pb-4">
+            <Link
+              to="/login"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.08em] text-forest-700 hover:text-forest-900 transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Back to Sign In</span>
+            </Link>
+            <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sakura-700 font-bold">
+              {step === 'request'
+                ? '01 · Send Code'
+                : step === 'reset'
+                ? '02 · New Password'
+                : '03 · Restored'}
+            </span>
           </div>
 
-          <div className="bg-cream-50 bg-washi-grain border-2 border-forest-900 rounded-3xl shadow-postal overflow-hidden flex-1 flex flex-col justify-between">
-            <div>
-              <div className="h-2 w-full bg-gradient-to-r from-forest-900 via-sakura-200 to-peach-200" />
-              <div className="px-6 py-5 border-b border-cream-300 bg-peach-cream-grad/75 text-left">
-                <h1 className="text-2xl sm:text-3xl font-display font-bold text-forest-900">
-                  {step === 'request'
-                    ? 'Reset your password'
-                    : step === 'reset'
-                    ? 'Verify recovery code'
-                    : 'Password updated'}
-                </h1>
-                <p className="text-xs text-forest-900/75 font-medium mt-1">
-                  {step === 'request'
-                    ? 'Enter your account email to receive a 6-digit recovery code.'
-                    : step === 'reset'
-                    ? `Enter the 6-digit code sent to ${email} and set a new password.`
-                    : 'Your password has been updated cleanly.'}
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <SakuraCrest size={18} />
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-forest-700 font-bold">
+                Password Recovery
+              </span>
+            </div>
+            <h1 className="font-display font-bold text-3xl sm:text-4xl text-forest-900 leading-tight">
+              {step === 'request' && (
+                <>
+                  Reset your <em className="font-editorial italic font-normal text-sakura-700">password</em>
+                </>
+              )}
+              {step === 'reset' && (
+                <>
+                  Choose a <em className="font-editorial italic font-normal text-sakura-700">new password</em>
+                </>
+              )}
+              {step === 'completed' && (
+                <>
+                  Password <em className="font-editorial italic font-normal text-sakura-700">updated</em>
+                </>
+              )}
+            </h1>
+            <p className="text-sm text-ink-600">
+              {step === 'request' &&
+                'We will send a single-use 6-digit code to your inbox so you can choose a new password.'}
+              {step === 'reset' &&
+                `Enter the 6-digit code sent to ${email} and confirm your new password below.`}
+              {step === 'completed' &&
+                'Your password has been changed cleanly. You may sign in with it immediately.'}
+            </p>
+          </div>
+
+          {error && (
+            <div
+              role="alert"
+              className="border-2 border-crimson bg-sakura-100 p-3.5 text-xs font-semibold text-crimson"
+            >
+              {error}
+            </div>
+          )}
+
+          {step === 'request' && (
+            <form onSubmit={handleRequestSubmit} className="space-y-5" noValidate>
+              <Input
+                label="Account Email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@studio.com"
+                leadingIcon={<Mail className="w-4 h-4" />}
+                required
+              />
+              <Button
+                type="submit"
+                variant="forest"
+                size="lg"
+                fullWidth
+                isLoading={loading}
+                endIcon={<ArrowRight className="w-4 h-4" />}
+              >
+                Send Recovery Code
+              </Button>
+            </form>
+          )}
+
+          {step === 'reset' && (
+            <form onSubmit={handleResetSubmit} className="space-y-4" noValidate>
+              <Input
+                label="6-Digit Recovery Code"
+                type="text"
+                inputMode="numeric"
+                maxLength={6}
+                value={otp}
+                onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
+                placeholder="000000"
+                leadingIcon={<KeyRound className="w-4 h-4" />}
+                className="font-mono tracking-[0.26em] text-base font-bold"
+                required
+              />
+
+              <Input
+                label="New Password"
+                type={showPassword ? 'text' : 'password'}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="Minimum 8 characters"
+                leadingIcon={<Lock className="w-4 h-4" />}
+                trailingElement={
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    className="text-ink-500 hover:text-forest-900 p-1"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                }
+                required
+              />
+
+              <Input
+                label="Confirm Password"
+                type={showConfirmPassword ? 'text' : 'password'}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Re-enter new password"
+                leadingIcon={<Lock className="w-4 h-4" />}
+                trailingElement={
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword((prev) => !prev)}
+                    className="text-ink-500 hover:text-forest-900 p-1"
+                    aria-label={showConfirmPassword ? 'Hide confirmation password' : 'Show confirmation password'}
+                  >
+                    {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                }
+                required
+              />
+
+              <Button
+                type="submit"
+                variant="forest"
+                size="lg"
+                fullWidth
+                isLoading={loading}
+                endIcon={<ArrowRight className="w-4 h-4" />}
+              >
+                Save New Password
+              </Button>
+            </form>
+          )}
+
+          {step === 'completed' && (
+            <div className="border-2 border-forest-900 mat-sakura-petal p-6 space-y-5">
+              <div className="flex items-center gap-3 text-forest-900">
+                <CheckCircle2 className="w-6 h-6 shrink-0" aria-hidden="true" />
+                <p className="font-display font-bold text-lg">
+                  Ready to return to your studio
                 </p>
               </div>
+              <Button
+                as={Link}
+                to="/login"
+                variant="forest"
+                size="lg"
+                fullWidth
+                endIcon={<ArrowRight className="w-4 h-4" />}
+              >
+                Sign In Now
+              </Button>
             </div>
-
-            <div className="p-6 sm:p-8 space-y-6 text-left flex-1 flex flex-col justify-center">
-              {formError && (
-                <div
-                  role="alert"
-                  className="p-3.5 bg-crimson-50 border border-crimson-200 rounded-xl flex items-start gap-2.5 text-xs font-medium text-crimson-700"
-                >
-                  <AlertCircle className="w-4 h-4 text-crimson-600 shrink-0 mt-0.5 stroke-[2]" aria-hidden="true" />
-                  <div className="leading-relaxed">{formError}</div>
-                </div>
-              )}
-
-              {step === 'request' && (
-                <form onSubmit={handleRequestReset} className="space-y-4">
-                  <Input
-                    label="Work Email"
-                    type="email"
-                    leftIcon={Mail}
-                    placeholder="jane@company.com…"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      if (formError) setFormError('');
-                    }}
-                    required
-                    spellCheck={false}
-                    autoComplete="email"
-                    autoFocus
-                  />
-
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="md"
-                    isLoading={isLoading}
-                    className="w-full"
-                  >
-                    Send Recovery Code
-                  </Button>
-                </form>
-              )}
-
-              {step === 'reset' && (
-                <form onSubmit={handleResetPassword} className="space-y-4">
-                  <Input
-                    label="6-Digit Recovery Code"
-                    type="text"
-                    inputMode="numeric"
-                    placeholder="123456"
-                    maxLength={6}
-                    leftIcon={KeyRound}
-                    value={otp}
-                    onChange={(e) => {
-                      const cleaned = e.target.value.replace(/\D/g, '').slice(0, 6);
-                      setOtp(cleaned);
-                      if (formError) setFormError('');
-                    }}
-                    className="font-mono tracking-[0.25em] text-base font-semibold"
-                    required
-                    spellCheck={false}
-                    autoFocus
-                  />
-
-                  <Input
-                    label="New Password"
-                    type={showPassword ? 'text' : 'password'}
-                    leftIcon={Lock}
-                    placeholder="Minimum 8 characters…"
-                    value={newPassword}
-                    onChange={(e) => {
-                      setNewPassword(e.target.value);
-                      if (formError) setFormError('');
-                    }}
-                    rightElement={
-                      <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="text-ink-400 hover:text-forest-900 transition-colors focus-visible:outline-none p-1"
-                        aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      >
-                        {showPassword ? (
-                          <EyeOff className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
-                        ) : (
-                          <Eye className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
-                        )}
-                      </button>
-                    }
-                    required
-                    autoComplete="new-password"
-                  />
-
-                  <Input
-                    label="Confirm New Password"
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    leftIcon={Lock}
-                    placeholder="Re-enter password…"
-                    value={confirmPassword}
-                    onChange={(e) => {
-                      setConfirmPassword(e.target.value);
-                      if (formError) setFormError('');
-                    }}
-                    rightElement={
-                      <button
-                        type="button"
-                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        className="text-ink-400 hover:text-forest-900 transition-colors focus-visible:outline-none p-1"
-                        aria-label={showConfirmPassword ? 'Hide confirmation password' : 'Show confirmation password'}
-                      >
-                        {showConfirmPassword ? (
-                          <EyeOff className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
-                        ) : (
-                          <Eye className="w-4 h-4 stroke-[1.9]" aria-hidden="true" />
-                        )}
-                      </button>
-                    }
-                    required
-                    autoComplete="new-password"
-                  />
-
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="md"
-                    isLoading={isLoading}
-                    className="w-full"
-                  >
-                    Reset Password
-                  </Button>
-                </form>
-              )}
-
-              {step === 'completed' && (
-                <div className="text-center space-y-4 py-2">
-                  <div className="w-11 h-11 bg-forest-100 text-forest-700 rounded-xl flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-6 h-6 stroke-[2]" aria-hidden="true" />
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="font-display font-semibold text-lg text-forest-900">
-                      Password Updated
-                    </h4>
-                    <p className="text-xs text-ink-600">
-                      Your credentials have been reset. Sign in to resume work.
-                    </p>
-                  </div>
-                  <Button
-                    variant="primary"
-                    size="md"
-                    onClick={() => navigate('/login')}
-                    className="w-full"
-                  >
-                    Sign In to Workspace
-                  </Button>
-                </div>
-              )}
-
-              <div className="text-center pt-5 border-t border-cream-300">
-                <Link
-                  to="/login"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-forest-700 hover:text-forest-900 transition-colors"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
-                  <span>Back to Sign In</span>
-                </Link>
-              </div>
-            </div>
-
-            <div className="px-6 py-3.5 bg-cream-200/80 border-t border-cream-300 flex items-center justify-between text-[11px] font-mono font-semibold text-forest-900/75">
-              <span>Brevo Transactional Security</span>
-              <span>Single-use OTP &bull; 10m expiry</span>
-            </div>
-          </div>
+          )}
         </div>
-      </div>
+      </main>
     </div>
   );
 };

@@ -110,8 +110,8 @@ export const ProfileSettingsPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
-      {/* Warm Peach-Blush Header Banner */}
-      <div className="bg-peach-cream-grad border-2 border-forest-900 rounded-3xl p-6 sm:p-7 shadow-postal-sm">
+      {/* Peach-Blush Sculpted Header Banner */}
+      <div className="mat-peach-plaster border-2 border-forest-900 shape-leaf p-6 sm:p-7">
         <h1 className="text-3xl md:text-4xl font-display font-bold text-forest-900 tracking-tight">
           Profile{' '}
           <span className="font-editorial italic font-normal text-sakura-800 text-[1.12em]">
@@ -150,7 +150,7 @@ export const ProfileSettingsPage = () => {
 
         {/* General Details */}
         <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 bg-peach-cream-grad/75 border-b border-cream-300">
+          <div className="px-5 py-3.5 mat-peach-plaster border-b border-forest-900/20">
             <h3 className="font-display font-bold text-sm text-forest-900">
               Personal Details
             </h3>
@@ -193,7 +193,7 @@ export const ProfileSettingsPage = () => {
 
         {/* Notification Preferences */}
         <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 bg-sage-moss-grad/75 border-b border-forest-400/50 flex items-center gap-2">
+          <div className="px-5 py-3.5 mat-moss-stone border-b border-forest-950/20 flex items-center gap-2">
             <BellRing className="w-4 h-4 text-forest-950 stroke-[2.2]" />
             <h3 className="font-display font-bold text-sm text-forest-950">
               Notification Preferences
@@ -232,7 +232,7 @@ export const ProfileSettingsPage = () => {
               <Checkbox
                 checked={inAppNotifications}
                 onChange={(checked) => setInAppNotifications(Boolean(checked))}
-                label="Real-Time Toast & Socket Alerts"
+                label="In-App Alerts & Popups"
                 description="Display live notifications inside TeamFlow while active."
               />
             </div>
@@ -255,7 +255,7 @@ export const ProfileSettingsPage = () => {
       {/* Security Credentials Section */}
       <form onSubmit={handleUpdatePassword}>
         <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 bg-sakura-peach-grad/75 border-b border-sakura-300 flex items-center gap-2">
+          <div className="px-5 py-3.5 mat-sakura-petal border-b border-forest-900/20 flex items-center gap-2">
             <Lock className="w-4 h-4 text-forest-900 stroke-[2.2]" />
             <h3 className="font-display font-bold text-sm text-forest-900">
               Change Password

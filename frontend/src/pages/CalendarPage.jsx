@@ -121,8 +121,8 @@ export const CalendarPage = () => {
 
   return (
     <div className="space-y-6 text-left">
-      {/* Peach-Blush Editorial Calendar Header */}
-      <div className="bg-peach-cream-grad border-2 border-forest-900 rounded-3xl p-6 sm:p-7 shadow-postal-sm flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      {/* Peach-Blush Sculpted Calendar Header */}
+      <div className="mat-peach-plaster border-2 border-forest-900 shape-leaf p-6 sm:p-7 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl md:text-4xl font-display font-bold text-forest-900 tracking-tight">
             Delivery{' '}
@@ -137,13 +137,13 @@ export const CalendarPage = () => {
 
         <div className="flex flex-wrap items-center gap-2.5">
           {/* View Mode Toggle */}
-          <div className="inline-flex items-center gap-1 p-1 bg-cream-50 border border-forest-900/25 rounded-xl">
+          <div className="inline-flex items-center p-1 bg-cream-50 border border-forest-900/35 rounded-none">
             <button
               type="button"
               onClick={() => setViewMode('month')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-bold transition-colors ${
                 viewMode === 'month'
-                  ? 'bg-forest-900 text-cream shadow-xs'
+                  ? 'bg-forest-900 text-cream'
                   : 'text-forest-900/70 hover:text-forest-900'
               }`}
             >
@@ -153,9 +153,9 @@ export const CalendarPage = () => {
             <button
               type="button"
               onClick={() => setViewMode('week')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-bold transition-colors ${
                 viewMode === 'week'
-                  ? 'bg-forest-900 text-cream shadow-xs'
+                  ? 'bg-forest-900 text-cream'
                   : 'text-forest-900/70 hover:text-forest-900'
               }`}
             >
@@ -165,11 +165,11 @@ export const CalendarPage = () => {
           </div>
 
           {/* Navigation Controls */}
-          <div className="inline-flex items-center bg-cream-50 border border-forest-900/25 rounded-xl shadow-xs overflow-hidden">
+          <div className="inline-flex items-center bg-cream-50 border border-forest-900/35 rounded-none overflow-hidden">
             <button
               type="button"
               onClick={handlePrev}
-              className="p-2 text-ink-600 hover:text-forest-900 hover:bg-ivory border-r border-paper-200 transition-colors"
+              className="p-2 text-ink-600 hover:text-forest-900 hover:bg-cream-200 border-r border-paper-200 transition-colors"
               aria-label="Previous period"
             >
               <ChevronLeft className="w-4 h-4 stroke-[2]" />
@@ -180,7 +180,7 @@ export const CalendarPage = () => {
             <button
               type="button"
               onClick={handleNext}
-              className="p-2 text-ink-600 hover:text-forest-900 hover:bg-ivory border-l border-paper-200 transition-colors"
+              className="p-2 text-ink-600 hover:text-forest-900 hover:bg-cream-200 border-l border-paper-200 transition-colors"
               aria-label="Next period"
             >
               <ChevronRight className="w-4 h-4 stroke-[2]" />
@@ -195,7 +195,7 @@ export const CalendarPage = () => {
 
       {/* MONTH VIEW */}
       {viewMode === 'month' && (
-        <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal overflow-hidden">
+        <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
           <div className="overflow-x-auto">
             <div className="min-w-[700px]">
               {/* Days of Week Row */}
@@ -227,14 +227,14 @@ export const CalendarPage = () => {
                     <div
                       key={day}
                       className={`min-h-[115px] p-2 space-y-1.5 border-b border-r border-cream-300 transition-colors hover:bg-peach-50/75 ${
-                        isToday ? 'bg-sakura-peach-grad/55 ring-2 ring-inset ring-forest-900/25' : 'bg-cream-50'
+                        isToday ? 'mat-sakura-petal ring-2 ring-inset ring-forest-900/35' : 'bg-cream-50'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span
-                          className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono font-bold tabular-nums ${
+                          className={`inline-flex items-center justify-center w-6 h-6 rounded-none text-xs font-mono font-bold tabular-nums ${
                             isToday
-                              ? 'bg-forest-900 text-sakura-200 shadow-xs'
+                              ? 'bg-forest-900 text-sakura-200'
                               : 'text-forest-900'
                           }`}
                         >
@@ -242,7 +242,7 @@ export const CalendarPage = () => {
                         </span>
 
                         {dayTasks.length + dayProjects.length > 0 && (
-                          <span className="text-[11px] font-mono font-bold tabular-nums bg-sakura-200 text-forest-900 rounded-full px-1.5 py-0.5">
+                          <span className="text-[11px] font-mono font-bold tabular-nums bg-sakura-200 text-forest-900 border border-forest-900/20 rounded-none px-1.5 py-0.5">
                             {dayTasks.length + dayProjects.length}
                           </span>
                         )}
@@ -282,7 +282,7 @@ export const CalendarPage = () => {
 
       {/* WEEKLY TIMELINE VIEW */}
       {viewMode === 'week' && (
-        <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal overflow-hidden">
+        <div className="bg-cream-50 border-2 border-forest-900 rounded-none overflow-hidden">
           <div className="overflow-x-auto">
             <div className="grid grid-cols-7 divide-x divide-cream-300 min-h-[500px] min-w-[780px]">
               {activeWeekDates.map((dayDate, idx) => {

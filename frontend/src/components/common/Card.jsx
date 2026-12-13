@@ -4,33 +4,44 @@ import { cn } from '../../utils/cn.js';
 export const Card = ({
   children,
   className = '',
-  elevation = 'sm',
+  elevation = 'flat',
   padding = 'md',
   tone = 'cream',
+  shape = 'monolith',
   interactive = false,
   ...props
 }) => {
   const tones = {
-    cream: 'bg-cream-50 border-paper-200 text-charcoal',
-    white: 'bg-cream-50 border-paper-200 text-charcoal',
-    ivory: 'bg-cream-200/80 border-cream-300 text-charcoal',
-    mint: 'bg-gradient-to-br from-forest-100 via-forest-50 to-cream-50 border-forest-300/70 text-forest-900',
-    moss: 'bg-deep-moss-grad pattern-lattice-sage border-forest-500/60 text-cream',
-    sage: 'bg-sage-moss-grad border-forest-400/70 text-forest-950',
-    blush: 'bg-gradient-to-br from-sakura-100 via-sakura-50 to-peach-100 border-sakura-300/80 text-forest-900',
-    sakura: 'bg-sakura-peach-grad border-forest-900/85 text-forest-900',
-    peach: 'bg-peach-cream-grad border-peach-300/80 text-forest-900',
-    forest: 'bg-forest-emerald-grad pattern-seigaiha-dark border-forest-700/70 text-cream',
-    midnight: 'bg-forest-950 pattern-seigaiha-dark border-forest-800 text-cream',
-    postal: 'bg-cream-50 border-2 border-forest-900 text-charcoal',
+    cream: 'bg-cream-50 border-forest-900/30 text-charcoal',
+    white: 'bg-cream-50 border-forest-900/30 text-charcoal',
+    ivory: 'bg-cream-200 border-forest-900/30 text-charcoal',
+    mint: 'bg-forest-100 border-forest-900/40 text-forest-900',
+    moss: 'mat-deep-moss border-forest-950 text-cream',
+    sage: 'mat-moss-stone border-forest-950 text-forest-950',
+    blush: 'mat-blush-vellum border-forest-900/40 text-forest-900',
+    sakura: 'mat-sakura-petal border-forest-900 text-forest-900',
+    rose: 'mat-rose-quartz border-forest-950 text-forest-950',
+    peach: 'mat-peach-plaster border-forest-900/70 text-forest-900',
+    forest: 'mat-forest-lacquer border-forest-950 text-cream',
+    midnight: 'bg-forest-950 border-forest-800 text-cream',
+    postal: 'bg-cream-50 border-forest-900 text-charcoal',
+  };
+
+  const shapes = {
+    monolith: 'rounded-none',
+    arch: 'rounded-t-[68px] rounded-b-none',
+    leaf: 'rounded-tr-[38px] rounded-bl-[38px] rounded-tl-none rounded-br-none',
+    leafFlip: 'rounded-tl-[38px] rounded-br-[38px] rounded-tr-none rounded-bl-none',
+    soft: 'rounded-[4px]',
   };
 
   const elevations = {
-    none: 'border rounded-2xl',
-    sm: 'border rounded-2xl shadow-xs',
-    md: 'border rounded-2xl shadow-soft',
-    lg: 'border rounded-3xl shadow-elevated',
-    postal: 'border-2 rounded-2xl shadow-postal-sm',
+    none: 'border-0',
+    flat: 'border-[1.5px]',
+    sm: 'border-[1.5px] shadow-xs',
+    md: 'border-[1.5px] shadow-soft',
+    lg: 'border-2 shadow-elevated',
+    postal: 'border-2 shadow-soft',
   };
 
   const paddings = {
@@ -43,10 +54,11 @@ export const Card = ({
   return (
     <div
       className={cn(
-        'relative overflow-hidden transition-[transform,box-shadow,border-color] duration-200 ease-botanical',
-        interactive && 'hover:-translate-y-0.5 hover:shadow-elevated',
+        'relative overflow-hidden transition-[transform,border-color,box-shadow] duration-200 ease-botanical',
+        interactive && 'hover:-translate-y-0.5 hover:border-forest-900',
         tones[tone] || tones.cream,
-        elevations[elevation] || elevations.sm,
+        shapes[shape] || shapes.monolith,
+        elevations[elevation] || elevations.flat,
         paddings[padding] || paddings.md,
         className
       )}

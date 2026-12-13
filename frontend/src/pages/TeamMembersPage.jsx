@@ -119,7 +119,7 @@ export const TeamMembersPage = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Page Header Banner */}
-      <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-8 border-2 border-forest-950 shadow-elevated flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="mat-forest-lacquer text-cream rounded-none p-6 sm:p-8 border-2 border-forest-950 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
             Team{' '}
@@ -128,7 +128,7 @@ export const TeamMembersPage = () => {
             </span>
           </h1>
           <p className="text-sm text-peach-100/90 mt-1.5 font-medium">
-            Manage workspace membership, permissions, and functional squads.
+            Manage team seats, workspace roles, and collaborative squads.
           </p>
         </div>
 
@@ -177,17 +177,17 @@ export const TeamMembersPage = () => {
             />
           </div>
 
-          <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm">
+          <div className="bg-cream-50 border-2 border-forest-900 rounded-none">
             <div className="overflow-x-auto pb-8 sm:pb-0">
               <table className="w-full text-left text-xs text-ink">
-                <thead className="bg-peach-cream-grad/80 border-b-2 border-forest-900 font-display font-bold text-xs text-forest-900">
+                <thead className="mat-peach-plaster border-b-2 border-forest-900 font-display font-bold text-xs text-forest-900">
                   <tr>
-                    <th className="py-3.5 px-4 sm:px-6 first:rounded-tl-2xl">Member</th>
+                    <th className="py-3.5 px-4 sm:px-6">Member</th>
                     <th className="py-3.5 px-4">Role</th>
                     <th className="py-3.5 px-4 hidden sm:table-cell">
                       Status
                     </th>
-                    <th className="py-3.5 px-4 text-right last:rounded-tr-2xl">Actions</th>
+                    <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200">
@@ -197,7 +197,7 @@ export const TeamMembersPage = () => {
                     const isOwner = member.role === 'workspace_owner';
 
                     return (
-                      <tr key={memberId} className="hover:bg-ivory/50 transition-colors">
+                      <tr key={memberId} className="hover:bg-cream-100 transition-colors">
                         <td className="py-3.5 px-4 sm:px-6">
                           <div className="flex items-center gap-3">
                             <Avatar
@@ -230,7 +230,7 @@ export const TeamMembersPage = () => {
 
                         <td className="py-3.5 px-4 hidden sm:table-cell">
                           <span className="inline-flex items-center gap-1.5 text-xs font-medium capitalize text-forest-700">
-                            <span className="w-2 h-2 rounded-full bg-forest-700" />
+                            <span className="w-2 h-2 rounded-none bg-forest-700" />
                             {member.status || 'active'}
                           </span>
                         </td>
@@ -242,7 +242,7 @@ export const TeamMembersPage = () => {
                               trigger={
                                 <button
                                   type="button"
-                                  className="p-1.5 rounded-lg text-ink-400 hover:text-forest-900 hover:bg-ivory transition-colors"
+                                  className="p-1.5 rounded-none text-ink-400 hover:text-forest-900 hover:bg-cream-200 transition-colors"
                                   aria-label="Member actions"
                                 >
                                   <MoreHorizontal className="w-4 h-4 stroke-[2]" />
@@ -306,12 +306,12 @@ export const TeamMembersPage = () => {
             return (
               <div
                 key={teamId}
-                className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm hover:-translate-y-1 transition-transform overflow-hidden flex flex-col justify-between"
+                className="bg-cream-50 border-2 border-forest-900 shape-leaf-flip hover:-translate-y-0.5 transition-transform overflow-hidden flex flex-col justify-between"
               >
                 <div className="p-5 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 bg-sakura-200 text-forest-900 border border-forest-900/20 rounded-xl flex items-center justify-center shrink-0">
+                      <div className="w-9 h-9 mat-sakura-petal text-forest-900 border border-forest-900/30 rounded-none flex items-center justify-center shrink-0">
                         <FolderGit2 className="w-4 h-4 stroke-[2]" />
                       </div>
                       <h3 className="font-display font-bold text-base text-forest-900">
@@ -323,7 +323,7 @@ export const TeamMembersPage = () => {
                       type="button"
                       onClick={() => deleteTeam(teamId)}
                       aria-label={`Delete ${team.name}`}
-                      className="text-ink-400 hover:text-crimson-600 rounded-lg p-1.5 hover:bg-crimson-50 transition-colors"
+                      className="text-ink-400 hover:text-crimson-600 rounded-none p-1.5 hover:bg-crimson-50 transition-colors"
                       title="Delete team"
                     >
                       <Trash2 className="w-3.5 h-3.5 stroke-[2]" />
@@ -335,7 +335,7 @@ export const TeamMembersPage = () => {
                   </p>
                 </div>
 
-                <div className="px-5 py-3 border-t border-paper-200 bg-ivory/60 flex items-center justify-between text-xs text-ink-600 font-medium">
+                <div className="px-5 py-3 border-t border-paper-200 bg-cream-100 flex items-center justify-between text-xs text-ink-600 font-medium">
                   <span className="tabular-nums">{memberCount} members</span>
                   {team.leadId && (
                     <span>

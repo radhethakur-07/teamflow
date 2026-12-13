@@ -52,9 +52,9 @@ export const SearchModal = ({ isOpen, onClose }) => {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-xl bg-cream bg-washi-grain border-2 border-forest-900 rounded-3xl shadow-modal overflow-hidden">
+      <div className="relative mx-auto max-w-xl mat-washi border-2 border-forest-900 rounded-none shadow-modal overflow-hidden">
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-cream-300 bg-peach-cream-grad/75">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-forest-900/20 mat-peach-plaster">
           <Search className="w-4 h-4 text-forest-700 stroke-[2]" aria-hidden="true" />
           <input
             type="text"

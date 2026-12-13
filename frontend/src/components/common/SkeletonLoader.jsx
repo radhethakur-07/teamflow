@@ -4,7 +4,7 @@ import { cn } from '../../utils/cn.js';
 export const Skeleton = ({ className = '', ...props }) => {
   return (
     <div
-      className={cn('animate-pulse bg-forest-100 rounded-lg', className)}
+      className={cn('animate-pulse bg-forest-100 rounded-none', className)}
       {...props}
     />
   );
@@ -12,10 +12,10 @@ export const Skeleton = ({ className = '', ...props }) => {
 
 export const CardSkeleton = () => {
   return (
-    <div className="bg-cream-50 border-2 border-forest-900/20 rounded-2xl p-5 space-y-4 shadow-xs">
+    <div className="bg-cream-50 border-[1.5px] border-forest-900/20 rounded-none p-5 space-y-4">
       <div className="flex items-center justify-between">
         <Skeleton className="h-4 w-28" />
-        <Skeleton className="h-5 w-16 rounded-full" />
+        <Skeleton className="h-4 w-16" />
       </div>
       <Skeleton className="h-3 w-full" />
       <Skeleton className="h-3 w-4/5" />
@@ -32,7 +32,7 @@ export const CardSkeleton = () => {
 
 export const TableSkeleton = ({ rows = 5 }) => {
   return (
-    <div className="bg-cream-50 border-2 border-forest-900/20 rounded-2xl p-4 divide-y divide-cream-300 shadow-xs">
+    <div className="bg-cream-50 border-[1.5px] border-forest-900/20 rounded-none p-4 divide-y divide-cream-300">
       <div className="flex items-center justify-between pb-3">
         <Skeleton className="h-4 w-32" />
         <Skeleton className="h-4 w-24" />
@@ -46,7 +46,7 @@ export const TableSkeleton = ({ rows = 5 }) => {
               <Skeleton className="h-2.5 w-40" />
             </div>
           </div>
-          <Skeleton className="h-5 w-20 rounded-full" />
+          <Skeleton className="h-4 w-20" />
         </div>
       ))}
     </div>

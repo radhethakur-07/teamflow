@@ -1,4 +1,4 @@
-/* Self-hosted Maximalist Editorial Typography: Playfair Display + Instrument Serif + Plus Jakarta Sans + JetBrains Mono */
+/* Self-hosted Maximalist Brutalist Editorial Typography: Playfair Display + Instrument Serif + Plus Jakarta Sans + JetBrains Mono */
 @font-face {
   font-family: "Playfair Display";
   font-style: normal;
@@ -104,27 +104,8 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: light;
-    --bg-cream: #FAF3E7;
-    --bg-cream-elevated: #FDF9F2;
-    --bg-parchment: #F2E7D3;
-    --forest-midnight: #0B221B;
-    --forest-deep: #163D32;
-    --forest-emerald: #236B50;
-    --forest-moss: #748C65;
-    --forest-sage: #A8BFA5;
-    --forest-mint: #DCEAD9;
-    --sakura-pink: #F2B8C6;
-    --sakura-rose: #D98FA5;
-    --sakura-blush: #F9E5E9;
-    --sakura-mulberry: #6B213B;
-    --peach-warm: #EFC3A4;
-    --charcoal: #252B29;
-  }
-
   * {
-    border-color: #E4D8C5;
+    border-color: #163D32;
   }
 
   html {
@@ -140,10 +121,9 @@
   body {
     background-color: #FAF3E7;
     background-image:
-      radial-gradient(ellipse 75% 55% at 8% -5%, rgba(239, 195, 164, 0.34) 0%, transparent 60%),
-      radial-gradient(ellipse 65% 50% at 96% 12%, rgba(242, 184, 198, 0.28) 0%, transparent 62%),
-      radial-gradient(ellipse 60% 55% at 85% 95%, rgba(168, 191, 165, 0.24) 0%, transparent 60%);
-    background-attachment: fixed;
+      radial-gradient(ellipse 68% 48% at 0% 0%, rgba(239, 195, 164, 0.36) 0%, transparent 58%),
+      radial-gradient(ellipse 58% 46% at 100% 10%, rgba(242, 184, 198, 0.34) 0%, transparent 60%),
+      radial-gradient(ellipse 55% 45% at 75% 100%, rgba(168, 191, 165, 0.28) 0%, transparent 58%);
     color: #252B29;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     caret-color: #163D32;
@@ -170,7 +150,7 @@
   }
 
   :focus-visible {
-    outline: 2.5px solid #236B50;
+    outline: 2.5px solid #163D32;
     outline-offset: 2px;
   }
 
@@ -179,58 +159,66 @@
   }
 }
 
-/* Tactile Paper Grain & Botanical Surface Treatments */
-.bg-washi-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+/* Tactile Architectural Materials (Light, Crisp, Zero Image Weight) */
+.mat-washi {
+  background-color: #FAF3E7;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.036'/%3E%3C/svg%3E");
 }
 
-.pattern-seigaiha-dark {
-  background-image: url("data:image/svg+xml,%3Csvg width='64' height='32' viewBox='0 0 64 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 32a32 32 0 0 1 64 0M10 32a22 22 0 0 1 44 0M20 32a12 12 0 0 1 24 0' fill='none' stroke='%23FAF3E7' stroke-opacity='0.065' stroke-width='1.1'/%3E%3C/svg%3E");
+.mat-forest-lacquer {
+  background: linear-gradient(155deg, #0A1E18 0%, #163D32 58%, #236B50 100%);
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='56' height='28' viewBox='0 0 56 28' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 28a28 28 0 0 1 56 0M10 28a18 18 0 0 1 36 0' fill='none' stroke='%23FAF3E7' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E"),
+    linear-gradient(155deg, #0A1E18 0%, #163D32 58%, #236B50 100%);
 }
 
-.pattern-seigaiha-forest {
-  background-image: url("data:image/svg+xml,%3Csvg width='64' height='32' viewBox='0 0 64 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 32a32 32 0 0 1 64 0M10 32a22 22 0 0 1 44 0M20 32a12 12 0 0 1 24 0' fill='none' stroke='%23163D32' stroke-opacity='0.065' stroke-width='1.1'/%3E%3C/svg%3E");
+.mat-sakura-petal {
+  background: linear-gradient(140deg, #F9E5E9 0%, #F2B8C6 56%, #EFC3A4 100%);
 }
 
-.pattern-lattice-sage {
-  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0L40 20L20 40L0 20Z' fill='none' stroke='%23163D32' stroke-opacity='0.055' stroke-width='1'/%3E%3Ccircle cx='20' cy='20' r='3' fill='none' stroke='%236B213B' stroke-opacity='0.075' stroke-width='1'/%3E%3C/svg%3E");
+.mat-peach-plaster {
+  background: linear-gradient(145deg, #FDF1E6 0%, #F7DBBF 46%, #EFC3A4 100%);
 }
 
-.bg-forest-emerald-grad {
-  background: linear-gradient(135deg, #0B221B 0%, #163D32 52%, #236B50 100%);
+.mat-moss-stone {
+  background: linear-gradient(145deg, #A8BFA5 0%, #8CA786 58%, #748C65 100%);
 }
 
-.bg-sakura-peach-grad {
-  background: linear-gradient(135deg, #F9E5E9 0%, #F2B8C6 46%, #EFC3A4 100%);
+.mat-deep-moss {
+  background: linear-gradient(145deg, #236B50 0%, #3E5D47 55%, #526745 100%);
 }
 
-.bg-sage-moss-grad {
-  background: linear-gradient(135deg, #DCEAD9 0%, #A8BFA5 62%, #8BA685 100%);
+.mat-rose-quartz {
+  background: linear-gradient(145deg, #F9E5E9 0%, #E5A1B4 52%, #D98FA5 100%);
 }
 
-.bg-deep-moss-grad {
-  background: linear-gradient(135deg, #236B50 0%, #526745 55%, #748C65 100%);
+.mat-blush-vellum {
+  background: linear-gradient(150deg, #FFF4F6 0%, #F9E5E9 65%, #F7DBBF 100%);
 }
 
-.bg-peach-cream-grad {
-  background: linear-gradient(135deg, #FDF4EC 0%, #F8DFCC 58%, #F9E5E9 100%);
+/* Sculptural Brutalist Silhouettes — Distinct Beyond Rectangular Boxes */
+.shape-arch {
+  border-radius: 9999px 9999px 0 0;
 }
 
-.bg-dusty-rose-grad {
-  background: linear-gradient(135deg, #F9E5E9 0%, #D98FA5 58%, #EFC3A4 100%);
+.shape-leaf {
+  border-radius: 0 42px 0 42px;
 }
 
-@keyframes petal-drift {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(3deg);
-  }
+.shape-leaf-flip {
+  border-radius: 42px 0 42px 0;
 }
 
-.animate-petal-slow {
-  animation: petal-drift 7s ease-in-out infinite;
+.shape-scallop {
+  border-radius: 44px 4px 44px 4px;
+}
+
+.shape-chamfer {
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+
+.shape-wedge {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%);
 }
 
 ::selection {
@@ -238,10 +226,10 @@
   color: #163D32;
 }
 
-/* Custom Botanical Scrollbars */
+/* Botanical Scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -250,7 +238,6 @@
 
 ::-webkit-scrollbar-thumb {
   background: #A8BFA5;
-  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -258,11 +245,11 @@
 }
 
 .sidebar-scroll::-webkit-scrollbar-thumb {
-  background: rgba(242, 184, 198, 0.30);
+  background: rgba(242, 184, 198, 0.35);
 }
 
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(242, 184, 198, 0.55);
+  background: rgba(242, 184, 198, 0.65);
 }
 
 @media (prefers-reduced-motion: reduce) {

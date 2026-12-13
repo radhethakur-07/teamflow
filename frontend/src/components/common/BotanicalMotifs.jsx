@@ -1,16 +1,13 @@
 import React from 'react';
 
 /**
- * Geometric TeamFlow Monogram Mark with signature Sakura Petal & Warm Peach Dewdrop.
+ * Architectural Brand Mark — Crisp Forest/Sakura geometric monogram with sharp edges.
  */
-export const BrandMark = ({ size = 36, variant = 'forest', className = '' }) => {
-  const isLightTile = variant === 'light' || variant === 'sakura';
-  const tileFill =
-    variant === 'sakura' ? '#F2B8C6' : isLightTile ? '#FAF3E7' : '#163D32';
-  const glyphStroke =
-    variant === 'sakura' || isLightTile ? '#163D32' : '#FAF3E7';
-  const petalFill = variant === 'sakura' ? '#163D32' : '#F2B8C6';
-  const dewFill = variant === 'sakura' ? '#6B213B' : '#EFC3A4';
+export const BrandMark = ({ size = 34, variant = 'forest', className = '' }) => {
+  const isLight = variant === 'light' || variant === 'sakura';
+  const fill = variant === 'sakura' ? '#F2B8C6' : isLight ? '#FAF3E7' : '#163D32';
+  const stroke = variant === 'sakura' || isLight ? '#163D32' : '#FAF3E7';
+  const accent = variant === 'sakura' ? '#163D32' : '#F2B8C6';
 
   return (
     <svg
@@ -21,37 +18,25 @@ export const BrandMark = ({ size = 36, variant = 'forest', className = '' }) => 
       aria-hidden="true"
       className={`shrink-0 ${className}`}
     >
-      <rect width="36" height="36" rx="10" fill={tileFill} />
-      <rect
-        x="1"
-        y="1"
-        width="34"
-        height="34"
-        rx="9"
-        stroke={isLightTile ? '#163D32' : '#236B50'}
-        strokeOpacity="0.45"
-        strokeWidth="1.2"
-      />
+      <path d="M0 0h28l8 8v28H0V0z" fill={fill} />
       <path
-        d="M9.5 11.5h17M18 11.5v15M18 18.5h7.5"
-        stroke={glyphStroke}
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M9 11.5h18M18 11.5v15M18 18.5h7"
+        stroke={stroke}
+        strokeWidth="2.6"
+        strokeLinecap="square"
       />
-      <circle cx="26.5" cy="11.5" r="3" fill={petalFill} />
-      <circle cx="11.5" cy="24.5" r="2" fill={dewFill} />
+      <rect x="24.5" y="23" width="4.5" height="4.5" fill={accent} />
     </svg>
   );
 };
 
 /**
- * Five-petal cherry blossom silhouette crest with botanical stamen core.
+ * Geometric Five-Petal Cherry Blossom Emblem — crisp vector architectural floral seal.
  */
 export const SakuraCrest = ({
   size = 24,
   petalColor = '#F2B8C6',
-  strokeColor = '#6B213B',
+  strokeColor = '#163D32',
   coreColor = '#EFC3A4',
   className = '',
 }) => (
@@ -64,39 +49,105 @@ export const SakuraCrest = ({
     className={`shrink-0 ${className}`}
   >
     <path
-      d="M16 2.2c1.7 3.8 2.9 6.2 1.6 9.1 2.7-1.7 5.5-2.8 9.2-1.2-1.8 3.6-3.7 5.6-6.9 6.3 2.8 1.6 4.4 4.1 4.1 8.2-3.7-.9-6-2.5-7.4-5.4-1.3 2.9-3.6 4.5-7.3 5.4-.3-4.1 1.3-6.6 4.1-8.2-3.2-.7-5.1-2.7-6.9-6.3 3.7-1.6 6.5-.5 9.2 1.2C13.1 8.4 14.3 6 16 2.2z"
+      d="M16 2c2 4 3 6.5 1.5 9.4 2.8-1.8 5.8-2.9 9.5-1.1-1.9 3.6-3.9 5.6-7.1 6.3 2.9 1.6 4.5 4.2 4.1 8.4-3.7-1-6.1-2.6-7.5-5.6-1.4 3-3.8 4.6-7.5 5.6-.4-4.2 1.2-6.8 4.1-8.4C9.9 15.9 7.9 13.9 6 10.3c3.7-1.8 6.7-.7 9.5 1.1C14 8.5 15 6 16 2z"
       fill={petalColor}
       stroke={strokeColor}
-      strokeWidth="1.15"
+      strokeWidth="1.2"
       strokeLinejoin="round"
     />
-    <circle cx="16" cy="15.8" r="2.6" fill={coreColor} stroke={strokeColor} strokeWidth="1" />
+    <circle cx="16" cy="15.8" r="2.7" fill={coreColor} stroke={strokeColor} strokeWidth="1.1" />
   </svg>
 );
 
 /**
- * Editorial botanical horizontal ornament divider flanked by double hairlines and sakura blossom.
+ * Editorial Botanical Rule — thin architectural lines punctuated by sakura seal.
  */
 export const BotanicalDivider = ({ tone = 'forest', className = '' }) => {
-  const lineColor = tone === 'light' ? 'rgba(250,243,231,0.22)' : 'rgba(22,61,50,0.18)';
-  const petal = tone === 'light' ? '#F2B8C6' : '#F2B8C6';
-  const stroke = tone === 'light' ? '#FAF3E7' : '#6B213B';
-
+  const line = tone === 'light' ? 'rgba(250,243,231,0.28)' : 'rgba(22,61,50,0.22)';
   return (
     <div className={`flex items-center gap-4 w-full ${className}`} aria-hidden="true">
-      <div className="h-[1.5px] flex-1" style={{ backgroundColor: lineColor }} />
-      <div className="flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-peach-300" />
-        <SakuraCrest size={20} petalColor={petal} strokeColor={stroke} coreColor="#EFC3A4" />
-        <span className="w-1.5 h-1.5 rounded-full bg-forest-400" />
-      </div>
-      <div className="h-[1.5px] flex-1" style={{ backgroundColor: lineColor }} />
+      <div className="h-[1px] flex-1" style={{ backgroundColor: line }} />
+      <SakuraCrest
+        size={20}
+        petalColor="#F2B8C6"
+        strokeColor={tone === 'light' ? '#FAF3E7' : '#163D32'}
+        coreColor="#EFC3A4"
+      />
+      <div className="h-[1px] flex-1" style={{ backgroundColor: line }} />
     </div>
   );
 };
 
 /**
- * Sweeping corner cherry blossom & forest leaf botanical vignette SVG.
+ * Lush Layered Forest Hills & Sweeping Sakura Boughs Vector Art — featherlight, zero raster bloat.
+ */
+export const BotanicalCanopyScene = ({ className = '' }) => (
+  <svg
+    viewBox="0 0 640 520"
+    fill="none"
+    aria-hidden="true"
+    className={`w-full h-full pointer-events-none select-none ${className}`}
+  >
+    {/* Layered Sunrise Peach Sun Disk */}
+    <circle cx="465" cy="128" r="96" fill="#EFC3A4" fillOpacity="0.88" />
+    <circle cx="465" cy="128" r="126" stroke="#F2B8C6" strokeOpacity="0.45" strokeWidth="1.5" strokeDasharray="6 6" />
+
+    {/* Sweeping Organic Garden Hills */}
+    <path
+      d="M-20 430 C 120 330, 260 400, 420 310 C 520 250, 610 290, 670 250 L 670 540 L -20 540 Z"
+      fill="#748C65"
+    />
+    <path
+      d="M-20 470 C 140 390, 310 475, 490 365 C 570 315, 620 340, 670 315 L 670 540 L -20 540 Z"
+      fill="#236B50"
+    />
+    <path
+      d="M-20 500 C 180 430, 380 510, 670 405 L 670 540 L -20 540 Z"
+      fill="#0A1E18"
+    />
+
+    {/* Sculptural Arching Blossom Branch */}
+    <path
+      d="M655 58 C 520 90, 420 150, 290 142 C 210 137, 130 165, 55 215"
+      stroke="#0A1E18"
+      strokeWidth="6"
+      strokeLinecap="round"
+    />
+    <path
+      d="M425 130 C 370 72, 305 46, 225 48"
+      stroke="#0A1E18"
+      strokeWidth="4"
+      strokeLinecap="round"
+    />
+    <path
+      d="M270 142 C 235 195, 225 245, 248 292"
+      stroke="#0A1E18"
+      strokeWidth="3.5"
+      strokeLinecap="round"
+    />
+
+    {/* Foliage & Blossoms Clusters */}
+    <ellipse cx="148" cy="180" rx="22" ry="8" transform="rotate(-18 148 180)" fill="#A8BFA5" />
+    <ellipse cx="365" cy="90" rx="26" ry="9" transform="rotate(14 365 90)" fill="#DCEBD8" />
+    <ellipse cx="520" cy="108" rx="24" ry="8" transform="rotate(-24 520 108)" fill="#A8BFA5" />
+
+    <g transform="translate(200, 24)"><SakuraCrest size={48} petalColor="#F2B8C6" strokeColor="#163D32" coreColor="#EFC3A4" /></g>
+    <g transform="translate(290, 112)"><SakuraCrest size={56} petalColor="#F9E5E9" strokeColor="#163D32" coreColor="#F2B8C6" /></g>
+    <g transform="translate(382, 54)"><SakuraCrest size={38} petalColor="#F2B8C6" strokeColor="#163D32" coreColor="#EFC3A4" /></g>
+    <g transform="translate(105, 162)"><SakuraCrest size={46} petalColor="#F2B8C6" strokeColor="#163D32" coreColor="#EFC3A4" /></g>
+    <g transform="translate(26, 198)"><SakuraCrest size={34} petalColor="#F9E5E9" strokeColor="#6B213B" coreColor="#EFC3A4" /></g>
+    <g transform="translate(222, 260)"><SakuraCrest size={40} petalColor="#F2B8C6" strokeColor="#163D32" coreColor="#EFC3A4" /></g>
+    <g transform="translate(495, 42)"><SakuraCrest size={42} petalColor="#F9E5E9" strokeColor="#163D32" coreColor="#D98FA5" /></g>
+
+    {/* Drifting Petals */}
+    <ellipse cx="170" cy="295" rx="7" ry="4" transform="rotate(32 170 295)" fill="#F2B8C6" />
+    <ellipse cx="340" cy="245" rx="6" ry="3.5" transform="rotate(-24 340 245)" fill="#F9E5E9" />
+    <ellipse cx="440" cy="220" rx="8" ry="4" transform="rotate(15 440 220)" fill="#EFC3A4" />
+  </svg>
+);
+
+/**
+ * Corner Branch Accent for quiet editorial section transitions.
  */
 export const CherryBranchCorner = ({ className = '', flip = false }) => (
   <svg
@@ -108,55 +159,38 @@ export const CherryBranchCorner = ({ className = '', flip = false }) => (
     <path
       d="M278 16 C220 34, 175 68, 128 84 C88 97, 50 100, 14 134"
       stroke="#163D32"
-      strokeOpacity="0.28"
+      strokeOpacity="0.4"
       strokeWidth="2.4"
       strokeLinecap="round"
     />
     <path
       d="M190 54 C174 30, 145 20, 118 22"
       stroke="#163D32"
-      strokeOpacity="0.24"
+      strokeOpacity="0.35"
       strokeWidth="1.8"
       strokeLinecap="round"
     />
     <path
-      d="M124 85 C106 114, 102 138, 114 162"
-      stroke="#236B50"
-      strokeOpacity="0.24"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-    />
-    {/* Leaf Silhouettes */}
-    <path
       d="M226 30 C238 14, 256 14, 256 26 C246 34, 234 34, 226 30Z"
       fill="#748C65"
-      fillOpacity="0.35"
+      fillOpacity="0.55"
     />
-    <path
-      d="M84 96 C66 80, 48 84, 52 98 C64 102, 74 102, 84 96Z"
-      fill="#236B50"
-      fillOpacity="0.28"
-    />
-    {/* Layered Blossoms */}
     <g transform="translate(106,12)">
-      <SakuraCrest size={28} petalColor="#F2B8C6" strokeColor="#6B213B" coreColor="#EFC3A4" />
+      <SakuraCrest size={28} petalColor="#F2B8C6" strokeColor="#163D32" coreColor="#EFC3A4" />
     </g>
     <g transform="translate(174,40)">
-      <SakuraCrest size={22} petalColor="#F9E5E9" strokeColor="#6B213B" coreColor="#D98FA5" />
+      <SakuraCrest size={22} petalColor="#F9E5E9" strokeColor="#163D32" coreColor="#D98FA5" />
     </g>
     <g transform="translate(8,120)">
-      <SakuraCrest size={26} petalColor="#F2B8C6" strokeColor="#6B213B" coreColor="#EFC3A4" />
+      <SakuraCrest size={26} petalColor="#F2B8C6" strokeColor="#163D32" coreColor="#EFC3A4" />
     </g>
-    <circle cx="72" cy="54" r="3.5" fill="#F2B8C6" fillOpacity="0.65" />
-    <circle cx="152" cy="116" r="2.8" fill="#EFC3A4" fillOpacity="0.75" />
-    <circle cx="242" cy="78" r="2.5" fill="#D98FA5" fillOpacity="0.55" />
   </svg>
 );
 
 /**
- * Circular Japanese editorial stamp seal emblem for editorial headers and bento anchors.
+ * Oversized Brutalist Rotatable Crest Medallion (circular geometry, zero pill shape).
  */
-export const CanopySealStamp = ({ label = 'SANCTUARY', size = 84, className = '' }) => (
+export const CanopySealStamp = ({ label = 'EDITION 01', size = 84, className = '' }) => (
   <svg
     width={size}
     height={size}
@@ -165,27 +199,19 @@ export const CanopySealStamp = ({ label = 'SANCTUARY', size = 84, className = ''
     aria-hidden="true"
     className={`shrink-0 ${className}`}
   >
-    <circle
-      cx="50"
-      cy="50"
-      r="46"
-      stroke="currentColor"
-      strokeOpacity="0.28"
-      strokeWidth="1.5"
-      strokeDasharray="4 4"
-    />
-    <circle cx="50" cy="50" r="37" stroke="currentColor" strokeOpacity="0.18" strokeWidth="1" />
-    <g transform="translate(36, 33)">
+    <circle cx="50" cy="50" r="46" stroke="currentColor" strokeOpacity="0.65" strokeWidth="1.5" strokeDasharray="3 4" />
+    <circle cx="50" cy="50" r="39" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1" />
+    <g transform="translate(36, 26)">
       <SakuraCrest size={28} petalColor="#F2B8C6" strokeColor="#163D32" coreColor="#EFC3A4" />
     </g>
     <text
       x="50"
-      y="76"
+      y="71"
       textAnchor="middle"
       fill="currentColor"
-      fontSize="7.5"
+      fontSize="7"
       fontWeight="700"
-      letterSpacing="2.2"
+      letterSpacing="1.4"
       style={{ fontFamily: 'JetBrains Mono, monospace' }}
     >
       {label}
@@ -194,24 +220,23 @@ export const CanopySealStamp = ({ label = 'SANCTUARY', size = 84, className = ''
 );
 
 /**
- * Layered Japanese garden undulating wave band divider.
+ * Dynamic Arch Wave Band transitioning cleanly between brutalist sections.
  */
 export const KaresansuiWaveStrip = ({
   topColor = 'transparent',
-  fillColor = '#163D32',
+  fillColor = '#0A1E18',
   className = '',
 }) => (
   <div className={`w-full overflow-hidden leading-none ${className}`} style={{ backgroundColor: topColor }} aria-hidden="true">
-    <svg viewBox="0 0 1440 56" fill="none" preserveAspectRatio="none" className="w-full h-9 sm:h-12 block">
+    <svg viewBox="0 0 1440 60" fill="none" preserveAspectRatio="none" className="w-full h-10 sm:h-14 block">
       <path
-        d="M0 32 C 240 60, 480 4, 720 32 C 960 60, 1200 6, 1440 28 L 1440 56 L 0 56 Z"
+        d="M0 36 C 240 64, 480 4, 720 34 C 960 64, 1200 6, 1440 28 L 1440 60 L 0 60 Z"
         fill={fillColor}
       />
       <path
-        d="M0 24 C 240 52, 480 -4, 720 24 C 960 52, 1200 -2, 1440 20"
+        d="M0 24 C 240 52, 480 -8, 720 22 C 960 52, 1200 -6, 1440 16"
         stroke="#F2B8C6"
-        strokeOpacity="0.45"
-        strokeWidth="1.8"
+        strokeWidth="2"
       />
     </svg>
   </div>

@@ -42,8 +42,8 @@ export const NotificationsPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-4xl mx-auto">
-      {/* Enchanted Canopy Notifications Banner */}
-      <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-7 border-2 border-forest-950 shadow-elevated flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* Canopy Notifications Slab */}
+      <div className="mat-forest-lacquer text-cream rounded-none p-6 sm:p-7 border-2 border-forest-950 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
             Notifications{' '}
@@ -81,7 +81,7 @@ export const NotificationsPage = () => {
       />
 
       {/* Notification List */}
-      <div className="bg-cream-50 border-2 border-forest-900 rounded-3xl shadow-postal-sm divide-y divide-cream-300 overflow-hidden">
+      <div className="bg-cream-50 border-2 border-forest-900 rounded-none divide-y divide-cream-300 overflow-hidden">
         {filteredNotifications.length > 0 ? (
           filteredNotifications.map((n) => {
             const Icon = getTypeIcon(n.type);
@@ -106,9 +106,9 @@ export const NotificationsPage = () => {
                 }`}
               >
                 <div
-                  className={`w-10 h-10 rounded-2xl border flex items-center justify-center flex-shrink-0 ${
+                  className={`w-10 h-10 rounded-none border flex items-center justify-center flex-shrink-0 ${
                     !n.read
-                      ? 'bg-sakura-200 border-forest-900 text-forest-900 shadow-xs'
+                      ? 'bg-sakura-200 border-forest-900 text-forest-900'
                       : 'bg-cream-200 border-cream-300 text-ink-600'
                   }`}
                 >
@@ -144,13 +144,13 @@ export const NotificationsPage = () => {
                 </div>
 
                 {!n.read && (
-                  <span className="w-2 h-2 rounded-full bg-sakura-500 flex-shrink-0 mt-2" />
+                  <span className="w-2.5 h-2.5 rounded-none bg-sakura-500 flex-shrink-0 mt-2" />
                 )}
               </div>
             );
           })
         ) : (
-          <div className="p-10 bg-ivory/40">
+          <div className="p-10 bg-cream-100">
             <EmptyState
               icon={Bell}
               title="All caught up"

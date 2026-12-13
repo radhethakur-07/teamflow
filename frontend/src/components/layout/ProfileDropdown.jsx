@@ -39,9 +39,9 @@ export const ProfileDropdown = ({ isOpen, onClose }) => {
   return (
     <>
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-72 bg-cream-50 border-2 border-forest-900 rounded-2xl shadow-postal-sm overflow-hidden z-50 text-left">
+        <div className="absolute right-0 mt-1.5 w-72 bg-cream-50 border-2 border-forest-900 rounded-none shadow-elevated overflow-hidden z-50 text-left">
           {/* Profile Header */}
-          <div className="p-4 border-b border-cream-300 bg-peach-cream-grad/80 flex items-center gap-3">
+          <div className="p-4 border-b border-forest-900/20 mat-peach-plaster flex items-center gap-3">
             <Avatar
               src={user?.avatarUrl}
               name={displayName}

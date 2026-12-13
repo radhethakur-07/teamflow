@@ -11,9 +11,9 @@ export const NotificationDropdown = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-cream-50 border-2 border-forest-900 rounded-2xl shadow-postal-sm overflow-hidden z-50 text-left">
+    <div className="absolute right-0 mt-1.5 w-80 sm:w-96 bg-cream-50 border-2 border-forest-900 rounded-none shadow-elevated overflow-hidden z-50 text-left">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-cream-300 bg-peach-cream-grad/75">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-forest-900/20 mat-peach-plaster">
         <div className="flex items-center gap-2">
           <span className="font-sans font-semibold text-xs text-forest-900">
             Notifications

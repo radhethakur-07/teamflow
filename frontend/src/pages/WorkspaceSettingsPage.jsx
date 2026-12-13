@@ -42,8 +42,8 @@ export const WorkspaceSettingsPage = () => {
 
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
-      {/* Enchanted Canopy Workspace Header Banner */}
-      <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-7 border-2 border-forest-950 shadow-elevated">
+      {/* Canopy Workspace Header Slab */}
+      <div className="mat-forest-lacquer text-cream rounded-none p-6 sm:p-7 border-2 border-forest-950">
         <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
           Workspace{' '}
           <span className="font-editorial italic font-normal text-sakura-200 text-[1.12em]">
@@ -58,7 +58,7 @@ export const WorkspaceSettingsPage = () => {
       <form onSubmit={handleSaveSettings} className="space-y-6">
         {/* General Settings */}
         <Card padding="none" tone="postal" elevation="postal">
-          <div className="px-5 py-3.5 bg-peach-cream-grad/75 border-b border-cream-300 flex items-center justify-between">
+          <div className="px-5 py-3.5 mat-peach-plaster border-b border-forest-900/20 flex items-center justify-between">
             <h3 className="font-display font-bold text-sm text-forest-900">
               General Settings
             </h3>

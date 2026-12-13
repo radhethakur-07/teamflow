@@ -35,10 +35,10 @@ export const Textarea = React.forwardRef(
           rows={rows}
           disabled={disabled}
           className={cn(
-            'w-full rounded-xl bg-cream-50 text-charcoal border py-2.5 px-3.5 text-sm transition-colors duration-200 ease-botanical placeholder:text-ink-400 focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed resize-none shadow-xs',
+            'w-full rounded-[2px] bg-cream-50 text-charcoal border-[1.5px] py-2.5 px-3.5 text-sm transition-colors duration-150 ease-botanical placeholder:text-ink-400 focus:bg-cream focus:outline-none disabled:bg-cream-200 disabled:text-ink-500 disabled:cursor-not-allowed resize-none',
             error
-              ? 'border-crimson-500 focus:ring-2 focus:ring-crimson-500/20'
-              : 'border-cream-300 hover:border-forest-700 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/70',
+              ? 'border-crimson-600 focus:ring-2 focus:ring-crimson-500/25'
+              : 'border-forest-900/35 hover:border-forest-900 focus:border-forest-900 focus:ring-2 focus:ring-sakura-200/80',
             className
           )}
           {...props}

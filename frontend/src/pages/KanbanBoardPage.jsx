@@ -144,9 +144,9 @@ export const KanbanBoardPage = () => {
       id: 'todo',
       key: 'todo',
       title: 'To Do',
-      dotColor: 'bg-sakura-500',
-      laneClass: 'bg-sakura-50/90 border-sakura-300',
-      headerClass: 'bg-sakura-100/90 border-sakura-300 text-forest-900',
+      dotColor: 'bg-sakura-600',
+      laneClass: 'mat-blush-vellum border-forest-900',
+      headerClass: 'mat-sakura-petal border-forest-900 text-forest-900',
       countClass: 'bg-forest-900 text-sakura-200',
     },
     {
@@ -154,8 +154,8 @@ export const KanbanBoardPage = () => {
       key: 'inprogress',
       title: 'In Progress',
       dotColor: 'bg-peach-500',
-      laneClass: 'bg-peach-50/95 border-peach-300',
-      headerClass: 'bg-peach-100/95 border-peach-300 text-forest-900',
+      laneClass: 'bg-peach-50 border-forest-900',
+      headerClass: 'mat-peach-plaster border-forest-900 text-forest-900',
       countClass: 'bg-forest-900 text-peach-100',
     },
     {
@@ -163,17 +163,17 @@ export const KanbanBoardPage = () => {
       key: 'review',
       title: 'In Review',
       dotColor: 'bg-forest-700',
-      laneClass: 'bg-forest-50/95 border-forest-300',
-      headerClass: 'bg-forest-100/90 border-forest-300 text-forest-900',
-      countClass: 'bg-forest-700 text-cream',
+      laneClass: 'bg-forest-50 border-forest-900',
+      headerClass: 'mat-moss-stone border-forest-900 text-forest-950',
+      countClass: 'bg-forest-900 text-cream',
     },
     {
       id: 'done',
       key: 'done',
       title: 'Completed',
       dotColor: 'bg-sakura-200',
-      laneClass: 'bg-forest-100/80 border-forest-400/70',
-      headerClass: 'bg-forest-900 border-forest-950 text-cream',
+      laneClass: 'bg-forest-100/70 border-forest-950',
+      headerClass: 'mat-forest-lacquer border-forest-950 text-cream',
       countClass: 'bg-sakura-200 text-forest-900',
     },
   ];
@@ -299,9 +299,9 @@ export const KanbanBoardPage = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Top Canopy Board Toolbar */}
-      <div className="bg-forest-emerald-grad pattern-seigaiha-dark text-cream border-2 border-forest-950 rounded-3xl p-5 sm:p-6 shadow-elevated flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+      <div className="mat-forest-lacquer text-cream border-2 border-forest-950 rounded-none p-5 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 bg-sakura-200 text-forest-900 border border-cream rounded-2xl flex items-center justify-center flex-shrink-0 shadow-soft">
+          <div className="w-11 h-11 mat-sakura-petal text-forest-900 border border-cream shape-chamfer flex items-center justify-center flex-shrink-0">
             <Kanban className="w-5 h-5 stroke-[2.2]" />
           </div>
 
@@ -313,7 +313,7 @@ export const KanbanBoardPage = () => {
                 const found = projects.find((p) => (p._id || p.id) === e.target.value);
                 if (found) setActiveProject(found);
               }}
-              className="font-display font-bold text-lg sm:text-xl text-forest-900 bg-cream-50 hover:bg-sakura-100 border border-forest-900 rounded-xl px-3 py-1.5 focus:outline-none cursor-pointer transition-colors"
+              className="font-display font-bold text-lg sm:text-xl text-forest-900 bg-cream-50 hover:bg-sakura-100 border border-forest-900 rounded-[2px] px-3 py-1.5 focus:outline-none cursor-pointer transition-colors"
             >
               {projects.map((p) => {
                 const pId = p._id || p.id;
@@ -330,7 +330,7 @@ export const KanbanBoardPage = () => {
               )}
             </select>
             <p className="text-xs text-peach-100/90 font-medium">
-              Drag cards between stages or use the task menu for real-time Socket sync
+              Drag cards between stages or update progress from any task card
             </p>
           </div>
         </div>
@@ -350,7 +350,7 @@ export const KanbanBoardPage = () => {
             aria-label="Filter tasks by priority"
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="text-xs font-bold bg-cream-50 border border-forest-900 rounded-xl py-2.5 px-3 text-forest-900 focus:outline-none focus:ring-2 focus:ring-sakura-200 shadow-xs cursor-pointer transition-colors"
+            className="text-xs font-bold bg-cream-50 border border-forest-900 rounded-[2px] py-2.5 px-3 text-forest-900 focus:outline-none focus:ring-2 focus:ring-sakura-200 cursor-pointer transition-colors"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -396,18 +396,18 @@ export const KanbanBoardPage = () => {
                   moveTask(taskId, column.key);
                 }
               }}
-              className={`border-2 rounded-3xl min-h-[540px] flex flex-col justify-between overflow-hidden shadow-soft ${column.laneClass}`}
+              className={`border-2 rounded-none min-h-[540px] flex flex-col justify-between overflow-hidden ${column.laneClass}`}
             >
               <div>
                 {/* Stage Header */}
-                <div className={`flex items-center justify-between px-4 py-3.5 border-b ${column.headerClass}`}>
+                <div className={`flex items-center justify-between px-4 py-3.5 border-b-2 ${column.headerClass}`}>
                   <div className="flex items-center gap-2">
-                    <span className={`w-2.5 h-2.5 rounded-full ${column.dotColor}`} />
+                    <span className={`w-2.5 h-2.5 rounded-none ${column.dotColor}`} />
                     <h3 className="font-display font-bold text-sm">
                       {column.title}
                     </h3>
                   </div>
-                  <span className={`text-[11px] font-mono font-bold tabular-nums px-2.5 py-0.5 rounded-full ${column.countClass}`}>
+                  <span className={`text-[11px] font-mono font-bold tabular-nums px-2 py-0.5 rounded-none ${column.countClass}`}>
                     {colTasks.length}
                   </span>
                 </div>
@@ -425,7 +425,7 @@ export const KanbanBoardPage = () => {
                   ))}
 
                   {colTasks.length === 0 && (
-                    <div className="py-12 border-2 border-dashed border-forest-900/20 rounded-2xl bg-cream-50/70 text-center flex flex-col items-center justify-center gap-1 text-forest-900/60">
+                    <div className="py-12 border-2 border-dashed border-forest-900/25 rounded-none bg-cream-50/75 text-center flex flex-col items-center justify-center gap-1 text-forest-900/60">
                       <span className="text-xs font-bold">
                         No tasks here
                       </span>
@@ -638,7 +638,7 @@ export const KanbanBoardPage = () => {
 
                 {attachments.length === 0 && !isLoadingAttachments && (
                   <p className="text-xs text-ink-400 py-1">
-                    No files attached yet (max 10MB via Cloudinary).
+                    No files attached yet (max 10MB).
                   </p>
                 )}
               </div>

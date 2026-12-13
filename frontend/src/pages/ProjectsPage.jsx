@@ -74,8 +74,8 @@ export const ProjectsPage = () => {
 
   return (
     <div className="space-y-6 text-left">
-      {/* Enchanted Canopy Header Banner */}
-      <div className="relative overflow-hidden bg-forest-emerald-grad pattern-seigaiha-dark text-cream rounded-3xl p-6 sm:p-8 border-2 border-forest-950 shadow-elevated flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      {/* Canopy Header Slab */}
+      <div className="relative overflow-hidden mat-forest-lacquer text-cream rounded-none p-6 sm:p-8 border-2 border-forest-950 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl md:text-4xl font-display font-bold text-cream tracking-tight">
             Projects{' '}
@@ -84,7 +84,7 @@ export const ProjectsPage = () => {
             </span>
           </h1>
           <p className="text-sm text-peach-100/90 mt-1.5 font-medium">
-            Manage workspace initiatives, active Kanban pipelines, and delivery targets.
+            Manage studio initiatives, Kanban pipelines, and delivery milestones.
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export const ProjectsPage = () => {
       </div>
 
       {/* Control Bar: Filter Tabs & Search */}
-      <div className="p-3 bg-cream-50/90 border border-cream-300 rounded-2xl shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-3 bg-cream-50 border-[1.5px] border-forest-900 rounded-none flex flex-col md:flex-row md:items-center justify-between gap-4">
         <Tabs
           activeTab={activeTab}
           onChange={setActiveTab}
@@ -206,7 +206,7 @@ export const ProjectsPage = () => {
                     type="button"
                     onClick={() => setColor(opt.color)}
                     aria-label={opt.label}
-                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-[transform,opacity] ${
+                    className={`w-8 h-8 rounded-none border-[1.5px] border-forest-900 flex items-center justify-center transition-[transform,opacity] ${
                       isSelected ? 'ring-2 ring-offset-2 ring-forest-900 scale-105' : 'opacity-85 hover:opacity-100'
                     }`}
                     style={{ backgroundColor: opt.color }}

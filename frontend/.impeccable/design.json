@@ -1,65 +1,68 @@
 {
-  "name": "TeamFlow Lush Forest & Cherry Blossom",
-  "version": "3.0.0",
+  "name": "TeamFlow Botanical Brutalism",
+  "version": "4.0.0",
   "theme": "light",
-  "direction": "Lush Forest Canopy & Cherry Blossom Garden SaaS Sanctuary",
+  "direction": "Architectural Brutalism × Botanical Maximalism (Lush Forest Canopy & Cherry Blossom)",
   "palette": {
     "ground": {
-      "cream": "#FAF8F1",
-      "ivory": "#F5F1E8",
-      "surface": "#FFFFFF",
-      "border": "#E3DFD3",
-      "borderHover": "#C9C4B5"
+      "cream": "#FAF3E7",
+      "ivory": "#F5EFE4",
+      "paper": "#FCF9F4",
+      "border": "#163D32"
     },
     "forest": {
-      "deepest": "#0F2B23",
+      "deepest": "#0B221B",
       "deep": "#163D32",
-      "hover": "#1C4E40",
+      "hover": "#1C4D3F",
       "emerald": "#236B50",
-      "deepMossInk": "#3E5233",
       "moss": "#748C65",
       "sage": "#A8BFA5",
-      "mint": "#E5F0E7",
-      "mintTint": "#F2F8F3"
+      "mint": "#DCEAD9"
     },
     "sakura": {
       "pink": "#F2B8C6",
       "blush": "#F9E5E9",
       "dustyRose": "#D98FA5",
-      "pale": "#FFF4F6",
-      "deepBlossomInk": "#7A3047"
+      "mulberryInk": "#6B213B"
+    },
+    "peach": {
+      "plaster": "#EFC3A4",
+      "warm": "#F8DEC9"
     },
     "ink": {
       "charcoal": "#252B29",
-      "secondary": "#4A5550",
-      "muted": "#5B6762",
-      "subtle": "#7D8883"
-    },
-    "semantic": {
-      "amberBg": "#FCF6E8",
-      "amberInk": "#7D4B0E",
-      "crimsonBg": "#FDEEEF",
-      "crimsonInk": "#7C1F20"
+      "secondary": "#3D4542",
+      "muted": "#5E6864"
     }
   },
   "typography": {
-    "display": "Shippori Mincho",
-    "sans": "Manrope",
+    "display": "Playfair Display",
+    "editorial": "Instrument Serif",
+    "sans": "Plus Jakarta Sans",
     "mono": "JetBrains Mono",
     "hosting": "self-hosted woff2 under /assets/fonts/"
   },
   "layout": {
-    "shell": "Deep Forest Canopy Sidebar (#163D32) + Warm Cream Canvas (#FAF8F1)",
+    "shell": "Matte Forest Lacquer Sidebar (#163D32) + Warm Washi Cream Canvas (#FAF3E7)",
     "radius": {
-      "card": "1rem",
-      "control": "0.75rem",
-      "pill": "9999px"
+      "monolith": "0px",
+      "control": "2px",
+      "arch": "9999px 9999px 0 0",
+      "leaf": "0 42px 0 42px"
     },
     "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
   },
   "motifs": {
     "module": "src/components/common/BotanicalMotifs.jsx",
-    "exports": ["BrandMark", "SakuraCrest", "BotanicalDivider", "CherryBranchCorner"],
-    "scope": "Landing, Auth Sanctuary, Onboarding, and Empty States only"
+    "exports": [
+      "BrandMark",
+      "SakuraCrest",
+      "BotanicalDivider",
+      "BotanicalCanopyScene",
+      "CherryBranchCorner",
+      "CanopySealStamp",
+      "KaresansuiWaveStrip"
+    ],
+    "scope": "Landing, Auth Sanctuary, Onboarding, Dashboard & Empty States"
   }
 }

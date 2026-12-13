@@ -47,34 +47,32 @@ export const Drawer = ({
       <div className="fixed inset-y-0 right-0 flex pl-8 max-w-full">
         <div
           className={cn(
-            'w-screen bg-cream bg-washi-grain flex flex-col border-l-2 border-forest-900 shadow-modal',
+            'w-screen mat-washi flex flex-col border-l-2 border-forest-900 shadow-modal',
             resolvedWidth
           )}
           role="dialog"
           aria-modal="true"
         >
-          {/* Decorative Gradient Edge */}
+          {/* Decorative Accent Edge */}
           <div className="h-1.5 w-full bg-gradient-to-r from-forest-900 via-sakura-200 to-peach-200" />
 
           {/* Header */}
-          <div className="px-6 py-4 bg-peach-cream-grad/75 border-b border-cream-300 flex items-start justify-between gap-4">
+          <div className="px-6 py-4 mat-peach-plaster border-b border-forest-900/20 flex items-start justify-between gap-4">
             <div className="text-left min-w-0">
               {title && (
-                <h3 className="text-xl font-display font-bold text-forest-900 truncate">
+                <h3 className="text-2xl font-display font-bold text-forest-900 truncate">
                   {title}
                 </h3>
               )}
               {resolvedSubtitle && (
-                <p className="text-xs font-mono font-semibold text-sakura-700 mt-0.5">
-                  {resolvedSubtitle}
-                </p>
+                <p className="text-xs font-mono font-bold text-sakura-700 uppercase mt-0.5">{resolvedSubtitle}</p>
               )}
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="text-forest-900 hover:bg-sakura-200/70 border border-forest-900/15 rounded-xl p-1.5 transition-colors focus-visible:outline-none shrink-0"
+              className="text-forest-900 hover:bg-sakura-200 border border-forest-900/25 rounded-[2px] p-1.5 transition-colors focus-visible:outline-none shrink-0"
               aria-label="Close drawer"
             >
               <X className="w-4 h-4 stroke-[2]" aria-hidden="true" />
