@@ -19,7 +19,7 @@ export const ConfirmDialog = ({
       <div className="flex flex-col items-start text-left space-y-5">
         <div className="flex items-center gap-3.5">
           <div
-            className={`w-12 h-12 border-2 border-ink shadow-brutal-xs flex items-center justify-center shrink-0 ${
+            className={`w-12 h-12 border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 flex items-center justify-center shrink-0 ${
               variant === 'danger'
                 ? 'bg-crimson-500 text-white'
                 : 'bg-ochre-400 text-ink'

@@ -11,11 +11,11 @@ export const Avatar = ({
   const [imgError, setImgError] = useState(false);
 
   const sizes = {
-    xs: 'w-6 h-6 text-[10px]',
-    sm: 'w-7 h-7 text-[10px]',
-    md: 'w-9 h-9 text-xs',
-    lg: 'w-11 h-11 text-sm',
-    xl: 'w-16 h-16 text-lg font-extrabold',
+    xs: 'w-6 h-6 text-[10px] rounded-lg',
+    sm: 'w-8 h-8 text-[10px] rounded-xl',
+    md: 'w-9 h-9 text-xs rounded-xl',
+    lg: 'w-11 h-11 text-sm rounded-xl',
+    xl: 'w-16 h-16 text-lg font-extrabold rounded-2xl',
   };
 
   const getInitials = (str) => {
@@ -35,14 +35,14 @@ export const Avatar = ({
           alt={name}
           onError={() => setImgError(true)}
           className={cn(
-            'object-cover border-2 border-ink bg-paper-100',
+            'object-cover border-2 border-ink bg-paper-100 shadow-clay-xs',
             sizes[size] || sizes.md
           )}
         />
       ) : (
         <div
           className={cn(
-            'bg-ochre-400 text-ink font-mono font-bold flex items-center justify-center border-2 border-ink',
+            'bg-ochre-400 text-ink font-mono font-bold flex items-center justify-center border-2 border-ink shadow-clay-xs',
             sizes[size] || sizes.md
           )}
         >
@@ -53,7 +53,7 @@ export const Avatar = ({
       {status && (
         <span
           className={cn(
-            'absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 border border-ink',
+            'absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-sm border-2 border-ink',
             status === 'online' && 'bg-forest-500',
             status === 'busy' && 'bg-signal',
             status === 'offline' && 'bg-paper-300'
@@ -74,9 +74,9 @@ export const AvatarGroup = ({
   const remainingCount = users.length - max;
 
   return (
-    <div className={cn('flex items-center -space-x-1.5 overflow-hidden', className)}>
+    <div className={cn('flex items-center -space-x-2 overflow-hidden p-0.5', className)}>
       {visibleUsers.map((user, idx) => (
-        <div key={user.id || user._id || idx} className="relative bg-white">
+        <div key={user.id || user._id || idx} className="relative">
           <Avatar
             src={user.avatar || user.avatarUrl}
             name={user.name}
@@ -87,8 +87,8 @@ export const AvatarGroup = ({
       {remainingCount > 0 && (
         <div
           className={cn(
-            'bg-ink text-white font-mono font-bold flex items-center justify-center border-2 border-ink text-[10px] tabular-nums',
-            size === 'xs' ? 'w-6 h-6' : size === 'sm' ? 'w-7 h-7' : 'w-9 h-9'
+            'bg-ink text-white font-mono font-bold flex items-center justify-center border-2 border-ink rounded-lg text-[10px] tabular-nums shadow-clay-xs',
+            size === 'xs' ? 'w-6 h-6' : size === 'sm' ? 'w-8 h-8' : 'w-9 h-9'
           )}
         >
           +{remainingCount}

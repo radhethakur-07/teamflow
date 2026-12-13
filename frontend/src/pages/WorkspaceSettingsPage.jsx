@@ -55,7 +55,7 @@ export const WorkspaceSettingsPage = () => {
       <form onSubmit={handleSaveSettings} className="space-y-6">
         {/* General Settings */}
         <Card padding="none" elevation="md">
-          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink flex items-center justify-between">
+          <div className="px-5 py-3.5 bg-ochre-100 border-b-2 border-ink flex items-center justify-between">
             <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
               Workspace Specification
             </h3>
@@ -104,7 +104,7 @@ export const WorkspaceSettingsPage = () => {
 
         {/* Subscription & Tier */}
         <Card padding="none" elevation="md">
-          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink flex items-center justify-between">
+          <div className="px-5 py-3.5 bg-forest-100 border-b-2 border-ink flex items-center justify-between">
             <div className="flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-ink stroke-[2.5]" />
               <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">

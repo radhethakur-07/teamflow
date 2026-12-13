@@ -303,7 +303,7 @@ export const ChatPage = () => {
       : null;
 
   return (
-    <div className="flex h-[calc(100vh-7rem)] max-w-7xl mx-auto border-2 border-ink bg-white shadow-brutal-lg overflow-hidden text-left relative">
+    <div className="flex h-[calc(100vh-7rem)] max-w-7xl mx-auto border-2 border-ink rounded-3xl bg-white shadow-clay-xl overflow-hidden text-left relative">
       {/* LEFT SIDEBAR: Channels & Direct Messages */}
       <div
         className={`w-72 sm:w-80 border-r-2 border-ink bg-paper-100 flex flex-col shrink-0 transition-transform duration-150 absolute md:static inset-y-0 left-0 z-30 ${
@@ -311,7 +311,7 @@ export const ChatPage = () => {
         }`}
       >
         {/* Sidebar Header */}
-        <div className="p-3.5 border-b-2 border-ink bg-white flex items-center justify-between">
+        <div className="p-3.5 border-b-2 border-ink bg-ochre-100 flex items-center justify-between">
           <div>
             <h2 className="text-sm font-display uppercase text-ink tracking-tight">
               Team Comms
@@ -319,12 +319,12 @@ export const ChatPage = () => {
             <p className="text-[10px] font-mono font-bold mt-0.5">
               {isConnected ? (
                 <span className="flex items-center gap-1.5 text-forest-700">
-                  <span className="w-2 h-2 bg-forest-500 border border-ink inline-block" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-forest-500 border border-ink inline-block" />
                   SOCKET ONLINE
                 </span>
               ) : (
                 <span className="flex items-center gap-1.5 text-ink-500">
-                  <span className="w-2 h-2 bg-ochre-400 border border-ink inline-block" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-ochre-400 border border-ink inline-block" />
                   RECONNECTING...
                 </span>
               )}
@@ -333,7 +333,7 @@ export const ChatPage = () => {
           <button
             type="button"
             onClick={() => setIsMobileSidebarOpen(false)}
-            className="md:hidden p-1 border-2 border-ink bg-white text-ink"
+            className="md:hidden p-1.5 border-2 border-ink rounded-xl bg-white text-ink shadow-clay-xs"
           >
             <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
           </button>
@@ -342,13 +342,13 @@ export const ChatPage = () => {
         {/* Member Search */}
         <div className="p-2.5 border-b-2 border-ink bg-paper-50">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-ink absolute left-2.5 top-2.5 stroke-[2.5]" />
+            <Search className="w-3.5 h-3.5 text-ink absolute left-3 top-2.5 stroke-[2.5]" />
             <input
               type="text"
               placeholder="Filter members..."
               value={searchMemberQuery}
               onChange={(e) => setSearchMemberQuery(e.target.value)}
-              className="w-full bg-white border-2 border-ink pl-8 pr-2.5 py-1.5 text-xs font-medium text-ink placeholder:text-ink-400 focus:outline-none"
+              className="w-full bg-white border-2 border-ink rounded-xl shadow-clay-well pl-8 pr-2.5 py-1.5 text-xs font-medium text-ink placeholder:text-ink-400 focus:outline-none"
             />
           </div>
         </div>
@@ -360,7 +360,7 @@ export const ChatPage = () => {
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink-600 px-1 block mb-1.5">
               Channels
             </span>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -372,10 +372,10 @@ export const ChatPage = () => {
                   });
                   setIsMobileSidebarOpen(false);
                 }}
-                className={`w-full flex items-center justify-between px-2.5 py-2 text-xs font-heading font-bold uppercase border-2 transition-colors ${
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-xs font-heading font-bold uppercase border-2 transition-all ${
                   activeChat.mode === 'channel' && activeChat.id === 'general'
-                    ? 'bg-signal text-ink border-ink shadow-brutal-xs'
-                    : 'bg-white text-ink border-transparent hover:border-ink'
+                    ? 'bg-signal text-ink border-ink shadow-clay-signal'
+                    : 'bg-white text-ink border-transparent hover:border-ink hover:shadow-clay-xs'
                 }`}
               >
                 <div className="flex items-center gap-2 truncate">
@@ -383,7 +383,7 @@ export const ChatPage = () => {
                   <span className="truncate">general</span>
                 </div>
                 {unreadCounts?.channelCounts?.general > 0 && (
-                  <span className="px-1.5 py-0.5 bg-ink text-white text-[10px] font-mono font-bold">
+                  <span className="px-1.5 py-0.5 rounded-lg bg-ink text-white text-[10px] font-mono font-bold">
                     {unreadCounts.channelCounts.general}
                   </span>
                 )}
@@ -407,21 +407,21 @@ export const ChatPage = () => {
                       });
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-2.5 py-2 text-xs font-bold border-2 transition-colors ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-xs font-bold border-2 transition-all ${
                       isActive
-                        ? 'bg-signal text-ink border-ink shadow-brutal-xs'
-                        : 'bg-white text-ink border-transparent hover:border-ink'
+                        ? 'bg-signal text-ink border-ink shadow-clay-signal'
+                        : 'bg-white text-ink border-transparent hover:border-ink hover:shadow-clay-xs'
                     }`}
                   >
                     <div className="flex items-center gap-2 truncate">
                       <FolderKanban
                         className="w-3.5 h-3.5 shrink-0 stroke-[2.5]"
-                        style={{ color: p.color || '#FF4D00' }}
+                        style={{ color: p.color || '#FF521B' }}
                       />
                       <span className="truncate">{p.name}</span>
                     </div>
                     {unread > 0 && (
-                      <span className="px-1.5 py-0.5 bg-ink text-white text-[10px] font-mono font-bold">
+                      <span className="px-1.5 py-0.5 rounded-lg bg-ink text-white text-[10px] font-mono font-bold">
                         {unread}
                       </span>
                     )}
@@ -436,7 +436,7 @@ export const ChatPage = () => {
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-ink-600 px-1 block mb-1.5">
               Direct ({filteredMembers.length})
             </span>
-            <div className="space-y-1">
+            <div className="space-y-1.5">
               {filteredMembers.map((m) => {
                 const mUserId = (m.user?._id || m.user?.id || m._id).toString();
                 const mName = m.name || m.user?.name || 'Member';
@@ -459,10 +459,10 @@ export const ChatPage = () => {
                       });
                       setIsMobileSidebarOpen(false);
                     }}
-                    className={`w-full flex items-center justify-between px-2.5 py-2 text-xs border-2 transition-colors ${
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-2xl text-xs border-2 transition-all ${
                       isActive
-                        ? 'bg-ochre-400 text-ink border-ink shadow-brutal-xs font-bold'
-                        : 'bg-white text-ink border-transparent hover:border-ink'
+                        ? 'bg-ochre-400 text-ink border-ink shadow-clay-sm font-bold'
+                        : 'bg-white text-ink border-transparent hover:border-ink hover:shadow-clay-xs'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
@@ -480,7 +480,7 @@ export const ChatPage = () => {
                       </div>
                     </div>
                     {unread > 0 && (
-                      <span className="px-1.5 py-0.5 bg-signal border border-ink text-ink text-[10px] font-mono font-bold shrink-0">
+                      <span className="px-1.5 py-0.5 rounded-lg bg-signal border border-ink text-ink text-[10px] font-mono font-bold shrink-0">
                         {unread}
                       </span>
                     )}
@@ -500,7 +500,7 @@ export const ChatPage = () => {
             <button
               type="button"
               onClick={() => setIsMobileSidebarOpen(true)}
-              className="md:hidden p-1.5 border-2 border-ink bg-paper-100 text-ink"
+              className="md:hidden p-1.5 border-2 border-ink rounded-xl bg-ochre-100 text-ink shadow-clay-xs"
             >
               <Users className="w-4 h-4 stroke-[2.5]" />
             </button>
@@ -524,7 +524,7 @@ export const ChatPage = () => {
               </div>
             ) : (
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-signal border-2 border-ink flex items-center justify-center text-ink">
+                <div className="w-9 h-9 bg-signal border-2 border-ink rounded-xl shadow-clay-xs flex items-center justify-center text-ink">
                   <Hash className="w-4 h-4 stroke-[2.5]" />
                 </div>
                 <div>
@@ -604,10 +604,10 @@ export const ChatPage = () => {
                     )}
 
                     <div
-                      className={`px-4 py-2.5 border-2 border-ink shadow-brutal-xs text-xs sm:text-sm font-medium leading-relaxed text-left ${
+                      className={`px-4 py-2.5 border-2 border-ink shadow-clay-sm text-xs sm:text-sm font-medium leading-relaxed text-left ${
                         isMine
-                          ? 'bg-ink text-white'
-                          : 'bg-white text-ink'
+                          ? 'bg-ochre-400 text-ink rounded-2xl rounded-br-sm'
+                          : 'bg-white text-ink rounded-2xl rounded-bl-sm'
                       } ${msg.isOptimistic ? 'opacity-70' : ''}`}
                     >
                       <p className="whitespace-pre-wrap break-words">{msg.content}</p>
@@ -660,7 +660,7 @@ export const ChatPage = () => {
             placeholder={`Write to #${activeChat.name}...`}
             value={inputText}
             onChange={handleInputChange}
-            className="flex-1 bg-paper-50 border-2 border-ink px-4 py-2.5 text-xs sm:text-sm font-medium text-ink placeholder:text-ink-400 focus:outline-none focus:bg-white focus:shadow-brutal-xs"
+            className="flex-1 bg-paper-50 border-2 border-ink rounded-2xl shadow-clay-well px-4 py-2.5 text-xs sm:text-sm font-medium text-ink placeholder:text-ink-400 focus:outline-none focus:bg-white focus:shadow-clay-xs transition-all"
           />
 
           <Button

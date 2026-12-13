@@ -27,40 +27,46 @@ export const StatWidget = ({
   const isNegative = trend === 'down' || (typeof trend === 'string' && trend.startsWith('-'));
 
   const iconVariants = {
-    signal: 'bg-signal text-ink',
-    terracotta: 'bg-signal text-ink',
-    forest: 'bg-forest-500 text-white',
-    sage: 'bg-forest-500 text-white',
-    ochre: 'bg-ochre-400 text-ink',
-    mustard: 'bg-ochre-400 text-ink',
-    cobalt: 'bg-cobalt-500 text-white',
-    lavender: 'bg-cobalt-500 text-white',
-    crimson: 'bg-crimson-500 text-white',
-    ink: 'bg-ink text-white',
-    charcoal: 'bg-ink text-white',
+    signal: { icon: 'bg-signal text-ink', shell: 'bg-peach-100' },
+    terracotta: { icon: 'bg-signal text-ink', shell: 'bg-peach-100' },
+    forest: { icon: 'bg-forest-500 text-white', shell: 'bg-forest-100' },
+    sage: { icon: 'bg-forest-500 text-white', shell: 'bg-forest-100' },
+    ochre: { icon: 'bg-ochre-400 text-ink', shell: 'bg-ochre-100' },
+    mustard: { icon: 'bg-ochre-400 text-ink', shell: 'bg-ochre-100' },
+    cobalt: { icon: 'bg-cobalt-500 text-white', shell: 'bg-cobalt-100' },
+    lavender: { icon: 'bg-cobalt-500 text-white', shell: 'bg-cobalt-100' },
+    crimson: { icon: 'bg-crimson-500 text-white', shell: 'bg-crimson-50' },
+    ink: { icon: 'bg-ink text-white', shell: 'bg-paper-100' },
+    charcoal: { icon: 'bg-ink text-white', shell: 'bg-paper-100' },
   };
 
+  const palette = iconVariants[activeVariant] || iconVariants.signal;
+
   return (
-    <Card padding="none" elevation="sm" className="flex flex-col justify-between overflow-hidden">
+    <Card
+      padding="none"
+      elevation="sm"
+      className={cn('flex flex-col justify-between overflow-hidden p-4 space-y-3', palette.shell)}
+    >
       {/* Top Label Strip */}
-      <div className="flex items-center justify-between px-4 py-2.5 border-b-2 border-ink bg-paper-100">
+      <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-ink truncate">
           {title}
         </span>
         {Icon && (
           <div
             className={cn(
-              'w-7 h-7 border-2 border-ink flex items-center justify-center shrink-0',
-              iconVariants[activeVariant] || iconVariants.signal
+              'w-9 h-9 border-2 border-ink rounded-xl shadow-clay-xs -rotate-3 flex items-center justify-center shrink-0',
+              palette.icon
             )}
           >
-            <Icon className="w-3.5 h-3.5 stroke-[2.5]" />
+            <Icon className="w-4 h-4 stroke-[2.5]" />
           </div>
         )}
       </div>
 
-      {/* Center Value Display */}
-      <div className="px-4 py-4 flex items-baseline justify-between gap-2 bg-white">
+      {/* Center Value Window */}
+      <div className="px-3.5 py-3 flex items-baseline justify-between gap-2 bg-white border-2 border-ink rounded-2xl shadow-clay-xs">
         <span className="text-3xl font-display text-ink tracking-tight tabular-nums leading-none">
           {displayValue}
         </span>
@@ -68,9 +74,9 @@ export const StatWidget = ({
         {trend && (
           <span
             className={cn(
-              'inline-flex items-center gap-0.5 text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 border border-ink',
+              'inline-flex items-center gap-0.5 text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-lg border border-ink',
               isPositive
-                ? 'bg-forest-50 text-forest-700'
+                ? 'bg-forest-100 text-forest-700'
                 : isNegative
                 ? 'bg-crimson-50 text-crimson-700'
                 : 'bg-paper-100 text-ink'
@@ -90,7 +96,7 @@ export const StatWidget = ({
 
       {/* Bottom Footnote */}
       {activeLabel && (
-        <div className="px-4 py-2 border-t-2 border-ink bg-paper-50 text-[11px] font-mono font-medium text-ink-600 truncate">
+        <div className="text-[11px] font-mono font-bold text-ink-600 truncate px-0.5">
           {activeLabel}
         </div>
       )}

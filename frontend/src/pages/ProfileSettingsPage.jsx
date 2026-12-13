@@ -123,7 +123,7 @@ export const ProfileSettingsPage = () => {
       <form onSubmit={handleSaveProfile} className="space-y-6">
         {/* Avatar Section */}
         <Card padding="none" elevation="md">
-          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink">
+          <div className="px-5 py-3.5 bg-ochre-100 border-b-2 border-ink">
             <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
               Avatar & Visual Identity
             </h3>
@@ -147,7 +147,7 @@ export const ProfileSettingsPage = () => {
 
         {/* General Details */}
         <Card padding="none" elevation="md">
-          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink">
+          <div className="px-5 py-3.5 bg-cobalt-100 border-b-2 border-ink">
             <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
               Personal Record
             </h3>
@@ -190,8 +190,8 @@ export const ProfileSettingsPage = () => {
 
         {/* Notification Preferences */}
         <Card padding="none" elevation="md">
-          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink flex items-center gap-2">
-            <BellRing className="w-4 h-4 text-signal stroke-[2.5]" />
+          <div className="px-5 py-3.5 bg-forest-100 border-b-2 border-ink flex items-center gap-2">
+            <BellRing className="w-4 h-4 text-forest-700 stroke-[2.5]" />
             <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
               Notification Rules
             </h3>
@@ -252,7 +252,7 @@ export const ProfileSettingsPage = () => {
       {/* Security Credentials Section */}
       <form onSubmit={handleUpdatePassword}>
         <Card padding="none" elevation="md">
-          <div className="px-5 py-3 bg-paper-100 border-b-2 border-ink flex items-center gap-2">
+          <div className="px-5 py-3.5 bg-peach-100 border-b-2 border-ink flex items-center gap-2">
             <Lock className="w-4 h-4 text-ink stroke-[2.5]" />
             <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
               Password Rotation

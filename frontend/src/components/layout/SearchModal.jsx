@@ -51,9 +51,9 @@ export const SearchModal = ({ isOpen, onClose }) => {
         onClick={onClose}
       />
 
-      <div className="relative mx-auto max-w-xl bg-white border-2 border-ink shadow-brutal-xl overflow-hidden">
+      <div className="relative mx-auto max-w-xl bg-white border-2 border-ink rounded-3xl shadow-clay-xl overflow-hidden">
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b-2 border-ink bg-paper-100">
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b-2 border-ink bg-ochre-100">
           <Search className="w-5 h-5 text-ink stroke-[2.5]" />
           <input
             type="text"
@@ -66,7 +66,7 @@ export const SearchModal = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="text-[11px] font-mono font-bold px-2 py-1 bg-white border-2 border-ink text-ink hover:bg-signal shadow-brutal-xs"
+            className="text-[11px] font-mono font-bold px-2.5 py-1 bg-white border-2 border-ink rounded-xl text-ink hover:bg-signal shadow-clay-xs active:shadow-clay-pressed"
           >
             ESC
           </button>
@@ -86,12 +86,12 @@ export const SearchModal = ({ isOpen, onClose }) => {
                   <div
                     key={pId}
                     onClick={() => handleSelect(`/projects/${pId}`)}
-                    className="flex items-center justify-between px-3 py-2 border-2 border-transparent hover:border-ink hover:bg-ochre-100 cursor-pointer transition-colors group"
+                    className="flex items-center justify-between px-3 py-2 rounded-xl border-2 border-transparent hover:border-ink hover:bg-ochre-100 cursor-pointer transition-colors group"
                   >
                     <div className="flex items-center gap-2.5">
                       <span
-                        className="w-3 h-3 border border-ink"
-                        style={{ backgroundColor: p.color || '#FF4D00' }}
+                        className="w-3 h-3 rounded-sm border border-ink"
+                        style={{ backgroundColor: p.color || '#FF521B' }}
                       />
                       <span className="text-xs font-heading font-bold text-ink">
                         {p.name}
@@ -117,7 +117,7 @@ export const SearchModal = ({ isOpen, onClose }) => {
                   <div
                     key={tId}
                     onClick={() => handleSelect(projectId ? `/board?project=${projectId}` : '/board')}
-                    className="flex items-center justify-between px-3 py-2 border-2 border-transparent hover:border-ink hover:bg-paper-100 cursor-pointer transition-colors group"
+                    className="flex items-center justify-between px-3 py-2 rounded-xl border-2 border-transparent hover:border-ink hover:bg-forest-50 cursor-pointer transition-colors group"
                   >
                     <div className="flex items-center gap-2.5 truncate max-w-xs sm:max-w-sm">
                       <CheckSquare className="w-3.5 h-3.5 text-forest-500 shrink-0 stroke-[2.5]" />
@@ -125,7 +125,7 @@ export const SearchModal = ({ isOpen, onClose }) => {
                         {t.title}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono font-bold uppercase px-1.5 py-0.5 border border-ink bg-paper-100 text-ink shrink-0">
+                    <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-lg border border-ink bg-paper-100 text-ink shrink-0">
                       {t.priority}
                     </span>
                   </div>
@@ -150,7 +150,7 @@ export const SearchModal = ({ isOpen, onClose }) => {
                   <div
                     key={mId}
                     onClick={() => handleSelect('/members')}
-                    className="flex items-center justify-between px-3 py-2 border-2 border-transparent hover:border-ink hover:bg-paper-100 cursor-pointer transition-colors group"
+                    className="flex items-center justify-between px-3 py-2 rounded-xl border-2 border-transparent hover:border-ink hover:bg-cobalt-50 cursor-pointer transition-colors group"
                   >
                     <div className="flex items-center gap-2.5">
                       <Avatar src={mAvatar} name={mName} size="xs" />
@@ -172,7 +172,7 @@ export const SearchModal = ({ isOpen, onClose }) => {
           {filteredProjects.length === 0 &&
             filteredTasks.length === 0 &&
             filteredMembers.length === 0 && (
-              <div className="text-center py-8 text-ink-500 font-mono text-xs border-2 border-dashed border-ink p-4">
+              <div className="text-center py-8 text-ink-500 font-mono text-xs border-2 border-dashed border-ink rounded-2xl p-4">
                 No matching records for &quot;{query}&quot;.
               </div>
             )}

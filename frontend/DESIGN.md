@@ -1,28 +1,30 @@
 ---
-name: TeamFlow Brutalist Workspace
-description: Raw drafting paper and signal vermilion Neo-Brutalist Utilitarian design system for real-time engineering workspaces.
+name: TeamFlow Clay-Brutalist Maximalist Workspace
+description: Tactile matte ceramic claymorphism fused with color-blocked maximalism and espresso-ink brutalist framing for real-time engineering workspaces.
 colors:
-  paper-50: "#F4F1EA"
-  paper-100: "#E8E3D8"
-  paper-200: "#D8D1C2"
+  paper-50: "#F4EFE6"
+  paper-100: "#E7DFD1"
+  paper-200: "#D6CCB9"
   surface: "#FFFFFF"
-  ink: "#111111"
-  ink-600: "#494640"
-  ink-500: "#5E5A52"
-  signal: "#FF4D00"
-  signal-600: "#E04300"
-  forest-500: "#147D52"
-  forest-50: "#E7F5EE"
-  ochre-400: "#FFD029"
-  ochre-500: "#F5B700"
-  cobalt-500: "#0047AB"
+  ink: "#141210"
+  ink-600: "#4E4940"
+  ink-500: "#625C51"
+  signal: "#FF521B"
+  signal-600: "#E23E0A"
+  forest-500: "#16855A"
+  forest-100: "#C4ECD9"
+  ochre-400: "#FFD23F"
+  ochre-100: "#FFF1B8"
+  cobalt-500: "#1D5FD6"
+  cobalt-100: "#CFE2FF"
+  peach-100: "#FFE0D6"
   crimson-500: "#D92D20"
 typography:
   display:
     fontFamily: "Archivo Black, sans-serif"
-    fontSize: "3.75rem"
+    fontSize: "3.4rem"
     fontWeight: 400
-    lineHeight: 0.98
+    lineHeight: 1.03
     letterSpacing: "-0.025em"
   headline:
     fontFamily: "Archivo, sans-serif"
@@ -48,7 +50,10 @@ typography:
     lineHeight: 1.2
     letterSpacing: "0.05em"
 rounded:
-  none: "0px"
+  md: "8px"
+  lg: "12px"
+  xl: "16px"
+  "2xl": "24px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -59,55 +64,52 @@ components:
   button-primary:
     backgroundColor: "{colors.signal}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "10px 16px"
-  button-secondary:
-    backgroundColor: "{colors.surface}"
+    rounded: "{rounded.lg}"
+    padding: "10px 18px"
+  button-ochre:
+    backgroundColor: "{colors.ochre-400}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
-    padding: "10px 16px"
+    rounded: "{rounded.lg}"
+    padding: "10px 18px"
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.2xl}"
     padding: "20px"
 ---
 
-# Design System: TeamFlow Brutalist Workspace
+# Design System: TeamFlow Clay-Brutalist Maximalism
 
 ## Overview
 
-**Creative North Star: "The Structural Drafting Ledger"**
+**Creative North Star: "Sculpted Matte Ceramic & Ink"**
 
-TeamFlow rejects decorative corporate softness, dark neon chrome, frosted glass overlays, and rounded pill clutter in favor of honest Neo-Brutalist mechanical clarity. Unbleached drafting paper (`#F4F1EA`) anchors the workspace, crisp white ledger cards (`#FFFFFF`) hold high-density operational views, and unbroken `2px` jet-black ink strokes (`#111111`) separate every panel, form, table cell, and Kanban lane.
+TeamFlow blends Brutalist clarity (`2px` `#141210` ink framing, solid offset drop shadows, crisp `Archivo Black` + `Martian Mono` type) with **Claymorphism** (sculpted `rounded-xl`/`2xl`/`3xl` squircle corners, top specular highlights, bottom tactile bevel lips, sunken ceramic input wells) and **Maximalism** (rich color-blocked matte fills in Ochre `#FFD23F`, Mint `#C4ECD9`, Sky `#CFE2FF`, and Peach `#FFE0D6`, overlapping rotated stamps, and interactive showcase modules).
 
 **Key Characteristics:**
-- Zero corner rounding (`0px` globally across all Tailwind radius tokens, buttons, cards, badges, avatars, inputs, scrollbars, and progress meters).
-- Mechanical depth conveyed exclusively through solid `0px`-blur offset shadows (`box-shadow: 2px..8px #111111`) that physically depress when pressed.
-- Deliberate color restraint: Signal Vermilion (`#FF4D00` paired with high-contrast black ink `5.67:1`) directs primary action, backed strictly by Forest (`#147D52`), Ochre (`#FFD029`), Cobalt (`#0047AB`), and Crimson (`#D92D20`) — zero purples or gradients.
+- Tactile squircle geometry (`rounded-lg` tags, `rounded-xl` buttons/inputs/avatars, `rounded-2xl` cards/chat bubbles, `rounded-3xl` hero panels/modals/drawers) replacing flat rigid `0px` boxiness while avoiding unfocused `rounded-full` pill clutter.
+- Layered Clay-Brutalist shadows (`shadow-clay-xs` through `shadow-clay-xl`, plus recessed `shadow-clay-well` and depressed `shadow-clay-pressed`): each surface combines a solid `#141210` outer offset drop shadow with inner top white specular rim and bottom shaded clay bevel.
+- Color-blocked maximalist hierarchy paired strictly with `#141210` high-contrast ink typography — zero neon glows, zero purple/violet gradients, and zero backdrop blur chrome.
 
 ## Colors
 
-High-contrast daytime drafting paper paired with jet ink and strict industrial signal accents.
+Warm putty paper (`#F4EFE6`) and sunken ceramic trays (`#E7DFD1`) anchor colorful matte clay modules framed in espresso ink (`#141210`).
 
-### Primary
-- **Signal Vermilion** (`#FF4D00` / hover `#E04300`): Primary action buttons, active sidebar tab highlights, active step indicators, urgent warning beacons, and focus outlines. Text over `#FF4D00` is `#111111` ink for `>= 4.5:1` contrast compliance.
+### Primary & Action
+- **Signal Vermilion** (`#FF521B` / hover `#E23E0A`): Primary action CTAs, active sidebar destinations, focus highlights, urgent stage accents. Paired with `#141210` ink for sharp legibility.
+- **Butter-Amber Ochre** (`#FFD23F` / tint `#FFF1B8`): Hero display highlights, active tab clay buttons, outgoing chat bubbles, showcase stamps, calendar milestones, and secondary highlights.
 
-### Secondary & Semantic Signals
-- **Forest Signal** (`#147D52` / tint `#E7F5EE`): Completed project/task states, live Socket.IO connected markers, and progress fill bars.
-- **Drafting Ochre** (`#FFD029` / `#F5B700`): Calendar milestone stamps, in-progress states, fallback avatar initials tiles, and high-priority badges.
-- **Blueprint Cobalt** (`#0047AB`): In-review Kanban stage header and infrastructure telemetry accents.
-- **Crimson Alert** (`#D92D20` / tint `#FEECEB`): Destructive confirmations, overdue indicators, and validation errors.
+### Ceramic Tints & Semantic Fills
+- **Matte Peach** (`#FFE0D6`): Stat cards, landing showcase tiles, notification unread highlights.
+- **Botanical Mint** (`#C4ECD9` / `#16855A`): Completed states, Socket.IO online status, progress fills, healthy infrastructure telemetry.
+- **Editorial Sky Cobalt** (`#CFE2FF` / `#1D5FD6`): In-review workflow column headers, workload/roster ledgers, database telemetry cards.
+- **Crimson Alert** (`#FEECEB` / `#D92D20`): Destructive confirmation icons, overdue warnings, validation errors.
 
 ### Neutral
-- **Drafting Paper Canvas** (`#F4F1EA`): Primary viewport and authenticated workspace canvas.
-- **Concrete Well** (`#E8E3D8`): Sidebar surface, table headers, modal title bars, and inactive Kanban lanes.
-- **Pressed Cardstock** (`#D8D1C2`): Loading skeletons and subtle structural dividers.
-- **Ledger Surface** (`#FFFFFF`): Elevated cards, inputs, modals, drawers, and active rows.
-- **Jet Ink** (`#111111`): All primary headings, body ink, borders (`2px`), and hard offset shadows.
-
-### Named Rules
-**The Zero-Purple & Zero-Gradient Rule.** Never introduce purple, violet, neon glow, radial gradients, or linear-gradient surface washes anywhere in TeamFlow. Color enters strictly as flat ink planes bounded by `#111111` strokes.
+- **Putty Paper Canvas** (`#F4EFE6`): Primary viewport ground.
+- **Sunken Ceramic Tray** (`#E7DFD1`): Sidebar body, Kanban lanes, input wells, chat directory.
+- **Matte White Ceramic** (`#FFFFFF`): Primary form cards, stat windows, incoming chat bubbles, elevated tables.
+- **Espresso Ink** (`#141210` / `#4E4940` / `#625C51`): All headings, borders (`2px`), solid offset shadows, and accessible secondary/muted labels.
 
 ## Typography
 
@@ -115,59 +117,30 @@ High-contrast daytime drafting paper paired with jet ink and strict industrial s
 **Body & UI Font:** `Archivo` (weights `400..800`, fallback `system-ui, sans-serif`)
 **Data & Mono Font:** `Martian Mono` (weights `400..700`, fallback `monospace`)
 
-**Character:** Monumental flat-terminal Swiss neo-grotesque headlines anchored against `Martian Mono` tabular telemetry for counts, dates, IDs, OTP codes, and status logs.
-
 ### Hierarchy
-- **Display** (`400`, `2.25rem–3.75rem`, `line-height: 0.98`): Hero headlines, KPI values, and primary welcome banners.
-- **Headline** (`800`, `1.25rem–1.875rem`, `line-height: 1.15`): Page headings and section headers (`letter-spacing: -0.025em`, uppercase).
-- **Title** (`700–800`, `0.875rem–1rem`): Card titles, modal titles, and column headings.
-- **Body** (`500`, `0.875rem`, `line-height: 1.5`): Descriptions, comments, and chat messages.
-- **Label / Telemetry** (`700`, `0.625rem–0.75rem`, uppercase, `Martian Mono`): Form field labels, table column headers, status stamps (`micro` `10px`), timestamps, and numeric counts (`tabular-nums`).
+- **Display** (`400`, `2.25rem–3.4rem`, `line-height: 1.03`): Hero headlines and KPI values.
+- **Headline** (`800`, `1.25rem–1.875rem`, `line-height: 1.15`): Page headings and card titles.
+- **Body** (`500`, `0.875rem`, `line-height: 1.5`): Descriptions, comments, and chat bubbles.
+- **Label / Telemetry** (`700`, `0.625rem–0.75rem`, uppercase, `Martian Mono`): Form field labels, stamps (`micro` `10px`), timestamps, and `tabular-nums` counters.
 
-## Layout
+## Elevation & Clay Depth
 
-Sticky collapsed-capable left sidebar (`w-64` expanded / `w-16` collapsed) framed by `border-r-2 border-ink`, sticky top header (`border-b-2 border-ink`), and `max-w-7xl` responsive workspace container (`p-4 md:p-8`). Dense ledger tables and two-column panels divide rows cleanly with `divide-y-2 divide-ink` rather than nested floating cards.
-
-## Elevation & Depth
-
-Brutalist surfaces sit flat on `#F4F1EA` when passive (table rows, well blocks) and lift via solid zero-blur offset block shadows when interactive or portaled above the page.
-
-### Shadow Vocabulary
-- **`brutal-xs`** (`box-shadow: 2px 2px 0px 0px #111111`): Buttons, focused inputs, search bar, task cards, message bubbles.
-- **`brutal-sm`** (`box-shadow: 3px 3px 0px 0px #111111`): Stat widgets, project cards, confirm banners.
-- **`brutal-md`** (`box-shadow: 4px 4px 0px 0px #111111`): Kanban columns, ledger tables, dropdown panels, toasts.
-- **`brutal-lg`** (`box-shadow: 6px 6px 0px 0px #111111`): Modals, popovers, team chat shell.
-- **`brutal-xl`** (`box-shadow: 8px 8px 0px 0px #111111`): Hero showcase specimen, auth containers, command search modal.
-
-## Shapes
-
-Every `rounded-*` scale token in `tailwind.config.js` resolves to `0px`. Containers, avatars, checkboxes, toggle switches, progress bars, scrollbars, and rectangular status tags maintain sharp `90deg` corners bordered in `2px solid #111111`.
-
-## Components
-
-### Buttons
-- **Shape:** Sharp rectangle (`0px`), uppercase `Archivo` `700` typography, `2px solid #111111`.
-- **Primary:** `#FF4D00` background, `#111111` ink text, `2px 2px 0 #111111` shadow, lifts `1px` on hover and depresses flush on click.
-- **Secondary / Ink / Danger:** `#FFFFFF` / `#111111` / `#D92D20` solid fills preserving identical stroke and tactile displacement physics.
-
-### Stamped Tags (`Badge`)
-- **Style:** Sharp rectangular `0px` frame (`border-2 border-ink`), `Martian Mono` uppercase text. Strictly reserved for real status, priority, role tier, or unread counters—never empty decoration.
-
-### Cards & Overlays
-- **Cards:** Solid `#FFFFFF`, `border-2 border-ink`, header strips (`#E8E3D8`) separated by `border-b-2 border-ink`.
-- **Modals, Drawers & Search:** Portaled directly to `document.body` (`z-[9998]`–`z-[9999]`) over an opaque `#111111/75` scrim (zero backdrop blur).
-
-### Inputs & Controls
-- **Style:** `border-2 border-ink` on crisp `#FFFFFF` with `focus-visible:outline` in `#FF4D00`; error state shifts border to `#D92D20` with inline `ERR:` diagnostic text.
+- **`clay-xs`** (`2px 2px #141210` + inner bevel): Compact controls, avatar frames, badges, task cards, corner stamps.
+- **`clay-sm`** (`4px 4px #141210` + inner bevel): Primary buttons, stat widgets, project cards, chat bubbles.
+- **`clay-md`** (`5px 5px #141210` + inner bevel): Kanban columns, ledger cards, dropdowns, floating toasts.
+- **`clay-lg`** (`7px 7px #141210` + inner bevel): Full dashboards tables, team comms container, error screens.
+- **`clay-xl`** (`9px 9px #141210` + inner bevel): Modals, drawers, split auth poster cards, landing showcase.
+- **`clay-well`** (`inset 3px 3px rgba(20,18,16,0.12)` + inner highlight): Text inputs, search wells, progress tracks, tab trays.
+- **`clay-pressed`**: Active depressed state on click.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** separate adjacent rows and grid cells with shared `2px solid #111111` structural rules instead of nesting shadowed cards inside cards.
-- **Do** use `tabular-nums` in `Martian Mono` on all percentages, counters, latencies, and dates.
-- **Do** portal all floating modals, drawers, and command palettes directly to `document.body` over opaque scrims.
+- **Do** use colorful matte ceramic tints (`bg-ochre-100`, `bg-forest-100`, `bg-cobalt-100`, `bg-peach-100`) contrasted with white inset windows and `#141210` borders.
+- **Do** preserve `shadow-clay-well` sunken wells inside inputs, progress bars, and switcher trays so elevated clay cards pop against recessed controls.
+- **Do** portal all overlays (`Modal`, `Drawer`, `SearchModal`) directly to `document.body` (`z-[9998]`–`z-[10000]`).
 
 ### Don't:
-- **Don't** add `rounded-full` pill clutter, gradient backgrounds, frosted-glass `backdrop-blur`, neon glows, or purple accents.
-- **Don't** place small tracked uppercase eyebrow labels above `<h1>`/`<h2>` page headings.
-- **Don't** replace project fonts with generic defaults (`Inter`, `Plus Jakarta Sans`, `DM Sans`, `Space Grotesk`).
+- **Don't** introduce neon purple/violet gradients, radial/linear CSS background washes, `backdrop-blur` glassmorphism, or `rounded-full` button bloat.
+- **Don't** add small uppercase eyebrow labels above `<h1>`/`<h2>` headings.
+- **Don't** swap fonts away from `Archivo Black`, `Archivo`, and `Martian Mono`.

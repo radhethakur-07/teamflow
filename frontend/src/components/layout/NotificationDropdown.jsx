@@ -11,9 +11,9 @@ export const NotificationDropdown = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border-2 border-ink shadow-brutal-lg z-50 text-left">
+    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border-2 border-ink rounded-2xl shadow-clay-lg overflow-hidden z-50 text-left">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b-2 border-ink bg-paper-100">
+      <div className="flex items-center justify-between px-4 py-3 border-b-2 border-ink bg-ochre-100">
         <div className="flex items-center gap-2">
           <span className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
             Notifications
@@ -55,12 +55,12 @@ export const NotificationDropdown = ({ isOpen, onClose }) => {
               <div
                 key={notifId}
                 onClick={() => markNotificationRead(notifId)}
-                className={`p-3.5 transition-colors cursor-pointer hover:bg-paper-100 flex items-start gap-3 ${
-                  !n.read ? 'bg-signal-50' : 'bg-white'
+                className={`p-3.5 transition-colors cursor-pointer hover:bg-ochre-50 flex items-start gap-3 ${
+                  !n.read ? 'bg-peach-50' : 'bg-white'
                 }`}
               >
                 <div
-                  className={`w-2.5 h-2.5 mt-1 border border-ink flex-shrink-0 ${
+                  className={`w-2.5 h-2.5 mt-1 rounded-sm border border-ink flex-shrink-0 ${
                     !n.read ? 'bg-signal' : 'bg-paper-200'
                   }`}
                 />

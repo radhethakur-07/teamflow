@@ -44,17 +44,17 @@ export const Drawer = ({
         aria-hidden="true"
       />
 
-      <div className="fixed inset-y-0 right-0 flex pl-8 max-w-full">
+      <div className="fixed inset-y-0 right-0 flex pl-6 sm:pl-8 max-w-full">
         <div
           className={cn(
-            'w-screen bg-white flex flex-col border-l-2 border-ink shadow-[-6px_0px_0px_0px_#111111]',
+            'w-screen bg-paper-50 flex flex-col border-l-2 border-ink rounded-l-3xl overflow-hidden shadow-[-8px_0px_0px_0px_#141210]',
             resolvedWidth
           )}
           role="dialog"
           aria-modal="true"
         >
           {/* Header */}
-          <div className="px-6 py-4 bg-paper-100 border-b-2 border-ink flex items-start justify-between gap-4">
+          <div className="px-6 py-4 bg-ochre-100 border-b-2 border-ink flex items-start justify-between gap-4">
             <div className="text-left">
               {title && (
                 <h3 className="text-lg font-display uppercase tracking-tight text-ink">
@@ -69,7 +69,7 @@ export const Drawer = ({
             <button
               type="button"
               onClick={onClose}
-              className="bg-white border-2 border-ink text-ink hover:bg-signal p-1.5 shadow-brutal-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-none"
+              className="bg-white border-2 border-ink rounded-xl text-ink hover:bg-signal p-1.5 shadow-clay-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-clay-pressed focus-visible:outline-none transition-all"
               aria-label="Close drawer"
             >
               <X className="w-4 h-4 stroke-[2.5]" />
@@ -83,7 +83,7 @@ export const Drawer = ({
 
           {/* Footer */}
           {footer && (
-            <div className="p-4 border-t-2 border-ink bg-paper-100">
+            <div className="p-4 border-t-2 border-ink bg-white">
               {footer}
             </div>
           )}

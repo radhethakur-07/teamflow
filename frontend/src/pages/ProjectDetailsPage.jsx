@@ -130,8 +130,8 @@ export const ProjectDetailsPage = () => {
         ]}
       />
 
-      {/* Project Structural Header Card */}
-      <div className="bg-white border-2 border-ink shadow-brutal-md overflow-hidden">
+      {/* Project Tactile Header Card */}
+      <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
         {currentProject?.coverImage && (
           <div className="h-44 w-full bg-paper-100 border-b-2 border-ink overflow-hidden">
             <img
@@ -147,8 +147,8 @@ export const ProjectDetailsPage = () => {
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
                 <span
-                  className="w-5 h-5 border-2 border-ink flex-shrink-0"
-                  style={{ backgroundColor: currentProject?.color || '#FF4D00' }}
+                  className="w-5 h-5 rounded-md border-2 border-ink shadow-clay-xs flex-shrink-0"
+                  style={{ backgroundColor: currentProject?.color || '#FF521B' }}
                 />
                 <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
                   {currentProject?.name}
@@ -199,27 +199,27 @@ export const ProjectDetailsPage = () => {
             </div>
           </div>
 
-          {/* 4-Cell Structural Metrics Ledger */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 border-2 border-ink bg-paper-50 divide-y-2 sm:divide-y-0 sm:divide-x-2 divide-ink">
-            <div className="p-3.5 space-y-1">
+          {/* 4-Card Color-Blocked Ceramic Metrics */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="p-4 bg-forest-100 border-2 border-ink rounded-2xl shadow-clay-xs space-y-1">
               <p className="text-[10px] font-mono uppercase font-bold text-ink-600 tracking-wider">
                 Completion
               </p>
-              <p className="text-xl font-display text-ink tabular-nums">
+              <p className="text-2xl font-display text-ink tabular-nums">
                 {progressPercent}%
               </p>
             </div>
 
-            <div className="p-3.5 space-y-1">
+            <div className="p-4 bg-ochre-100 border-2 border-ink rounded-2xl shadow-clay-xs space-y-1">
               <p className="text-[10px] font-mono uppercase font-bold text-ink-600 tracking-wider">
                 Task Ratio
               </p>
-              <p className="text-xl font-display text-ink tabular-nums">
+              <p className="text-2xl font-display text-ink tabular-nums">
                 {currentProject?.completedCount || 0}/{currentProject?.taskCount || 0}
               </p>
             </div>
 
-            <div className="p-3.5 space-y-1">
+            <div className="p-4 bg-peach-100 border-2 border-ink rounded-2xl shadow-clay-xs space-y-1">
               <p className="text-[10px] font-mono uppercase font-bold text-ink-600 tracking-wider">
                 Target Due
               </p>
@@ -230,7 +230,7 @@ export const ProjectDetailsPage = () => {
               </p>
             </div>
 
-            <div className="p-3.5 space-y-1">
+            <div className="p-4 bg-cobalt-100 border-2 border-ink rounded-2xl shadow-clay-xs space-y-1">
               <p className="text-[10px] font-mono uppercase font-bold text-ink-600 tracking-wider">
                 Assignees
               </p>
@@ -260,12 +260,12 @@ export const ProjectDetailsPage = () => {
 
       {/* TAB 1: TASKS */}
       <TabPanel id="overview" activeTab={activeTab}>
-        <div className="bg-white border-2 border-ink shadow-brutal-md overflow-hidden">
+        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
           <div className="divide-y-2 divide-ink">
             {projectTasks.map((t) => (
               <div
                 key={t._id || t.id}
-                className="p-4 flex items-center justify-between gap-4 hover:bg-paper-50 transition-colors"
+                className="p-4 flex items-center justify-between gap-4 hover:bg-ochre-50/50 transition-colors"
               >
                 <div className="space-y-1 min-w-0">
                   <h4 className="text-sm font-heading font-bold text-ink truncate">
@@ -301,8 +301,8 @@ export const ProjectDetailsPage = () => {
 
       {/* TAB 2: AUDIT ACTIVITY HISTORY */}
       <TabPanel id="activities" activeTab={activeTab}>
-        <div className="bg-white border-2 border-ink shadow-brutal-md overflow-hidden">
-          <div className="px-5 py-3.5 border-b-2 border-ink bg-paper-100 flex items-center gap-2">
+        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
+          <div className="px-5 py-3.5 border-b-2 border-ink bg-ochre-100 flex items-center gap-2">
             <Activity className="w-4 h-4 text-signal stroke-[2.5]" />
             <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
               Project Audit Log
@@ -313,7 +313,7 @@ export const ProjectDetailsPage = () => {
             {activities.map((act) => (
               <div
                 key={act._id}
-                className="flex items-start gap-3 p-4 hover:bg-paper-50 text-xs"
+                className="flex items-start gap-3 p-4 hover:bg-ochre-50/50 text-xs"
               >
                 <Avatar
                   src={act.actorId?.avatarUrl}
@@ -326,7 +326,7 @@ export const ProjectDetailsPage = () => {
                       {act.actorId?.name || 'User'}
                     </strong>{' '}
                     executed{' '}
-                    <span className="font-mono bg-ochre-100 border border-ink px-1.5 py-0.5 text-ink font-bold">
+                    <span className="font-mono bg-ochre-100 border border-ink rounded-md px-1.5 py-0.5 text-ink font-bold">
                       {act.action}
                     </span>
                   </p>

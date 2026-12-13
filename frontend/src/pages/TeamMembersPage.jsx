@@ -174,10 +174,10 @@ export const TeamMembersPage = () => {
             />
           </div>
 
-          <div className="bg-white border-2 border-ink shadow-brutal-md overflow-hidden">
+          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-ink">
-                <thead className="bg-paper-100 border-b-2 border-ink uppercase font-mono font-bold text-[10px] tracking-wider text-ink">
+                <thead className="bg-ochre-100 border-b-2 border-ink uppercase font-mono font-bold text-[10px] tracking-wider text-ink">
                   <tr>
                     <th className="py-3.5 px-4 sm:px-6 border-r-2 border-ink">Member</th>
                     <th className="py-3.5 px-4 border-r-2 border-ink">Clearance Role</th>
@@ -194,7 +194,7 @@ export const TeamMembersPage = () => {
                     const isOwner = member.role === 'workspace_owner';
 
                     return (
-                      <tr key={memberId} className="hover:bg-paper-50 transition-colors">
+                      <tr key={memberId} className="hover:bg-ochre-50/40 transition-colors">
                         <td className="py-3.5 px-4 sm:px-6 border-r-2 border-ink">
                           <div className="flex items-center gap-3">
                             <Avatar
@@ -227,7 +227,7 @@ export const TeamMembersPage = () => {
 
                         <td className="py-3.5 px-4 hidden sm:table-cell border-r-2 border-ink">
                           <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-forest-700">
-                            <span className="w-2 h-2 bg-forest-500 border border-ink" />
+                            <span className="w-2.5 h-2.5 rounded-full bg-forest-500 border border-ink" />
                             {member.status || 'active'}
                           </span>
                         </td>
@@ -239,7 +239,7 @@ export const TeamMembersPage = () => {
                               trigger={
                                 <button
                                   type="button"
-                                  className="p-1.5 border border-ink bg-white text-ink hover:bg-ochre-400 transition-colors"
+                                  className="p-1.5 border-2 border-ink rounded-xl bg-white text-ink hover:bg-ochre-400 transition-colors shadow-clay-xs"
                                   aria-label="Member actions"
                                 >
                                   <MoreHorizontal className="w-4 h-4 stroke-[2.5]" />
@@ -303,12 +303,14 @@ export const TeamMembersPage = () => {
             return (
               <div
                 key={teamId}
-                className="bg-white border-2 border-ink shadow-brutal-sm flex flex-col justify-between"
+                className="bg-white border-2 border-ink rounded-3xl shadow-clay-sm overflow-hidden flex flex-col justify-between"
               >
                 <div className="p-5 space-y-3">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <FolderGit2 className="w-4 h-4 text-signal stroke-[2.5]" />
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-8 h-8 bg-peach-100 border-2 border-ink rounded-xl shadow-clay-xs -rotate-3 flex items-center justify-center shrink-0">
+                        <FolderGit2 className="w-4 h-4 text-signal stroke-[2.5]" />
+                      </div>
                       <h3 className="font-heading font-extrabold uppercase text-sm text-ink">
                         {team.name}
                       </h3>
@@ -317,7 +319,7 @@ export const TeamMembersPage = () => {
                     <button
                       type="button"
                       onClick={() => deleteTeam(teamId)}
-                      className="text-ink hover:text-crimson-600 border border-ink p-1 hover:bg-crimson-50 transition-colors"
+                      className="text-ink hover:text-crimson-600 border-2 border-ink rounded-xl p-1.5 hover:bg-crimson-50 transition-colors shadow-clay-xs"
                       title="Delete team"
                     >
                       <Trash2 className="w-3.5 h-3.5 stroke-[2.25]" />

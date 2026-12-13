@@ -66,7 +66,7 @@ export const ToastProvider = ({ children }) => {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-stretch border-2 border-ink shadow-brutal-md ${config.bg}`}
+              className={`pointer-events-auto flex items-stretch border-2 border-ink rounded-2xl overflow-hidden shadow-clay-md ${config.bg}`}
               role="status"
             >
               <div
@@ -81,7 +81,7 @@ export const ToastProvider = ({ children }) => {
                 <button
                   type="button"
                   onClick={() => removeToast(t.id)}
-                  className="text-ink hover:bg-paper-100 border border-transparent hover:border-ink p-1 transition-colors shrink-0"
+                  className="text-ink hover:bg-ochre-100 rounded-lg border border-transparent hover:border-ink p-1 transition-colors shrink-0"
                   aria-label="Close notification"
                 >
                   <X className="w-4 h-4 stroke-[2.5]" />

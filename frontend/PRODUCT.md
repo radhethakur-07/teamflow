@@ -16,7 +16,7 @@ TeamFlow is a real-time multi-tenant workspace and Kanban execution platform bui
 
 ## Positioning
 
-A direct, no-nonsense Brutalist execution system engineered for daily technical work: high-contrast unbleached paper canvas, sharp ink structural framing, zero bloated decorative chrome, and live database-backed telemetry instead of synthetic dashboards.
+A vivid, tactile Clay-Brutalist Maximalist execution environment: expressive matte ceramic modules bounded by espresso-ink geometry, playful tilted stamps, and sculptural depth backed by live database telemetry and real-time WebSockets.
 
 ## Operating Context
 
@@ -30,12 +30,12 @@ Used primarily during active daytime engineering and operations sessions across 
 
 ## Brand Commitments
 
-- **Theme:** Raw Paper & Signal Vermilion Neo-Brutalist Utilitarian system (`#F4F1EA` drafting paper ground, `#FFFFFF` stark ledger cards, `2px` `#111111` ink borders, `0px` sharp corners, hard offset shadows).
-- **Explicit Refusals:** Zero neon colors, zero purple or violet gradients, zero glassmorphism/blur chrome, zero unnecessary rounded pills, zero generic AI fonts (`Inter`, `Plus Jakarta Sans`, `DM Sans`, `Space Grotesk`, `Space Mono`), and zero milestone preview banners.
+- **Theme:** Sculpted Clay-Brutalist Maximalism (`#F4EFE6` putty canvas, `#FFFFFF` ceramic cards, `#FFD23F`/`#FFE0D6`/`#C4ECD9`/`#CFE2FF` matte color blocks, `2px` `#141210` espresso ink strokes, squircle radii, layered bevel shadows).
+- **Explicit Refusals:** Zero neon colors, zero purple or violet gradients, zero glassmorphism/blur chrome, zero unnecessary `rounded-full` floating pill clutter, zero generic AI fonts (`Inter`, `Plus Jakarta Sans`, `DM Sans`, `Space Grotesk`, `Space Mono`), and zero milestone preview banners.
 
 ## Product Principles
 
-1. **Function Reads First:** Dense operational grids prioritize scanability, crisp borders, and clear interactive targets over ornamental chrome.
-2. **Sharp Structural Containment:** Every interactive surface owns an unmistakable ink boundary and tactile mechanical response.
+1. **Function Reads First:** Expressive color-blocked panels still preserve clean information hierarchy, crisp `2px` ink borders, and readable contrast (`>= 4.5:1`).
+2. **Tactile Clay Physics:** Interactive cards and buttons lift cleanly and depress on click; inputs and tracks sit recessed inside ceramic wells.
 3. **Truth Over Decoration:** Every counter, status bar, and activity log derives from live MongoDB aggregations and Socket.IO state.
-4. **Speed in Flow:** Zero slow choreography on operational screens; instant state transitions and portal-isolated overlays.
+4. **Speed in Flow:** Zero slow transitions on operational screens; portal-isolated overlays stay above sticky headers.

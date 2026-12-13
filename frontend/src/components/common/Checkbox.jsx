@@ -41,10 +41,10 @@ export const Checkbox = React.forwardRef(
           />
           <div
             className={cn(
-              'w-5 h-5 border-2 border-ink transition-all duration-100 flex items-center justify-center',
+              'w-5 h-5 rounded-md border-2 border-ink transition-all duration-100 flex items-center justify-center',
               checked
-                ? 'bg-signal text-ink shadow-[1px_1px_0px_#111111]'
-                : 'bg-white group-hover:bg-paper-100 peer-focus-visible:ring-2 peer-focus-visible:ring-signal'
+                ? 'bg-signal text-ink shadow-clay-xs'
+                : 'bg-white shadow-clay-well group-hover:bg-ochre-100 peer-focus-visible:ring-2 peer-focus-visible:ring-signal'
             )}
           >
             {checked && <Check className="w-3.5 h-3.5 stroke-[3.25]" />}
@@ -54,12 +54,12 @@ export const Checkbox = React.forwardRef(
         {(label || description) && (
           <div className="text-left">
             {label && (
-              <span className="text-sm font-semibold text-ink leading-tight block">
+              <span className="text-sm font-bold text-ink leading-tight block">
                 {label}
               </span>
             )}
             {description && (
-              <p className="text-xs text-ink-500 mt-0.5">{description}</p>
+              <p className="text-xs text-ink-600 mt-0.5">{description}</p>
             )}
           </div>
         )}
@@ -85,7 +85,7 @@ export const Toggle = ({
         className
       )}
     >
-      {label && <span className="text-sm font-semibold text-ink">{label}</span>}
+      {label && <span className="text-sm font-bold text-ink">{label}</span>}
       <button
         type="button"
         role="switch"
@@ -93,14 +93,14 @@ export const Toggle = ({
         disabled={disabled}
         onClick={() => onChange && onChange(!checked)}
         className={cn(
-          'w-12 h-7 border-2 border-ink transition-colors duration-100 relative p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal',
-          checked ? 'bg-signal' : 'bg-paper-200'
+          'w-14 h-8 rounded-xl border-2 border-ink shadow-clay-well transition-colors duration-100 relative p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal',
+          checked ? 'bg-forest-500' : 'bg-paper-200'
         )}
       >
         <span
           className={cn(
-            'w-5 h-5 border-2 border-ink bg-white block transition-transform duration-100',
-            checked ? 'translate-x-5' : 'translate-x-0'
+            'w-5 h-5 rounded-lg border-2 border-ink bg-white shadow-clay-xs block transition-transform duration-150',
+            checked ? 'translate-x-6' : 'translate-x-0'
           )}
         />
       </button>

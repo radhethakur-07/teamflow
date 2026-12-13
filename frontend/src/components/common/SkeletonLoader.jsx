@@ -4,7 +4,7 @@ import { cn } from '../../utils/cn.js';
 export const Skeleton = ({ className = '', ...props }) => {
   return (
     <div
-      className={cn('animate-pulse bg-paper-200 border border-ink/20', className)}
+      className={cn('animate-pulse bg-paper-200 border border-ink/15 rounded-xl', className)}
       {...props}
     />
   );
@@ -12,7 +12,7 @@ export const Skeleton = ({ className = '', ...props }) => {
 
 export const CardSkeleton = () => {
   return (
-    <div className="bg-white border-2 border-ink p-5 space-y-4 shadow-brutal-sm">
+    <div className="bg-white border-2 border-ink rounded-2xl p-5 space-y-4 shadow-clay-sm">
       <div className="flex items-center justify-between">
         <Skeleton className="h-4 w-28" />
         <Skeleton className="h-5 w-16" />
@@ -32,7 +32,7 @@ export const CardSkeleton = () => {
 
 export const TableSkeleton = ({ rows = 5 }) => {
   return (
-    <div className="bg-white border-2 border-ink p-4 divide-y-2 divide-ink shadow-brutal-sm">
+    <div className="bg-white border-2 border-ink rounded-2xl p-4 divide-y-2 divide-ink shadow-clay-sm">
       <div className="flex items-center justify-between pb-3">
         <Skeleton className="h-4 w-32" />
         <Skeleton className="h-4 w-24" />

@@ -269,7 +269,7 @@ export const KanbanBoardPage = () => {
       {/* Top Board Toolbar */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b-2 border-ink">
         <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 bg-signal border-2 border-ink shadow-brutal-xs text-ink flex items-center justify-center flex-shrink-0">
+          <div className="w-12 h-12 bg-signal border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 text-ink flex items-center justify-center flex-shrink-0">
             <Kanban className="w-5 h-5 stroke-[2.5]" />
           </div>
 
@@ -312,7 +312,7 @@ export const KanbanBoardPage = () => {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="text-xs font-mono font-bold uppercase bg-white border-2 border-ink py-2.5 px-3 text-ink focus:outline-none shadow-brutal-xs cursor-pointer"
+            className="text-xs font-mono font-bold uppercase bg-white border-2 border-ink rounded-xl py-2.5 px-3 text-ink focus:outline-none shadow-clay-xs cursor-pointer"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -358,7 +358,7 @@ export const KanbanBoardPage = () => {
                   moveTask(taskId, column.key);
                 }
               }}
-              className="bg-paper-100 border-2 border-ink shadow-brutal-md min-h-[540px] flex flex-col justify-between"
+              className="bg-paper-100 border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden min-h-[540px] flex flex-col justify-between"
             >
               <div>
                 {/* Column Header Block */}
@@ -368,7 +368,7 @@ export const KanbanBoardPage = () => {
                   <h3 className="font-display text-xs uppercase tracking-wider">
                     {column.title}
                   </h3>
-                  <span className="text-xs font-mono font-bold tabular-nums bg-white text-ink px-2 py-0.5 border border-ink">
+                  <span className="text-xs font-mono font-bold tabular-nums bg-white text-ink px-2 py-0.5 rounded-lg border border-ink shadow-clay-xs">
                     {colTasks.length}
                   </span>
                 </div>
@@ -386,7 +386,7 @@ export const KanbanBoardPage = () => {
                   ))}
 
                   {colTasks.length === 0 && (
-                    <div className="py-14 border-2 border-dashed border-ink/50 bg-paper-50 text-center flex flex-col items-center justify-center gap-1 text-ink-500">
+                    <div className="py-14 border-2 border-dashed border-ink/40 rounded-2xl bg-paper-50 shadow-clay-well text-center flex flex-col items-center justify-center gap-1 text-ink-500">
                       <span className="text-xs font-mono font-bold uppercase">
                         EMPTY LANE
                       </span>
@@ -403,7 +403,7 @@ export const KanbanBoardPage = () => {
                 <button
                   type="button"
                   onClick={() => setIsNewTaskModalOpen(true)}
-                  className="w-full py-2 px-3 border-2 border-dashed border-ink text-xs font-mono font-bold uppercase text-ink hover:bg-signal transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full py-2 px-3 border-2 border-dashed border-ink rounded-xl text-xs font-mono font-bold uppercase text-ink hover:bg-ochre-400 transition-colors flex items-center justify-center gap-1.5"
                 >
                   <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
                   <span>Add Card</span>
@@ -448,7 +448,7 @@ export const KanbanBoardPage = () => {
               <label className="text-[11px] font-mono font-bold text-ink uppercase tracking-wider block">
                 Specification / Notes
               </label>
-              <p className="text-xs font-medium text-ink bg-paper-50 p-3.5 border-2 border-ink leading-relaxed whitespace-pre-wrap">
+              <p className="text-xs font-medium text-ink bg-paper-50 p-3.5 border-2 border-ink rounded-2xl shadow-clay-well leading-relaxed whitespace-pre-wrap">
                 {selectedTask.description || 'No description provided.'}
               </p>
             </div>
@@ -474,7 +474,7 @@ export const KanbanBoardPage = () => {
                   return (
                     <div
                       key={itemId}
-                      className="flex items-center justify-between p-2.5 bg-paper-50 border-2 border-ink text-xs"
+                      className="flex items-center justify-between p-2.5 bg-white border-2 border-ink rounded-xl shadow-clay-xs text-xs"
                     >
                       <Checkbox
                         label={item.title || item.text}
@@ -539,17 +539,17 @@ export const KanbanBoardPage = () => {
                   return (
                     <div
                       key={attId}
-                      className="flex items-center justify-between p-2.5 bg-paper-50 border-2 border-ink hover:bg-paper-100 transition-colors text-xs"
+                      className="flex items-center justify-between p-2.5 bg-white border-2 border-ink rounded-2xl shadow-clay-xs hover:bg-ochre-50 transition-colors text-xs"
                     >
                       <div className="flex items-center gap-3 overflow-hidden">
                         {isImg ? (
                           <img
                             src={att.fileUrl}
                             alt={att.fileName}
-                            className="w-10 h-10 object-cover border-2 border-ink flex-shrink-0"
+                            className="w-10 h-10 object-cover rounded-xl border-2 border-ink flex-shrink-0"
                           />
                         ) : (
-                          <div className="w-10 h-10 bg-white border-2 border-ink text-ink flex items-center justify-center flex-shrink-0">
+                          <div className="w-10 h-10 bg-ochre-100 border-2 border-ink rounded-xl text-ink flex items-center justify-center flex-shrink-0">
                             <FileText className="w-4 h-4 stroke-[2.25]" />
                           </div>
                         )}
@@ -576,7 +576,7 @@ export const KanbanBoardPage = () => {
                           href={att.fileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-ink border border-ink bg-white hover:bg-ochre-400 transition-colors"
+                          className="p-1.5 text-ink border border-ink rounded-xl bg-white hover:bg-ochre-400 transition-colors shadow-clay-xs"
                           title="Open or download attachment"
                         >
                           <ExternalLink className="w-3.5 h-3.5 stroke-[2.25]" />
@@ -584,7 +584,7 @@ export const KanbanBoardPage = () => {
                         <button
                           type="button"
                           onClick={() => handleDeleteAttachment(attId)}
-                          className="p-1.5 text-ink border border-ink bg-white hover:bg-crimson-500 hover:text-white transition-colors"
+                          className="p-1.5 text-ink border border-ink rounded-xl bg-white hover:bg-crimson-500 hover:text-white transition-colors shadow-clay-xs"
                           title="Delete attachment"
                         >
                           <Trash2 className="w-3.5 h-3.5 stroke-[2.25]" />
@@ -615,7 +615,7 @@ export const KanbanBoardPage = () => {
                 {taskComments.map((c) => (
                   <div
                     key={c._id || c.id}
-                    className="p-3 bg-paper-50 border-2 border-ink space-y-1 text-xs"
+                    className="p-3 bg-white border-2 border-ink rounded-2xl shadow-clay-xs space-y-1 text-xs"
                   >
                     <div className="flex items-center justify-between text-ink-600 text-[11px] font-mono">
                       <span className="font-bold text-ink">

@@ -44,7 +44,7 @@ export const Modal = ({
       <div className="flex min-h-full items-center justify-center p-4 text-center">
         <div
           className={cn(
-            'relative z-10 w-full bg-white text-left align-middle border-2 border-ink shadow-brutal-lg',
+            'relative z-10 w-full bg-white text-left align-middle border-2 border-ink rounded-3xl shadow-clay-xl overflow-hidden',
             maxWidths[maxWidth] || maxWidths.md
           )}
           role="dialog"
@@ -52,7 +52,7 @@ export const Modal = ({
         >
           {/* Header */}
           {(title || showClose) && (
-            <div className="flex items-start justify-between gap-4 px-6 py-4 bg-paper-100 border-b-2 border-ink">
+            <div className="flex items-start justify-between gap-4 px-6 py-4 bg-ochre-100 border-b-2 border-ink">
               <div>
                 {title && (
                   <h3 className="text-base font-display uppercase tracking-tight text-ink">
@@ -70,7 +70,7 @@ export const Modal = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="bg-white border-2 border-ink text-ink hover:bg-signal transition-colors p-1.5 shadow-brutal-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-none"
+                  className="bg-white border-2 border-ink rounded-xl text-ink hover:bg-signal transition-all p-1.5 shadow-clay-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-clay-pressed focus-visible:outline-none"
                   aria-label="Close modal"
                 >
                   <X className="w-4 h-4 stroke-[2.5]" />

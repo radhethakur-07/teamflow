@@ -41,7 +41,7 @@ export const ConnectionTestPage = () => {
         {/* Header */}
         <header className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-ink">
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 bg-signal border-2 border-ink shadow-brutal-xs text-ink flex items-center justify-center font-display text-xl">
+            <div className="w-12 h-12 bg-signal border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 text-ink flex items-center justify-center font-display text-xl">
               TF
             </div>
             <div>
@@ -89,14 +89,16 @@ export const ConnectionTestPage = () => {
         {/* Live Metrics Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {/* Status Metric */}
-          <Card padding="md" className="space-y-3">
-            <div className="flex items-center justify-between text-ink-600">
+          <Card padding="md" className="bg-forest-100 space-y-3">
+            <div className="flex items-center justify-between text-ink">
               <span className="text-[11px] font-mono uppercase font-bold tracking-wider">
                 REST API Status
               </span>
-              <Server className="w-4 h-4 text-signal stroke-[2.5]" />
+              <div className="w-8 h-8 rounded-xl bg-white border-2 border-ink shadow-clay-xs -rotate-3 flex items-center justify-center">
+                <Server className="w-4 h-4 text-signal stroke-[2.5]" />
+              </div>
             </div>
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 bg-white border-2 border-ink rounded-2xl p-3 shadow-clay-xs">
               {isConnected ? (
                 <CheckCircle2 className="w-6 h-6 text-forest-500 flex-shrink-0 stroke-[2.5]" />
               ) : (
@@ -106,27 +108,29 @@ export const ConnectionTestPage = () => {
                 {isConnected ? 'Operational' : isTesting ? 'Testing...' : 'Offline'}
               </span>
             </div>
-            <div className="text-xs font-mono text-ink-600 pt-2 border-t-2 border-ink flex justify-between">
+            <div className="text-xs font-mono text-ink-600 pt-1 flex justify-between">
               <span>ENDPOINT:</span>
               <code className="text-ink font-bold">/api/health</code>
             </div>
           </Card>
 
           {/* Latency Metric */}
-          <Card padding="md" className="space-y-3">
-            <div className="flex items-center justify-between text-ink-600">
+          <Card padding="md" className="bg-ochre-100 space-y-3">
+            <div className="flex items-center justify-between text-ink">
               <span className="text-[11px] font-mono uppercase font-bold tracking-wider">
                 Round-Trip Latency
               </span>
-              <Activity className="w-4 h-4 text-ochre-600 stroke-[2.5]" />
+              <div className="w-8 h-8 rounded-xl bg-white border-2 border-ink shadow-clay-xs rotate-3 flex items-center justify-center">
+                <Activity className="w-4 h-4 text-ochre-600 stroke-[2.5]" />
+              </div>
             </div>
-            <div className="flex items-baseline gap-2">
+            <div className="flex items-baseline gap-2 bg-white border-2 border-ink rounded-2xl p-3 shadow-clay-xs">
               <span className="text-3xl font-display text-ink tabular-nums">
                 {latencyMs !== null ? latencyMs : '--'}
               </span>
               <span className="text-xs font-mono font-bold text-ink-600">MS</span>
             </div>
-            <div className="text-xs font-mono text-ink-600 pt-2 border-t-2 border-ink flex justify-between">
+            <div className="text-xs font-mono text-ink-600 pt-1 flex justify-between">
               <span>CHECKED:</span>
               <span className="font-bold text-ink">
                 {lastChecked ? new Date(lastChecked).toLocaleTimeString() : 'NEVER'}
@@ -135,20 +139,22 @@ export const ConnectionTestPage = () => {
           </Card>
 
           {/* Database Metric */}
-          <Card padding="md" className="space-y-3">
-            <div className="flex items-center justify-between text-ink-600">
+          <Card padding="md" className="bg-cobalt-100 space-y-3">
+            <div className="flex items-center justify-between text-ink">
               <span className="text-[11px] font-mono uppercase font-bold tracking-wider">
                 Database Service
               </span>
-              <Database className="w-4 h-4 text-cobalt-500 stroke-[2.5]" />
+              <div className="w-8 h-8 rounded-xl bg-white border-2 border-ink shadow-clay-xs -rotate-3 flex items-center justify-center">
+                <Database className="w-4 h-4 text-cobalt-500 stroke-[2.5]" />
+              </div>
             </div>
-            <div>
+            <div className="bg-white border-2 border-ink rounded-2xl p-3 shadow-clay-xs">
               <span className="text-xl font-display uppercase text-ink">
                 {healthData?.services?.database ||
                   (isConnected ? 'Connected' : 'Unavailable')}
               </span>
             </div>
-            <div className="text-xs font-mono text-ink-600 pt-2 border-t-2 border-ink flex justify-between">
+            <div className="text-xs font-mono text-ink-600 pt-1 flex justify-between">
               <span>DRIVER:</span>
               <span className="font-bold text-ink">Mongoose / Atlas</span>
             </div>
@@ -157,7 +163,7 @@ export const ConnectionTestPage = () => {
 
         {/* Error Banner */}
         {error && (
-          <div className="bg-crimson-50 border-2 border-ink shadow-brutal-sm p-4 flex items-start gap-3">
+          <div className="bg-crimson-50 border-2 border-ink rounded-2xl shadow-clay-sm p-4 flex items-start gap-3">
             <XCircle className="w-5 h-5 text-crimson-600 flex-shrink-0 mt-0.5 stroke-[2.5]" />
             <div className="text-sm">
               <p className="font-heading font-extrabold uppercase text-crimson-700">
@@ -173,7 +179,7 @@ export const ConnectionTestPage = () => {
 
         {/* Runtime Specification */}
         <Card padding="none" elevation="md">
-          <div className="px-6 py-4 bg-paper-100 border-b-2 border-ink flex flex-wrap items-center justify-between gap-2">
+          <div className="px-6 py-4 bg-ochre-100 border-b-2 border-ink flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <Layers className="w-5 h-5 text-signal stroke-[2.5]" />
               <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
@@ -194,7 +200,7 @@ export const ConnectionTestPage = () => {
                 Frontend Stack
               </span>
               <p className="text-ink font-heading font-bold">
-                React 18 + Vite (Brutalist Design System)
+                React 18 + Vite (Clay-Brutalist Maximalism)
               </p>
               <p className="text-xs font-mono text-ink-600">
                 Axios + Redux Toolkit + Socket.IO Client

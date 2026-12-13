@@ -35,7 +35,7 @@ export const TaskCard = ({
         }
       }}
       onClick={onClick}
-      className="group relative bg-white border-2 border-ink p-3.5 shadow-brutal-xs hover:shadow-brutal-sm hover:-translate-x-[1px] hover:-translate-y-[1px] transition-all duration-100 cursor-pointer text-left space-y-3"
+      className="group relative bg-white border-2 border-ink rounded-2xl p-3.5 shadow-clay-xs hover:shadow-clay-sm hover:-translate-x-[1px] hover:-translate-y-[1px] transition-all duration-100 cursor-pointer text-left space-y-3"
     >
       {/* Card Header: Priority Stamp & Move Menu */}
       <div className="flex items-center justify-between gap-2">
@@ -50,7 +50,7 @@ export const TaskCard = ({
               trigger={
                 <button
                   type="button"
-                  className="p-1 border border-transparent hover:border-ink hover:bg-paper-100 text-ink transition-colors focus-visible:outline-none"
+                  className="p-1 rounded-xl border border-transparent hover:border-ink hover:bg-ochre-100 text-ink transition-colors focus-visible:outline-none"
                   aria-label="Task actions"
                 >
                   <MoreHorizontal className="w-4 h-4 stroke-[2.25]" />
@@ -78,13 +78,13 @@ export const TaskCard = ({
         {task.title}
       </h4>
 
-      {/* Rectangular Tag Labels (shown only if task carries tags) */}
+      {/* Rounded Clay Tag Chips */}
       {task.tags && task.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {task.tags.map((tag, i) => (
             <span
               key={i}
-              className="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-paper-100 text-ink border border-ink"
+              className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-ochre-50 text-ink border border-ink"
             >
               #{tag}
             </span>

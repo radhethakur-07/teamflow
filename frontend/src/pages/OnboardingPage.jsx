@@ -38,18 +38,16 @@ export const OnboardingPage = () => {
   return (
     <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-xl space-y-6">
-        {/* Sharp Step Progress Grid */}
-        <div className="grid grid-cols-3 border-2 border-ink bg-white shadow-brutal-sm">
-          {[1, 2, 3].map((s, idx) => (
+        {/* Tactile Clay Step Pill Strip */}
+        <div className="grid grid-cols-3 gap-2.5 p-1.5 bg-paper-100 border-2 border-ink rounded-2xl shadow-clay-well">
+          {[1, 2, 3].map((s) => (
             <div
               key={s}
-              className={`py-2.5 px-3 flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase ${
-                idx > 0 ? 'border-l-2 border-ink' : ''
-              } ${
+              className={`py-2.5 px-3 rounded-xl border-2 border-ink flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase transition-all ${
                 s === step
-                  ? 'bg-signal text-ink'
+                  ? 'bg-ochre-400 text-ink shadow-clay-xs -translate-y-[1px]'
                   : s < step
-                  ? 'bg-forest-500 text-white'
+                  ? 'bg-forest-500 text-white shadow-clay-xs'
                   : 'bg-white text-ink-500'
               }`}
             >
@@ -61,8 +59,8 @@ export const OnboardingPage = () => {
           ))}
         </div>
 
-        <div className="bg-white border-2 border-ink shadow-brutal-xl">
-          <div className="px-6 py-5 bg-paper-100 border-b-2 border-ink text-left">
+        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-xl overflow-hidden">
+          <div className="px-6 py-5 bg-ochre-100 border-b-2 border-ink text-left">
             <h1 className="text-2xl font-display uppercase text-ink tracking-tight">
               {step === 1 && 'Name your workspace'}
               {step === 2 && 'Configure team structure'}
@@ -89,8 +87,8 @@ export const OnboardingPage = () => {
                   <label className="block text-[11px] font-heading font-bold uppercase tracking-wider text-ink">
                     Workspace Route Slug
                   </label>
-                  <div className="flex border-2 border-ink bg-paper-50 text-xs font-mono">
-                    <span className="px-3 py-2.5 text-ink-600 bg-paper-100 border-r-2 border-ink font-bold">
+                  <div className="flex border-2 border-ink rounded-2xl overflow-hidden bg-paper-50 shadow-clay-well text-xs font-mono">
+                    <span className="px-3.5 py-2.5 text-ink-600 bg-paper-100 border-r-2 border-ink font-bold">
                       teamflow.app/
                     </span>
                     <input
@@ -185,17 +183,17 @@ export const OnboardingPage = () => {
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-ink-600 block">
                     Pending Queue ({inviteEmails.length})
                   </span>
-                  <div className="divide-y-2 divide-ink border-2 border-ink bg-paper-50">
+                  <div className="divide-y-2 divide-ink border-2 border-ink rounded-2xl overflow-hidden bg-paper-50 shadow-clay-well">
                     {inviteEmails.map((email) => (
                       <div
                         key={email}
-                        className="p-2.5 flex items-center justify-between text-xs text-ink"
+                        className="p-3 flex items-center justify-between text-xs text-ink"
                       >
                         <span className="font-mono font-bold">{email}</span>
                         <button
                           type="button"
                           onClick={() => handleRemoveInvite(email)}
-                          className="text-ink hover:text-crimson-600 border border-transparent hover:border-ink p-1 transition-colors"
+                          className="text-ink hover:text-crimson-600 rounded-lg border border-transparent hover:border-ink p-1 transition-colors"
                           aria-label={`Remove ${email}`}
                         >
                           <Trash2 className="w-4 h-4 stroke-[2.25]" />

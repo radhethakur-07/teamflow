@@ -27,7 +27,7 @@ export const Input = React.forwardRef(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-[11px] font-heading font-bold uppercase tracking-wider text-ink"
+            className="block text-[11px] font-heading font-extrabold uppercase tracking-wider text-ink"
           >
             {label}
           </label>
@@ -35,8 +35,8 @@ export const Input = React.forwardRef(
 
         <div className="relative">
           {LeftIcon && (
-            <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink">
-              <LeftIcon className="w-4 h-4 stroke-[2.2]" />
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink z-10">
+              <LeftIcon className="w-4 h-4 stroke-[2.25]" />
             </div>
           )}
 
@@ -46,38 +46,38 @@ export const Input = React.forwardRef(
             type={type}
             disabled={disabled}
             className={cn(
-              'w-full bg-white text-ink border-2 py-2.5 text-sm font-medium transition-all duration-100 placeholder:text-ink-400 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed',
-              LeftIcon ? 'pl-9' : 'pl-3.5',
+              'w-full rounded-xl bg-paper-50 text-ink border-2 py-2.5 text-sm font-semibold transition-all duration-100 placeholder:text-ink-400 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed',
+              LeftIcon ? 'pl-10' : 'pl-3.5',
               RightIcon || rightElement ? 'pr-10' : 'pr-3.5',
               error
                 ? 'border-crimson-500 bg-crimson-50 shadow-[2px_2px_0px_#D92D20]'
-                : 'border-ink focus:shadow-brutal-xs focus:-translate-x-[1px] focus:-translate-y-[1px]',
+                : 'border-ink shadow-clay-well focus:bg-white focus:shadow-clay-xs',
               className
             )}
             {...props}
           />
 
           {rightElement ? (
-            <div className="absolute inset-y-0 right-0 pr-3 flex items-center">
+            <div className="absolute inset-y-0 right-0 pr-3 flex items-center z-10">
               {rightElement}
             </div>
           ) : RightIcon ? (
             <div
               className={cn(
-                'absolute inset-y-0 right-0 pr-3 flex items-center text-ink',
+                'absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink z-10',
                 onRightIconClick
                   ? 'cursor-pointer hover:text-signal transition-colors'
                   : 'pointer-events-none'
               )}
               onClick={onRightIconClick}
             >
-              <RightIcon className="w-4 h-4 stroke-[2.2]" />
+              <RightIcon className="w-4 h-4 stroke-[2.25]" />
             </div>
           ) : null}
         </div>
 
         {error ? (
-          <p className="text-xs font-mono font-semibold text-crimson-600">
+          <p className="text-xs font-mono font-bold text-crimson-600">
             ERR: {error}
           </p>
         ) : helperText ? (

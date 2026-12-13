@@ -24,7 +24,7 @@ export const ProjectCard = ({ project }) => {
       : 'ink';
 
   return (
-    <div className="group bg-white border-2 border-ink shadow-brutal-sm hover:shadow-brutal-md hover:-translate-x-[2px] hover:-translate-y-[2px] transition-all duration-150 flex flex-col justify-between overflow-hidden text-left">
+    <div className="group bg-white border-2 border-ink rounded-3xl shadow-clay-sm hover:shadow-clay-md hover:-translate-x-[1px] hover:-translate-y-[2px] transition-all duration-150 flex flex-col justify-between overflow-hidden text-left">
       {/* Cover Image Banner (if provided) */}
       {project.coverImage && (
         <div className="h-32 w-full overflow-hidden bg-paper-100 border-b-2 border-ink">
@@ -37,13 +37,13 @@ export const ProjectCard = ({ project }) => {
       )}
 
       {/* Header Accent Bar */}
-      <div className="px-4 py-2.5 border-b-2 border-ink bg-paper-100 flex items-center justify-between gap-2">
+      <div className="px-5 py-3 border-b-2 border-ink bg-ochre-100 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <span
-            className="w-3.5 h-3.5 border-2 border-ink flex-shrink-0"
-            style={{ backgroundColor: project.color || '#FF4D00' }}
+            className="w-4 h-4 rounded-md border-2 border-ink shadow-clay-xs flex-shrink-0"
+            style={{ backgroundColor: project.color || '#FF521B' }}
           />
-          <span className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink-600 truncate">
+          <span className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink truncate">
             PRJ-{String(pId).slice(-4).toUpperCase()}
           </span>
         </div>
@@ -68,7 +68,7 @@ export const ProjectCard = ({ project }) => {
           </p>
         </div>
 
-        {/* Hard-edged Brutalist Progress Bar */}
+        {/* Sculpted Clay Progress Bar */}
         <div className="space-y-1.5 pt-2">
           <div className="flex items-center justify-between text-xs font-mono">
             <span className="text-ink-600 font-bold uppercase text-[10px]">Completion</span>
@@ -77,9 +77,9 @@ export const ProjectCard = ({ project }) => {
             </span>
           </div>
 
-          <div className="w-full h-3 bg-paper-100 border-2 border-ink overflow-hidden">
+          <div className="w-full h-3.5 bg-paper-100 border-2 border-ink rounded-xl shadow-clay-well overflow-hidden p-0.5">
             <div
-              className="h-full bg-forest-500 border-r-2 border-ink transition-all duration-300"
+              className="h-full bg-forest-500 rounded-lg border border-ink transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -87,7 +87,7 @@ export const ProjectCard = ({ project }) => {
       </div>
 
       {/* Footer Strip */}
-      <div className="px-4 py-3 border-t-2 border-ink bg-paper-50 flex items-center justify-between text-xs font-mono text-ink">
+      <div className="px-5 py-3 border-t-2 border-ink bg-paper-50 flex items-center justify-between text-xs font-mono text-ink">
         <div className="flex items-center gap-1.5 font-bold tabular-nums">
           <CheckCircle2 className="w-4 h-4 text-forest-500 stroke-[2.25]" />
           <span>

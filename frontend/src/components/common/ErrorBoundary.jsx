@@ -45,9 +45,9 @@ export class ErrorBoundary extends React.Component {
 
       return (
         <div className="min-h-[400px] w-full flex items-center justify-center p-6 bg-paper-50 text-left">
-          <div className="w-full max-w-lg bg-white border-2 border-ink shadow-brutal-lg p-6 sm:p-8 space-y-5">
+          <div className="w-full max-w-lg bg-white border-2 border-ink rounded-3xl shadow-clay-lg p-6 sm:p-8 space-y-5">
             <div className="flex items-center gap-4 pb-4 border-b-2 border-ink">
-              <div className="w-12 h-12 bg-crimson-500 border-2 border-ink shadow-brutal-xs flex items-center justify-center text-white shrink-0">
+              <div className="w-12 h-12 bg-crimson-500 border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 flex items-center justify-center text-white shrink-0">
                 <AlertTriangle className="w-6 h-6 stroke-[2.5]" />
               </div>
               <h2 className="text-xl font-display uppercase text-ink tracking-tight">
@@ -63,7 +63,7 @@ export class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReset}
-                className="inline-flex items-center gap-2 px-4 py-2 border-2 border-ink bg-signal hover:bg-signal-600 text-ink font-heading font-bold uppercase text-xs shadow-brutal-xs transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 border-2 border-ink rounded-xl bg-signal hover:bg-signal-600 text-ink font-heading font-bold uppercase text-xs shadow-clay-signal active:shadow-clay-pressed transition-all"
               >
                 <RefreshCw className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Retry View</span>
@@ -72,7 +72,7 @@ export class ErrorBoundary extends React.Component {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center gap-2 px-4 py-2 border-2 border-ink bg-paper-100 hover:bg-paper-200 text-ink font-heading font-bold uppercase text-xs shadow-brutal-xs transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 border-2 border-ink rounded-xl bg-paper-100 hover:bg-ochre-100 text-ink font-heading font-bold uppercase text-xs shadow-clay-xs active:shadow-clay-pressed transition-all"
               >
                 <span>Reload App</span>
               </button>
@@ -102,7 +102,7 @@ export class ErrorBoundary extends React.Component {
               </button>
 
               {this.state.showDetails && (
-                <div className="mt-2 p-3 bg-ink text-paper-50 border-2 border-ink font-mono text-[11px] overflow-x-auto space-y-2">
+                <div className="mt-2 p-3.5 bg-ink text-paper-50 border-2 border-ink rounded-2xl shadow-clay-sm font-mono text-[11px] overflow-x-auto space-y-2">
                   <div className="text-signal font-bold">
                     {this.state.error?.toString()}
                   </div>

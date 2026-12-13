@@ -24,7 +24,7 @@ export const Select = React.forwardRef(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-[11px] font-heading font-bold uppercase tracking-wider text-ink"
+            className="block text-[11px] font-heading font-extrabold uppercase tracking-wider text-ink"
           >
             {label}
           </label>
@@ -35,10 +35,10 @@ export const Select = React.forwardRef(
             ref={ref}
             id={selectId}
             className={cn(
-              'w-full appearance-none bg-white text-ink border-2 py-2.5 pl-3.5 pr-9 text-sm font-medium transition-all duration-100 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed cursor-pointer',
+              'w-full appearance-none rounded-xl bg-paper-50 text-ink border-2 py-2.5 pl-3.5 pr-9 text-sm font-semibold transition-all duration-100 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed cursor-pointer',
               error
                 ? 'border-crimson-500 bg-crimson-50 shadow-[2px_2px_0px_#D92D20]'
-                : 'border-ink focus:shadow-brutal-xs',
+                : 'border-ink shadow-clay-well focus:bg-white focus:shadow-clay-xs',
               className
             )}
             {...props}
@@ -57,7 +57,7 @@ export const Select = React.forwardRef(
         </div>
 
         {error ? (
-          <p className="text-xs font-mono font-semibold text-crimson-600">
+          <p className="text-xs font-mono font-bold text-crimson-600">
             ERR: {error}
           </p>
         ) : helperText ? (

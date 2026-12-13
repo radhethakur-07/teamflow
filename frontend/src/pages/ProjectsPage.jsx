@@ -22,7 +22,7 @@ export const ProjectsPage = () => {
   const [description, setDescription] = useState('');
   const [coverImage, setCoverImage] = useState('');
   const [dueDate, setDueDate] = useState('');
-  const [color, setColor] = useState('#FF4D00');
+  const [color, setColor] = useState('#FF521B');
   const [teamId, setTeamId] = useState('');
 
   const filteredProjects = projects.filter((p) => {
@@ -65,11 +65,11 @@ export const ProjectsPage = () => {
   };
 
   const projectColorOptions = [
-    { label: 'Signal Vermilion', color: '#FF4D00' },
-    { label: 'Forest Signal', color: '#147D52' },
-    { label: 'Drafting Ochre', color: '#F5B700' },
-    { label: 'Blueprint Cobalt', color: '#0047AB' },
-    { label: 'Jet Ink', color: '#111111' },
+    { label: 'Signal Vermilion', color: '#FF521B' },
+    { label: 'Forest Signal', color: '#16855A' },
+    { label: 'Butter Ochre', color: '#FFD23F' },
+    { label: 'Cobalt Clay', color: '#1D5FD6' },
+    { label: 'Espresso Ink', color: '#141210' },
   ];
 
   return (
@@ -202,8 +202,8 @@ export const ProjectsPage = () => {
                     key={opt.color}
                     type="button"
                     onClick={() => setColor(opt.color)}
-                    className={`w-8 h-8 border-2 border-ink flex items-center justify-center transition-all ${
-                      isSelected ? 'shadow-brutal-xs -translate-y-0.5' : 'opacity-80 hover:opacity-100'
+                    className={`w-9 h-9 border-2 border-ink rounded-xl flex items-center justify-center transition-all ${
+                      isSelected ? 'shadow-clay-sm -translate-y-0.5 scale-105' : 'opacity-80 hover:opacity-100'
                     }`}
                     style={{ backgroundColor: opt.color }}
                     title={opt.label}
@@ -211,7 +211,7 @@ export const ProjectsPage = () => {
                     {isSelected && (
                       <Check
                         className={`w-4 h-4 stroke-[3] ${
-                          opt.color === '#111111' || opt.color === '#0047AB' || opt.color === '#147D52'
+                          opt.color === '#141210' || opt.color === '#1D5FD6' || opt.color === '#16855A'
                             ? 'text-white'
                             : 'text-ink'
                         }`}

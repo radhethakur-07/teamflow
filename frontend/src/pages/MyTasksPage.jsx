@@ -120,7 +120,7 @@ export const MyTasksPage = () => {
           {/* Quick Create Task Form */}
           <form
             onSubmit={handleCreatePersonalTask}
-            className="flex items-center gap-2 p-2 bg-white border-2 border-ink shadow-brutal-sm"
+            className="flex items-center gap-2 p-2.5 bg-white border-2 border-ink rounded-2xl shadow-clay-sm"
           >
             <input
               type="text"
@@ -164,7 +164,7 @@ export const MyTasksPage = () => {
           </div>
 
           {/* Task Items */}
-          <div className="bg-white border-2 border-ink shadow-brutal-md overflow-hidden divide-y-2 divide-ink">
+          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden divide-y-2 divide-ink">
             {isLoading && myTasksList.length === 0 ? (
               <div className="py-12 text-center font-mono text-xs text-ink-500">
                 SYNCING ASSIGNMENTS...
@@ -177,13 +177,13 @@ export const MyTasksPage = () => {
                 return (
                   <div
                     key={taskId}
-                    className="p-3.5 flex items-center justify-between hover:bg-paper-50 transition-colors gap-3"
+                    className="p-4 flex items-center justify-between hover:bg-ochre-50/50 transition-colors gap-3"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
                       <button
                         type="button"
                         onClick={() => handleToggleTaskStatus(task)}
-                        className={`w-5 h-5 border-2 border-ink flex items-center justify-center transition-colors shrink-0 ${
+                        className={`w-6 h-6 border-2 border-ink rounded-lg shadow-clay-xs flex items-center justify-center transition-colors shrink-0 ${
                           isDone
                             ? 'bg-forest-500 text-white'
                             : 'bg-white hover:bg-ochre-100'
@@ -240,8 +240,8 @@ export const MyTasksPage = () => {
 
         {/* Sidebar Widget: Upcoming Deadlines */}
         <div className="space-y-4">
-          <div className="bg-white border-2 border-ink shadow-brutal-md overflow-hidden">
-            <div className="px-4 py-3 bg-ochre-400 border-b-2 border-ink flex items-center gap-2">
+          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
+            <div className="px-4 py-3.5 bg-ochre-400 border-b-2 border-ink flex items-center gap-2">
               <Calendar className="w-4 h-4 text-ink stroke-[2.5]" />
               <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
                 Upcoming Deadlines
@@ -252,7 +252,7 @@ export const MyTasksPage = () => {
               {upcomingDeadlines.map((t) => (
                 <div
                   key={t._id || t.id}
-                  className="p-3.5 space-y-1.5 text-xs bg-white hover:bg-paper-50"
+                  className="p-3.5 space-y-1.5 text-xs bg-white hover:bg-peach-50 transition-colors"
                 >
                   <p className="font-heading font-bold text-ink line-clamp-1">
                     {t.title}

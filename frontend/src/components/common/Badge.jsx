@@ -10,18 +10,18 @@ export const Badge = ({
   title,
 }) => {
   const baseStyles =
-    'inline-flex items-center font-mono font-bold uppercase tracking-wider border-2 border-ink select-none';
+    'inline-flex items-center font-mono font-bold uppercase tracking-wider rounded-lg border-2 border-ink shadow-clay-xs select-none';
 
-  // Strict Brutalist palette mapping (supports both semantic tokens and legacy aliases without purple)
   const variants = {
     signal: 'bg-signal text-ink',
     terracotta: 'bg-signal text-ink',
-    forest: 'bg-forest-50 text-forest-700',
-    sage: 'bg-forest-50 text-forest-700',
+    forest: 'bg-forest-100 text-forest-700',
+    sage: 'bg-forest-100 text-forest-700',
     ochre: 'bg-ochre-400 text-ink',
     mustard: 'bg-ochre-400 text-ink',
-    cobalt: 'bg-cobalt-500 text-white',
-    lavender: 'bg-cobalt-500 text-white',
+    cobalt: 'bg-cobalt-100 text-cobalt-700',
+    lavender: 'bg-cobalt-100 text-cobalt-700',
+    peach: 'bg-peach-100 text-ink',
     crimson: 'bg-crimson-500 text-white',
     ink: 'bg-paper-100 text-ink',
     charcoal: 'bg-paper-100 text-ink',
@@ -35,18 +35,19 @@ export const Badge = ({
     sage: 'bg-forest-500',
     ochre: 'bg-ink',
     mustard: 'bg-ink',
-    cobalt: 'bg-white',
-    lavender: 'bg-white',
+    cobalt: 'bg-cobalt-500',
+    lavender: 'bg-cobalt-500',
+    peach: 'bg-signal',
     crimson: 'bg-white',
     ink: 'bg-signal',
     charcoal: 'bg-signal',
-    solid: 'bg-signal',
+    solid: 'bg-ochre-400',
   };
 
   const sizes = {
-    sm: 'text-[10px] px-1.5 py-0.5 gap-1.5',
-    md: 'text-[11px] px-2 py-0.5 gap-1.5',
-    lg: 'text-xs px-2.5 py-1 gap-2',
+    sm: 'text-[10px] px-2 py-0.5 gap-1.5',
+    md: 'text-[11px] px-2.5 py-0.5 gap-1.5',
+    lg: 'text-xs px-3 py-1 gap-2',
   };
 
   return (
@@ -62,7 +63,7 @@ export const Badge = ({
       {dot && (
         <span
           className={cn(
-            'w-2 h-2 border border-ink shrink-0',
+            'w-2 h-2 rounded-sm border border-ink shrink-0',
             dotColors[variant] || dotColors.ink
           )}
         />

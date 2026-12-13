@@ -36,7 +36,7 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
         <button
           type="button"
           onClick={onOpenMobileSidebar}
-          className="md:hidden p-2 bg-white border-2 border-ink text-ink shadow-brutal-xs hover:bg-signal active:translate-x-[1px] active:translate-y-[1px] active:shadow-none focus-visible:outline-none"
+          className="md:hidden p-2 bg-white border-2 border-ink rounded-xl text-ink shadow-clay-xs hover:bg-ochre-400 active:translate-x-[1px] active:translate-y-[1px] active:shadow-clay-pressed focus-visible:outline-none transition-all"
           aria-label="Open navigation menu"
         >
           <Menu className="w-4 h-4 stroke-[2.5]" />
@@ -46,11 +46,11 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex items-center gap-2.5 px-3 py-2 bg-white border-2 border-ink shadow-brutal-xs text-ink-500 hover:bg-paper-100 hover:text-ink transition-colors text-xs w-44 sm:w-64 md:w-80 text-left focus-visible:outline-none"
+          className="flex items-center gap-2.5 px-3.5 py-2 bg-white border-2 border-ink rounded-xl shadow-clay-xs text-ink-500 hover:bg-ochre-50 hover:text-ink transition-colors text-xs w-44 sm:w-64 md:w-80 text-left focus-visible:outline-none"
         >
           <Search className="w-4 h-4 flex-shrink-0 text-ink stroke-[2.25]" />
           <span className="truncate font-medium">Search tasks, projects...</span>
-          <kbd className="ml-auto hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 bg-paper-100 text-[10px] text-ink font-mono font-bold border border-ink">
+          <kbd className="ml-auto hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 bg-paper-100 rounded-md text-[10px] text-ink font-mono font-bold border border-ink">
             CTRL+K
           </kbd>
         </button>
@@ -76,12 +76,12 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
               setIsNotifOpen(!isNotifOpen);
               setIsProfileOpen(false);
             }}
-            className="p-2 bg-white border-2 border-ink shadow-brutal-xs text-ink hover:bg-ochre-400 transition-colors relative focus-visible:outline-none active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+            className="p-2 bg-white border-2 border-ink rounded-xl shadow-clay-xs text-ink hover:bg-ochre-400 transition-all relative focus-visible:outline-none active:translate-x-[1px] active:translate-y-[1px] active:shadow-clay-pressed"
             aria-label="View notifications"
           >
             <Bell className="w-4 h-4 stroke-[2.25]" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 bg-signal border-2 border-ink text-[10px] font-mono font-bold text-ink flex items-center justify-center tabular-nums">
+              <span className="absolute -top-1.5 -right-1.5 min-w-[19px] h-[19px] px-1 bg-signal border-2 border-ink rounded-lg text-[10px] font-mono font-bold text-ink flex items-center justify-center tabular-nums shadow-clay-xs">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
@@ -101,7 +101,7 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
               setIsProfileOpen(!isProfileOpen);
               setIsNotifOpen(false);
             }}
-            className="flex items-center border-2 border-ink bg-white shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] transition-transform focus-visible:outline-none p-0.5"
+            className="flex items-center border-2 border-ink rounded-xl bg-white hover:bg-ochre-50 shadow-clay-xs hover:-translate-x-[1px] hover:-translate-y-[1px] transition-all focus-visible:outline-none p-0.5"
             aria-label="User profile menu"
           >
             <Avatar

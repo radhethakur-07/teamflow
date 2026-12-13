@@ -7,7 +7,7 @@ export const Breadcrumbs = ({ items = [], className = '' }) => {
   return (
     <nav
       className={cn(
-        'inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-500 border-2 border-ink bg-white px-3 py-1.5 shadow-brutal-xs',
+        'inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-600 border-2 border-ink rounded-xl bg-white px-3.5 py-2 shadow-clay-xs',
         className
       )}
       aria-label="Breadcrumb"

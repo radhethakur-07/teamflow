@@ -16,25 +16,27 @@ export const Button = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-heading font-bold uppercase tracking-wider border-2 border-ink transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50 disabled:opacity-50 disabled:cursor-not-allowed select-none';
+    'inline-flex items-center justify-center font-heading font-extrabold uppercase tracking-wider rounded-xl border-2 border-ink transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50 disabled:opacity-50 disabled:cursor-not-allowed select-none';
 
   const variants = {
     primary:
-      'bg-signal hover:bg-signal-600 text-ink shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+      'bg-signal hover:bg-signal-600 text-ink shadow-clay-signal hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
     secondary:
-      'bg-white hover:bg-paper-100 text-ink shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+      'bg-white hover:bg-ochre-100 text-ink shadow-clay-sm hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
+    ochre:
+      'bg-ochre-400 hover:bg-ochre-500 text-ink shadow-clay-sm hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
     ink:
-      'bg-ink hover:bg-ink-800 text-white shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+      'bg-ink hover:bg-ink-800 text-white shadow-clay-ink hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
     ghost:
-      'bg-transparent border-transparent hover:border-ink hover:bg-paper-100 text-ink active:translate-x-[1px] active:translate-y-[1px]',
+      'bg-transparent border-transparent hover:border-ink hover:bg-paper-100 text-ink rounded-xl active:translate-y-[1px]',
     danger:
-      'bg-crimson-500 hover:bg-crimson-600 text-white shadow-brutal-xs hover:-translate-x-[1px] hover:-translate-y-[1px] hover:shadow-brutal-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none',
+      'bg-crimson-500 hover:bg-crimson-600 text-white shadow-clay-sm hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
   };
 
   const sizes = {
-    sm: 'text-[11px] px-3 py-1.5 gap-1.5',
-    md: 'text-xs px-4 py-2.5 gap-2',
-    lg: 'text-sm px-6 py-3 gap-2.5',
+    sm: 'text-[11px] px-3.5 py-2 gap-1.5',
+    md: 'text-xs px-4.5 px-5 py-2.5 gap-2',
+    lg: 'text-sm px-6 py-3.5 gap-2.5',
   };
 
   return (

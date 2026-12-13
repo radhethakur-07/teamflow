@@ -1,50 +1,56 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T08:00:00Z",
-  "title": "Design System: TeamFlow Brutalist Workspace",
+  "generatedAt": "2026-12-13T14:00:00Z",
+  "title": "Design System: TeamFlow Clay-Brutalist Maximalism",
   "extensions": {
     "colorMeta": {
       "signal": {
         "role": "primary",
         "displayName": "Signal Vermilion",
-        "canonical": "#FF4D00",
-        "tonalRamp": ["#FFF1EB", "#FFE0D1", "#FFBFA3", "#FF7033", "#FF4D00", "#E04300", "#B83600"]
+        "canonical": "#FF521B",
+        "tonalRamp": ["#FFF0EA", "#FFDCCE", "#FFB89E", "#FF7244", "#FF521B", "#E23E0A", "#B52E05"]
+      },
+      "ochre-400": {
+        "role": "secondary",
+        "displayName": "Butter-Amber Ochre",
+        "canonical": "#FFD23F",
+        "tonalRamp": ["#FFF9DF", "#FFF1B8", "#FFE37A", "#FFD23F", "#F0BA14", "#C79606"]
       },
       "paper-50": {
         "role": "neutral",
-        "displayName": "Drafting Paper Canvas",
-        "canonical": "#F4F1EA",
-        "tonalRamp": ["#FFFFFF", "#F4F1EA", "#E8E3D8", "#D8D1C2", "#C4BBA8"]
+        "displayName": "Putty Paper Canvas",
+        "canonical": "#F4EFE6",
+        "tonalRamp": ["#FFFFFF", "#F4EFE6", "#E7DFD1", "#D6CCB9", "#C2B6A1"]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Jet Lithographic Ink",
-        "canonical": "#111111",
-        "tonalRamp": ["#111111", "#22211E", "#35332E", "#494640", "#5E5A52"]
+        "displayName": "Espresso Architectural Ink",
+        "canonical": "#141210",
+        "tonalRamp": ["#141210", "#26231F", "#39352E", "#4E4940", "#625C51"]
       },
       "forest-500": {
         "role": "semantic",
-        "displayName": "Forest Signal",
-        "canonical": "#147D52",
-        "tonalRamp": ["#E7F5EE", "#CBEBD9", "#98D7B5", "#147D52", "#0A4B30"]
-      },
-      "ochre-400": {
-        "role": "semantic",
-        "displayName": "Drafting Ochre",
-        "canonical": "#FFD029",
-        "tonalRamp": ["#FFF8DB", "#FFEFB3", "#FFD029", "#F5B700", "#CC9600"]
+        "displayName": "Botanical Mint",
+        "canonical": "#16855A",
+        "tonalRamp": ["#E6F7EF", "#C4ECD9", "#8EDBB8", "#16855A", "#0A4F34"]
       },
       "cobalt-500": {
         "role": "semantic",
-        "displayName": "Blueprint Cobalt",
-        "canonical": "#0047AB",
-        "tonalRamp": ["#EBF1FA", "#D4E1F5", "#0047AB", "#00388A"]
+        "displayName": "Editorial Sky Cobalt",
+        "canonical": "#1D5FD6",
+        "tonalRamp": ["#E9F2FF", "#CFE2FF", "#9EC5FE", "#1D5FD6", "#0E367D"]
+      },
+      "peach-100": {
+        "role": "semantic",
+        "displayName": "Matte Peach Clay",
+        "canonical": "#FFE0D6",
+        "tonalRamp": ["#FFF2EE", "#FFE0D6", "#FFC2AE", "#FF9A7B"]
       },
       "crimson-500": {
         "role": "semantic",
         "displayName": "Crimson Alert",
         "canonical": "#D92D20",
-        "tonalRamp": ["#FEECEB", "#FCD5D2", "#D92D20", "#8A1810"]
+        "tonalRamp": ["#FEECEB", "#FAD4D1", "#D92D20", "#8A1810"]
       }
     },
     "typographyMeta": {
@@ -52,17 +58,18 @@
       "headline": { "displayName": "Archivo Bold/Extrabold", "purpose": "Page titles, modal headers, and buttons." },
       "body": { "displayName": "Archivo Medium", "purpose": "Operational UI copy, descriptions, and chat bubbles." },
       "label": { "displayName": "Martian Mono", "purpose": "Tabular metrics, timestamps, OTP boxes, and role stamps." },
-      "micro": { "displayName": "Martian Mono Compact", "purpose": "Dense counters, square tags, and 10px telemetry stamps." }
+      "micro": { "displayName": "Martian Mono Compact", "purpose": "Dense counters, squircle tags, and 10px telemetry stamps." }
     },
     "shadows": [
-      { "name": "brutal-xs", "value": "2px 2px 0px 0px #111111", "purpose": "Interactive buttons, focused inputs, search bar, task cards." },
-      { "name": "brutal-sm", "value": "3px 3px 0px 0px #111111", "purpose": "Stat widgets and project directory cards." },
-      { "name": "brutal-md", "value": "4px 4px 0px 0px #111111", "purpose": "Kanban columns, ledger tables, dropdowns, toasts." },
-      { "name": "brutal-lg", "value": "6px 6px 0px 0px #111111", "purpose": "Modals, chat workspace shell, command popovers." },
-      { "name": "brutal-xl", "value": "8px 8px 0px 0px #111111", "purpose": "Auth containers, landing specimen frame, search modal." }
+      { "name": "clay-xs", "value": "2px 2px 0px 0px #141210, inset 0px 2px 0px 0px rgba(255,255,255,0.65), inset 0px -2px 0px 0px rgba(20,18,16,0.12)", "purpose": "Small interactive chips, search trigger, badges, and task cards." },
+      { "name": "clay-sm", "value": "4px 4px 0px 0px #141210, inset 0px 3px 0px 0px rgba(255,255,255,0.8), inset 0px -3px 0px 0px rgba(20,18,16,0.10)", "purpose": "Buttons, stat widgets, project cards, and chat bubbles." },
+      { "name": "clay-md", "value": "5px 5px 0px 0px #141210, inset 0px 4px 0px 0px rgba(255,255,255,0.85), inset 0px -4px 0px 0px rgba(20,18,16,0.10)", "purpose": "Kanban columns, ledger panels, dropdowns, floating toasts." },
+      { "name": "clay-lg", "value": "7px 7px 0px 0px #141210, inset 0px 5px 0px 0px rgba(255,255,255,0.85), inset 0px -4px 0px 0px rgba(20,18,16,0.12)", "purpose": "Dashboard containers, chat workspace shell, popovers." },
+      { "name": "clay-xl", "value": "9px 9px 0px 0px #141210, inset 0px 5px 0px 0px rgba(255,255,255,0.85), inset 0px -5px 0px 0px rgba(20,18,16,0.12)", "purpose": "Modals, drawers, split auth poster cards, landing specimen." },
+      { "name": "clay-well", "value": "inset 3px 3px 0px 0px rgba(20,18,16,0.12), inset -2px -2px 0px 0px rgba(255,255,255,0.85)", "purpose": "Recessed form inputs, tab trays, and progress tracks." }
     ],
     "motion": [
-      { "name": "mechanical-snap", "value": "100ms ease-out", "purpose": "Instant button press displacement and active lane transitions." }
+      { "name": "clay-spring", "value": "100ms ease-out", "purpose": "Crisp tactile press displacement and hover lift." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -73,40 +80,40 @@
   },
   "components": [
     {
-      "name": "Primary Signal Button",
+      "name": "Primary Clay Signal Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "High-contrast Signal Vermilion CTA with mechanical press displacement.",
+      "description": "High-contrast Signal Vermilion squircle button with tactile clay bevel and solid espresso offset shadow.",
       "html": "<button class=\"ds-btn-primary\">NEW TASK</button>",
-      "css": ".ds-btn-primary { background: #FF4D00; color: #111111; border: 2px solid #111111; border-radius: 0; padding: 10px 16px; font-family: 'Archivo', sans-serif; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 2px 2px 0 0 #111111; transition: all 0.1s; cursor: pointer; } .ds-btn-primary:hover { background: #E04300; transform: translate(-1px, -1px); box-shadow: 3px 3px 0 0 #111111; } .ds-btn-primary:active { transform: translate(2px, 2px); box-shadow: none; }"
+      "css": ".ds-btn-primary { background: #FF521B; color: #141210; border: 2px solid #141210; border-radius: 12px; padding: 10px 18px; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 4px 4px 0 0 #141210, inset 0 3px 0 0 rgba(255,255,255,0.45), inset 0 -3px 0 0 rgba(120,25,0,0.38); transition: all 0.1s; cursor: pointer; }"
     },
     {
-      "name": "Structural Card",
+      "name": "Sculpted Matte Card",
       "kind": "card",
       "refersTo": "card",
-      "description": "Stark white container framed in 2px jet ink with solid offset shadow.",
+      "description": "Rounded squircle container framed in 2px espresso ink with clay highlight bevel and solid offset drop.",
       "html": "<div class=\"ds-card\">ACTIVE PROJECTS // 04</div>",
-      "css": ".ds-card { background: #FFFFFF; color: #111111; border: 2px solid #111111; border-radius: 0; padding: 20px; box-shadow: 4px 4px 0 0 #111111; }"
+      "css": ".ds-card { background: #FFFFFF; color: #141210; border: 2px solid #141210; border-radius: 16px; padding: 20px; box-shadow: 5px 5px 0 0 #141210, inset 0 4px 0 0 rgba(255,255,255,0.85), inset 0 -4px 0 0 rgba(20,18,16,0.10); }"
     }
   ],
   "narrative": {
-    "northStar": "The Structural Drafting Ledger",
-    "overview": "Raw drafting paper and signal vermilion Neo-Brutalist interface crafted strictly with 0px corners, 2px jet-ink strokes, Archivo typography, and Martian Mono tabular data.",
+    "northStar": "Sculpted Matte Ceramic & Ink",
+    "overview": "Tactile claymorphism and vibrant matte maximalist blocking grounded in 2px espresso ink strokes and clean geometric clarity.",
     "keyCharacteristics": [
-      "Zero corner rounding across every primitive and overlay",
-      "Hard offset shadows without blur halos",
-      "Zero purple, zero gradients, zero frosted-glass blur"
+      "Squircle rounded-lg/xl/2xl/3xl clay forms replacing harsh flat 0px boxes",
+      "Layered inset top/bottom bevels combined with solid #141210 brutalist drop shadows",
+      "Vivid matte color blocks (Ochre, Mint, Sky Cobalt, Peach) with zero purple gradients or blur chrome"
     ],
     "rules": [
-      { "name": "The Zero-Purple & Zero-Gradient Rule", "body": "Never introduce purple, violet, neon glow, or gradient surface washes.", "section": "colors" },
-      { "name": "The Sharp Geometry Rule", "body": "All border radii resolve to 0px; tags remain rectangular utility stamps.", "section": "shapes" }
+      { "name": "The Zero-Purple & Zero-Gradient Rule", "body": "Never introduce purple, violet, neon glow, or gradient CSS background washes.", "section": "colors" },
+      { "name": "The Sculpted Clay & Ink Rule", "body": "Pair playful rounded-xl/2xl/3xl corners and recessed clay wells with crisp 2px #141210 outlines.", "section": "shapes" }
     ],
     "dos": [
-      "Do separate table rows and ledger lists with shared 2px solid #111111 borders.",
+      "Do contrast vivid matte ceramic panels (ochre, forest, cobalt, peach) with clean white inset value windows.",
       "Do use Martian Mono with tabular-nums for all metrics, dates, and status telemetry."
     ],
     "donts": [
-      "Don't add rounded-full pill clutter, gradients, or backdrop-blur overlays.",
+      "Don't add unnecessary rounded-full button clutter, neon glows, gradients, or backdrop-blur overlays.",
       "Don't place uppercase eyebrow labels above page headings."
     ]
   }

@@ -5,28 +5,28 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg-canvas: #F4F1EA;
-    --bg-well: #E8E3D8;
+    --bg-canvas: #F4EFE6;
+    --bg-well: #E7DFD1;
     --bg-surface: #FFFFFF;
-    --ink: #111111;
-    --signal: #FF4D00;
+    --ink: #141210;
+    --signal: #FF521B;
   }
 
   * {
-    border-color: #111111;
+    border-color: #141210;
   }
 
   body {
-    background-color: #F4F1EA;
-    color: #111111;
+    background-color: #F4EFE6;
+    color: #141210;
     font-family: 'Archivo', system-ui, sans-serif;
-    caret-color: #FF4D00;
+    caret-color: #FF521B;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Archivo', sans-serif;
-    color: #111111;
+    color: #141210;
     letter-spacing: -0.025em;
   }
 
@@ -34,37 +34,37 @@
     font-family: 'Martian Mono', monospace;
   }
 
-  /* High-contrast accessible focus ring matching the brutalist vocabulary */
   :focus-visible {
-    outline: 2px solid #FF4D00;
+    outline: 2.5px solid #FF521B;
     outline-offset: 2px;
   }
 }
 
-/* Brutalist text selection */
+/* Tactile selection accent */
 ::selection {
-  background-color: #FF4D00;
-  color: #111111;
+  background-color: #FFD23F;
+  color: #141210;
 }
 
-/* Architectural 0px flat scrollbars */
+/* Chunky sculpted scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #E8E3D8;
-  border-left: 2px solid #111111;
+  background: #E7DFD1;
+  border-left: 2px solid #141210;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #111111;
-  border: 2px solid #E8E3D8;
+  background: #141210;
+  border: 2px solid #E7DFD1;
+  border-radius: 8px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF4D00;
+  background: #FF521B;
 }
 
 .tabular-nums {

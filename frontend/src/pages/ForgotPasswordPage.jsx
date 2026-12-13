@@ -86,47 +86,88 @@ export const ForgotPasswordPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md space-y-6">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="inline-flex items-center gap-3">
-            <div className="w-10 h-10 bg-signal border-2 border-ink shadow-brutal-xs text-ink flex items-center justify-center font-display text-lg">
-              TF
-            </div>
-            <span className="font-display text-2xl uppercase text-ink tracking-tight">
-              TeamFlow
-            </span>
-          </Link>
-          <span className="font-mono text-[11px] font-bold uppercase px-2 py-1 border-2 border-ink bg-white">
-            AUTH // RECOVERY
-          </span>
-        </div>
+    <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        {/* Left Peach Ceramic Recovery Panel */}
+        <div className="hidden lg:flex lg:col-span-5 bg-peach-100 border-2 border-ink rounded-3xl shadow-clay-xl p-7 flex-col justify-between text-left">
+          <div className="space-y-5">
+            <Link to="/" className="inline-flex items-center gap-3 group">
+              <div className="w-11 h-11 bg-signal border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 group-hover:rotate-0 transition-transform text-ink flex items-center justify-center font-display text-lg">
+                TF
+              </div>
+              <span className="font-display text-2xl uppercase text-ink tracking-tight">
+                TeamFlow
+              </span>
+            </Link>
 
-        <div className="bg-white border-2 border-ink shadow-brutal-xl">
-          <div className="px-6 py-5 bg-paper-100 border-b-2 border-ink text-left">
-            <h1 className="text-xl font-display uppercase text-ink tracking-tight">
-              {step === 'request'
-                ? 'Reset Password'
-                : step === 'reset'
-                ? 'Verify Recovery Code'
-                : 'Credentials Updated'}
-            </h1>
-            <p className="text-xs font-medium text-ink-600 mt-1">
-              {step === 'request'
-                ? 'Provide your account email to receive a 6-digit recovery token.'
-                : step === 'reset'
-                ? `Enter the 6-digit code sent to ${email} and set a new password.`
-                : 'Your password has been rotated cleanly.'}
-            </p>
+            <div className="space-y-2.5 pt-2">
+              <span className="inline-block font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg border-2 border-ink bg-white shadow-clay-xs">
+                TOKEN ROTATION
+              </span>
+              <h2 className="text-3xl font-display uppercase text-ink leading-[1.03] tracking-tight">
+                Secure key recovery.
+              </h2>
+              <p className="text-xs font-semibold text-ink-700 leading-relaxed">
+                Receive a one-time hashed recovery token via Brevo email and restore access safely without losing active project states.
+              </p>
+            </div>
           </div>
 
-          <div className="p-6 sm:p-8 space-y-5 text-left">
-            {formError && (
-              <div className="p-3.5 bg-crimson-50 border-2 border-ink shadow-brutal-xs flex items-start gap-2.5 text-xs font-semibold text-crimson-700">
-                <AlertCircle className="w-4 h-4 text-crimson-600 shrink-0 mt-0.5 stroke-[2.5]" />
-                <div className="leading-relaxed">{formError}</div>
+          <div className="bg-white border-2 border-ink rounded-2xl p-4 shadow-clay-sm -rotate-1 space-y-1">
+            <span className="font-mono text-[10px] font-bold uppercase text-signal-700 block">
+              SECURITY CHECK
+            </span>
+            <p className="text-xs font-bold text-ink">
+              Single-use 6-digit recovery code expires automatically after window timeout.
+            </p>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
+          <div className="flex lg:hidden items-center justify-between">
+            <Link to="/" className="inline-flex items-center gap-3">
+              <div className="w-10 h-10 bg-signal border-2 border-ink rounded-xl shadow-clay-xs -rotate-3 text-ink flex items-center justify-center font-display text-lg">
+                TF
               </div>
-            )}
+              <span className="font-display text-2xl uppercase text-ink tracking-tight">
+                TeamFlow
+              </span>
+            </Link>
+            <span className="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-xl border-2 border-ink bg-peach-100 shadow-clay-xs">
+              AUTH // RECOVERY
+            </span>
+          </div>
+
+          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-xl overflow-hidden">
+            <div className="px-6 py-5 bg-peach-100 border-b-2 border-ink text-left flex items-center justify-between gap-3">
+              <div>
+                <h1 className="text-xl font-display uppercase text-ink tracking-tight">
+                  {step === 'request'
+                    ? 'Reset Password'
+                    : step === 'reset'
+                    ? 'Verify Recovery Code'
+                    : 'Credentials Updated'}
+                </h1>
+                <p className="text-xs font-medium text-ink-700 mt-1">
+                  {step === 'request'
+                    ? 'Provide your account email to receive a 6-digit recovery token.'
+                    : step === 'reset'
+                    ? `Enter the 6-digit code sent to ${email} and set a new password.`
+                    : 'Your password has been rotated cleanly.'}
+                </p>
+              </div>
+              <span className="hidden sm:inline-block font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg border-2 border-ink bg-white shadow-clay-xs shrink-0">
+                RECOVERY
+              </span>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-5 text-left">
+              {formError && (
+                <div className="p-3.5 bg-crimson-50 border-2 border-ink rounded-2xl shadow-clay-xs flex items-start gap-2.5 text-xs font-semibold text-crimson-700">
+                  <AlertCircle className="w-4 h-4 text-crimson-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                  <div className="leading-relaxed">{formError}</div>
+                </div>
+              )}
 
             {step === 'request' && (
               <form onSubmit={handleRequestReset} className="space-y-4">
@@ -243,7 +284,7 @@ export const ForgotPasswordPage = () => {
 
             {step === 'completed' && (
               <div className="text-center space-y-4 py-2">
-                <div className="w-12 h-12 bg-forest-500 border-2 border-ink shadow-brutal-xs text-white flex items-center justify-center mx-auto">
+                <div className="w-12 h-12 bg-forest-500 border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 text-white flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6 stroke-[2.5]" />
                 </div>
                 <div className="space-y-1">
@@ -275,6 +316,7 @@ export const ForgotPasswordPage = () => {
               </Link>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

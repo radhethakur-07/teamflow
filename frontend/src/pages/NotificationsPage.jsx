@@ -78,7 +78,7 @@ export const NotificationsPage = () => {
       />
 
       {/* Notification List */}
-      <div className="bg-white border-2 border-ink shadow-brutal-md divide-y-2 divide-ink overflow-hidden">
+      <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md divide-y-2 divide-ink overflow-hidden">
         {filteredNotifications.length > 0 ? (
           filteredNotifications.map((n) => {
             const Icon = getTypeIcon(n.type);
@@ -98,12 +98,12 @@ export const NotificationsPage = () => {
               <div
                 key={notifId}
                 onClick={() => markNotificationRead(notifId)}
-                className={`p-4 flex items-start gap-4 hover:bg-paper-50 transition-colors cursor-pointer ${
-                  !n.read ? 'bg-signal-50' : 'bg-white'
+                className={`p-4 flex items-start gap-4 hover:bg-ochre-50 transition-colors cursor-pointer ${
+                  !n.read ? 'bg-peach-50' : 'bg-white'
                 }`}
               >
                 <div
-                  className={`w-10 h-10 border-2 border-ink flex items-center justify-center flex-shrink-0 ${
+                  className={`w-10 h-10 border-2 border-ink rounded-xl shadow-clay-xs -rotate-2 flex items-center justify-center flex-shrink-0 ${
                     !n.read
                       ? 'bg-signal text-ink'
                       : 'bg-paper-100 text-ink'
@@ -141,7 +141,7 @@ export const NotificationsPage = () => {
                 </div>
 
                 {!n.read && (
-                  <span className="w-2.5 h-2.5 bg-signal border border-ink flex-shrink-0 mt-1.5" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-signal border border-ink flex-shrink-0 mt-1.5" />
                 )}
               </div>
             );
