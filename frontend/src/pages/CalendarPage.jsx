@@ -122,65 +122,65 @@ export const CalendarPage = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Calendar Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b-2 border-ink">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-paper-200">
         <div>
-          <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
+          <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
             Delivery Calendar
           </h1>
-          <p className="text-xs font-mono font-medium text-ink-600 mt-1">
-            TASK DEADLINES, SPRINT TARGETS, AND PROJECT MILESTONES
+          <p className="text-sm text-ink-500 mt-1">
+            Track task due dates, sprint schedules, and project milestones.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Tactile Clay View Mode Toggle */}
-          <div className="inline-flex items-center gap-1 p-1 bg-paper-100 border-2 border-ink rounded-2xl shadow-clay-well">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* View Mode Toggle */}
+          <div className="inline-flex items-center gap-0.5 p-1 bg-paper-100 border border-paper-200 rounded-xl">
             <button
               type="button"
               onClick={() => setViewMode('month')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 viewMode === 'month'
-                  ? 'bg-ochre-400 text-ink border-2 border-ink shadow-clay-xs'
-                  : 'bg-transparent text-ink-600 border-2 border-transparent hover:bg-white hover:text-ink'
+                  ? 'bg-white text-ink font-semibold shadow-xs'
+                  : 'text-ink-600 hover:text-ink'
               }`}
             >
-              <LayoutGrid className="w-3.5 h-3.5 stroke-[2.25]" />
+              <LayoutGrid className="w-3.5 h-3.5 stroke-[2]" />
               <span>Month</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('week')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-bold uppercase transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 viewMode === 'week'
-                  ? 'bg-ochre-400 text-ink border-2 border-ink shadow-clay-xs'
-                  : 'bg-transparent text-ink-600 border-2 border-transparent hover:bg-white hover:text-ink'
+                  ? 'bg-white text-ink font-semibold shadow-xs'
+                  : 'text-ink-600 hover:text-ink'
               }`}
             >
-              <Columns className="w-3.5 h-3.5 stroke-[2.25]" />
+              <Columns className="w-3.5 h-3.5 stroke-[2]" />
               <span>Week</span>
             </button>
           </div>
 
           {/* Navigation Controls */}
-          <div className="inline-flex items-center bg-white border-2 border-ink rounded-2xl shadow-clay-xs overflow-hidden">
+          <div className="inline-flex items-center bg-white border border-paper-200 rounded-xl shadow-xs overflow-hidden">
             <button
               type="button"
               onClick={handlePrev}
-              className="p-2 text-ink hover:bg-ochre-400 border-r-2 border-ink transition-colors"
+              className="p-2 text-ink-600 hover:text-ink hover:bg-paper-50 border-r border-paper-200 transition-colors"
               aria-label="Previous period"
             >
-              <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
+              <ChevronLeft className="w-4 h-4 stroke-[2]" />
             </button>
-            <span className="text-xs font-mono font-bold uppercase text-ink px-4 whitespace-nowrap tabular-nums">
+            <span className="text-xs font-heading font-semibold text-ink px-4 whitespace-nowrap tabular-nums">
               {getHeaderLabel()}
             </span>
             <button
               type="button"
               onClick={handleNext}
-              className="p-2 text-ink hover:bg-ochre-400 border-l-2 border-ink transition-colors"
+              className="p-2 text-ink-600 hover:text-ink hover:bg-paper-50 border-l border-paper-200 transition-colors"
               aria-label="Next period"
             >
-              <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+              <ChevronRight className="w-4 h-4 stroke-[2]" />
             </button>
           </div>
 
@@ -192,11 +192,11 @@ export const CalendarPage = () => {
 
       {/* MONTH VIEW */}
       {viewMode === 'month' && (
-        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
             <div className="min-w-[700px]">
               {/* Days of Week Row */}
-              <div className="grid grid-cols-7 border-b-2 border-ink bg-ochre-100 text-center py-2.5 text-[11px] font-mono font-bold uppercase tracking-wider text-ink divide-x-2 divide-ink">
+              <div className="grid grid-cols-7 border-b border-paper-200 bg-paper-50 text-center py-2.5 text-xs font-heading font-semibold text-ink-600 divide-x divide-paper-200">
                 {weekDays.map((d) => (
                   <div key={d}>{d}</div>
                 ))}
@@ -207,7 +207,7 @@ export const CalendarPage = () => {
                 {paddingDays.map((p) => (
                   <div
                     key={`pad-${p}`}
-                    className="min-h-[115px] p-2 bg-paper-100 border-b-2 border-r-2 border-ink"
+                    className="min-h-[115px] p-2 bg-paper-50/40 border-b border-r border-paper-200"
                   />
                 ))}
 
@@ -223,23 +223,23 @@ export const CalendarPage = () => {
                   return (
                     <div
                       key={day}
-                      className={`min-h-[115px] p-2 space-y-1.5 border-b-2 border-r-2 border-ink transition-colors hover:bg-ochre-50/50 ${
-                        isToday ? 'bg-peach-50' : 'bg-white'
+                      className={`min-h-[115px] p-2 space-y-1.5 border-b border-r border-paper-200 transition-colors hover:bg-paper-50/50 ${
+                        isToday ? 'bg-signal-50/35' : 'bg-white'
                       }`}
                     >
                       <div className="flex items-center justify-between">
                         <span
-                          className={`inline-flex items-center justify-center w-6 h-6 rounded-lg text-xs font-mono font-bold tabular-nums border ${
+                          className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-mono font-semibold tabular-nums ${
                             isToday
-                              ? 'bg-signal text-ink border-ink shadow-clay-xs'
-                              : 'text-ink border-transparent'
+                              ? 'bg-signal text-white'
+                              : 'text-ink-700'
                           }`}
                         >
                           {day}
                         </span>
 
                         {dayTasks.length + dayProjects.length > 0 && (
-                          <span className="text-[10px] font-mono font-bold tabular-nums bg-paper-100 border border-ink rounded-md px-1.5">
+                          <span className="text-[10px] font-mono font-medium tabular-nums bg-paper-100 text-ink-600 rounded px-1.5 py-0.5">
                             {dayTasks.length + dayProjects.length}
                           </span>
                         )}
@@ -249,10 +249,10 @@ export const CalendarPage = () => {
                         {dayProjects.map((p) => (
                           <div
                             key={`proj-${p._id || p.id}`}
-                            className="w-full text-left px-1.5 py-1 rounded-lg text-[10px] font-mono font-bold truncate flex items-center gap-1 bg-ochre-400 text-ink border border-ink shadow-clay-xs"
+                            className="w-full text-left px-2 py-1 rounded-md text-[11px] font-medium truncate flex items-center gap-1 bg-ochre-50 text-ochre-700 border border-ochre-200"
                             title={`Project Deadline: ${p.name}`}
                           >
-                            <FolderKanban className="w-3 h-3 shrink-0 stroke-[2.5]" />
+                            <FolderKanban className="w-3 h-3 shrink-0 stroke-[2]" />
                             <span className="truncate">{p.name}</span>
                           </div>
                         ))}
@@ -262,7 +262,7 @@ export const CalendarPage = () => {
                             key={t._id || t.id}
                             type="button"
                             onClick={() => setSelectedTask(t)}
-                            className="w-full text-left px-1.5 py-1 rounded-lg text-[11px] font-bold truncate block bg-paper-100 hover:bg-ochre-100 text-ink border border-ink transition-colors"
+                            className="w-full text-left px-2 py-1 rounded-md text-[11px] font-medium truncate block bg-paper-100 hover:bg-signal-50 hover:text-signal-700 text-ink transition-colors"
                           >
                             <span className="truncate">{t.title}</span>
                           </button>
@@ -279,9 +279,9 @@ export const CalendarPage = () => {
 
       {/* WEEKLY TIMELINE VIEW */}
       {viewMode === 'week' && (
-        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
           <div className="overflow-x-auto">
-            <div className="grid grid-cols-7 divide-x-2 divide-ink min-h-[500px] min-w-[780px]">
+            <div className="grid grid-cols-7 divide-x divide-paper-200 min-h-[500px] min-w-[780px]">
               {activeWeekDates.map((dayDate, idx) => {
                 const dayTasks = getTasksForDate(dayDate);
                 const dayProjects = getProjectsForDate(dayDate);
@@ -293,34 +293,34 @@ export const CalendarPage = () => {
                 return (
                   <div
                     key={idx}
-                    className={`flex flex-col ${isToday ? 'bg-peach-50' : 'bg-white'}`}
+                    className={`flex flex-col ${isToday ? 'bg-signal-50/25' : 'bg-white'}`}
                   >
                     {/* Day Header */}
                     <div
-                      className={`p-3 text-center border-b-2 border-ink ${
-                        isToday ? 'bg-signal text-ink' : 'bg-ochre-100 text-ink'
+                      className={`p-3 text-center border-b border-paper-200 ${
+                        isToday ? 'bg-signal-50 text-signal-700' : 'bg-paper-50 text-ink'
                       }`}
                     >
-                      <span className="text-[11px] font-mono font-bold uppercase tracking-wider block">
+                      <span className="text-[11px] font-medium uppercase tracking-wide block">
                         {weekDays[dayDate.getDay()]}
                       </span>
-                      <span className="inline-block mt-0.5 text-lg font-display tabular-nums">
+                      <span className="inline-block mt-0.5 text-lg font-heading font-bold tabular-nums">
                         {dayDate.getDate()}
                       </span>
                     </div>
 
                     {/* Day Timeline Column */}
-                    <div className="p-2.5 space-y-2.5 flex-1 overflow-y-auto">
+                    <div className="p-2.5 space-y-2 flex-1 overflow-y-auto">
                       {dayProjects.map((p) => (
                         <div
                           key={`week-proj-${p._id || p.id}`}
-                          className="p-2.5 bg-ochre-400 border-2 border-ink rounded-2xl text-ink space-y-1 shadow-clay-xs"
+                          className="p-2.5 bg-ochre-50 border border-ochre-200 rounded-xl text-ochre-700 space-y-1"
                         >
-                          <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase">
-                            <FolderKanban className="w-3 h-3 stroke-[2.5]" />
+                          <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase">
+                            <FolderKanban className="w-3 h-3 stroke-[2]" />
                             <span>Milestone</span>
                           </div>
-                          <div className="font-heading font-extrabold text-xs truncate">
+                          <div className="font-heading font-semibold text-xs truncate text-ink">
                             {p.name}
                           </div>
                         </div>
@@ -330,41 +330,40 @@ export const CalendarPage = () => {
                         <div
                           key={`week-task-${t._id || t.id}`}
                           onClick={() => setSelectedTask(t)}
-                          className="p-2.5 bg-white hover:bg-ochre-50 border-2 border-ink rounded-2xl cursor-pointer transition-colors space-y-1.5 shadow-clay-xs group"
+                          className="p-2.5 bg-white hover:bg-paper-50 border border-paper-200 rounded-xl cursor-pointer transition-colors space-y-1.5 shadow-xs group"
                         >
-                        <div className="flex items-center justify-between gap-1">
-                          <Badge
-                            variant={
-                              t.priority === 'urgent'
-                                ? 'crimson'
-                                : t.priority === 'high'
-                                ? 'signal'
-                                : 'ink'
-                            }
-                            size="sm"
-                          >
-                            {t.priority}
-                          </Badge>
-                          <span className="text-[10px] font-mono font-bold uppercase text-ink-500">
-                            {t.column}
-                          </span>
+                          <div className="flex items-center justify-between gap-1">
+                            <Badge
+                              variant={
+                                t.priority === 'urgent'
+                                  ? 'crimson'
+                                  : t.priority === 'high'
+                                  ? 'signal'
+                                  : 'ink'
+                              }
+                              size="sm"
+                              className="capitalize"
+                            >
+                              {t.priority}
+                            </Badge>
+                            <span className="text-[10px] capitalize text-ink-400">
+                              {t.column}
+                            </span>
+                          </div>
+
+                          <h4 className="text-xs font-heading font-semibold text-ink group-hover:text-signal transition-colors line-clamp-2">
+                            {t.title}
+                          </h4>
                         </div>
+                      ))}
 
-                        <h4 className="text-xs font-heading font-bold text-ink group-hover:text-signal transition-colors line-clamp-2">
-                          {t.title}
-                        </h4>
-                      </div>
-                    ))}
-
-                    {dayTasks.length === 0 && dayProjects.length === 0 && (
-                      <div className="h-full flex items-center justify-center text-center p-3">
-                        <span className="text-[11px] font-mono text-ink-400 uppercase">
-                          —
-                        </span>
-                      </div>
-                    )}
+                      {dayTasks.length === 0 && dayProjects.length === 0 && (
+                        <div className="h-full flex items-center justify-center text-center p-3">
+                          <span className="text-xs text-ink-400">&mdash;</span>
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
                 );
               })}
             </div>
@@ -383,19 +382,19 @@ export const CalendarPage = () => {
         >
           <div className="space-y-4 text-left">
             <div className="flex items-center gap-2">
-              <Badge variant="signal" size="sm">
+              <Badge variant="signal" size="sm" className="capitalize">
                 Priority: {selectedTask.priority}
               </Badge>
-              <Badge variant="ink" size="sm">
+              <Badge variant="ink" size="sm" className="capitalize">
                 Status: {selectedTask.column}
               </Badge>
             </div>
 
-            <p className="text-xs font-medium text-ink leading-relaxed bg-paper-50 p-3.5 border-2 border-ink rounded-2xl shadow-clay-well">
+            <p className="text-xs text-ink-700 leading-relaxed bg-paper-50 p-3.5 border border-paper-200 rounded-xl">
               {selectedTask.description || 'No description provided.'}
             </p>
 
-            <div className="flex justify-end pt-2 border-t-2 border-ink">
+            <div className="flex justify-end pt-2 border-t border-paper-200">
               <Button
                 variant="secondary"
                 size="sm"

@@ -30,34 +30,34 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
   const displayAvatar = user?.avatarUrl || currentUser?.avatar;
 
   return (
-    <header className="sticky top-0 z-30 bg-paper-50 border-b-2 border-ink px-4 md:px-8 py-3 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-paper-200 px-4 md:px-8 py-3 flex items-center justify-between gap-4">
       {/* Left: Mobile menu toggle & Command Search */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileSidebar}
-          className="md:hidden p-2 bg-white border-2 border-ink rounded-xl text-ink shadow-clay-xs hover:bg-ochre-400 active:translate-x-[1px] active:translate-y-[1px] active:shadow-clay-pressed focus-visible:outline-none transition-all"
+          className="md:hidden p-2 bg-white border border-paper-200 rounded-lg text-ink-600 hover:text-ink hover:bg-paper-50 transition-colors focus-visible:outline-none"
           aria-label="Open navigation menu"
         >
-          <Menu className="w-4 h-4 stroke-[2.5]" />
+          <Menu className="w-4 h-4 stroke-[2]" />
         </button>
 
         {/* Global Search Trigger */}
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex items-center gap-2.5 px-3.5 py-2 bg-white border-2 border-ink rounded-xl shadow-clay-xs text-ink-500 hover:bg-ochre-50 hover:text-ink transition-colors text-xs w-44 sm:w-64 md:w-80 text-left focus-visible:outline-none"
+          className="flex items-center gap-2.5 px-3 py-2 bg-paper-50 border border-paper-200 rounded-lg text-ink-500 hover:bg-paper-100/70 hover:text-ink transition-colors text-xs w-44 sm:w-64 md:w-80 text-left focus-visible:outline-none"
         >
-          <Search className="w-4 h-4 flex-shrink-0 text-ink stroke-[2.25]" />
-          <span className="truncate font-medium">Search tasks, projects...</span>
-          <kbd className="ml-auto hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 bg-paper-100 rounded-md text-[10px] text-ink font-mono font-bold border border-ink">
-            CTRL+K
+          <Search className="w-4 h-4 flex-shrink-0 text-ink-400 stroke-[2]" />
+          <span className="truncate">Search tasks, projects...</span>
+          <kbd className="ml-auto hidden sm:inline-flex items-center px-1.5 py-0.5 bg-white rounded text-[10px] text-ink-500 font-mono border border-paper-200">
+            Ctrl K
           </kbd>
         </button>
       </div>
 
       {/* Right Actions: New Task, Notifications & Profile */}
-      <div ref={actionsRef} className="flex items-center gap-3">
+      <div ref={actionsRef} className="flex items-center gap-2.5">
         <Button
           variant="primary"
           size="sm"
@@ -76,12 +76,12 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
               setIsNotifOpen(!isNotifOpen);
               setIsProfileOpen(false);
             }}
-            className="p-2 bg-white border-2 border-ink rounded-xl shadow-clay-xs text-ink hover:bg-ochre-400 transition-all relative focus-visible:outline-none active:translate-x-[1px] active:translate-y-[1px] active:shadow-clay-pressed"
+            className="p-2 bg-white border border-paper-200 rounded-lg text-ink-600 hover:text-ink hover:bg-paper-50 transition-colors relative focus-visible:outline-none"
             aria-label="View notifications"
           >
-            <Bell className="w-4 h-4 stroke-[2.25]" />
+            <Bell className="w-4 h-4 stroke-[2]" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1.5 -right-1.5 min-w-[19px] h-[19px] px-1 bg-signal border-2 border-ink rounded-lg text-[10px] font-mono font-bold text-ink flex items-center justify-center tabular-nums shadow-clay-xs">
+              <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 bg-signal text-white rounded-full text-[10px] font-mono font-bold flex items-center justify-center tabular-nums ring-2 ring-white">
                 {unreadCount > 9 ? '9+' : unreadCount}
               </span>
             )}
@@ -101,7 +101,7 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
               setIsProfileOpen(!isProfileOpen);
               setIsNotifOpen(false);
             }}
-            className="flex items-center border-2 border-ink rounded-xl bg-white hover:bg-ochre-50 shadow-clay-xs hover:-translate-x-[1px] hover:-translate-y-[1px] transition-all focus-visible:outline-none p-0.5"
+            className="flex items-center rounded-full border border-paper-200 bg-white hover:ring-2 hover:ring-signal/20 transition-all focus-visible:outline-none p-0.5"
             aria-label="User profile menu"
           >
             <Avatar
@@ -109,7 +109,6 @@ export const Header = ({ onOpenMobileSidebar, onOpenSearch, onOpenNewTask }) => 
               name={displayName}
               size="sm"
               status="online"
-              className="[&_img]:border-0 [&_div]:border-0"
             />
           </button>
 

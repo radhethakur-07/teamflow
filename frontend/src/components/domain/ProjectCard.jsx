@@ -24,10 +24,10 @@ export const ProjectCard = ({ project }) => {
       : 'ink';
 
   return (
-    <div className="group bg-white border-2 border-ink rounded-3xl shadow-clay-sm hover:shadow-clay-md hover:-translate-x-[1px] hover:-translate-y-[2px] transition-all duration-150 flex flex-col justify-between overflow-hidden text-left">
+    <div className="group bg-white border border-paper-200 rounded-xl shadow-xs hover:shadow-soft hover:border-paper-300 transition-all duration-150 flex flex-col justify-between overflow-hidden text-left">
       {/* Cover Image Banner (if provided) */}
       {project.coverImage && (
-        <div className="h-32 w-full overflow-hidden bg-paper-100 border-b-2 border-ink">
+        <div className="h-32 w-full overflow-hidden bg-paper-100 border-b border-paper-200">
           <img
             src={project.coverImage}
             alt={project.name}
@@ -36,50 +36,50 @@ export const ProjectCard = ({ project }) => {
         </div>
       )}
 
-      {/* Header Accent Bar */}
-      <div className="px-5 py-3 border-b-2 border-ink bg-ochre-100 flex items-center justify-between gap-2">
+      {/* Header Row */}
+      <div className="px-5 pt-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <span
-            className="w-4 h-4 rounded-md border-2 border-ink shadow-clay-xs flex-shrink-0"
-            style={{ backgroundColor: project.color || '#FF521B' }}
+            className="w-2.5 h-2.5 rounded-full flex-shrink-0"
+            style={{ backgroundColor: project.color || '#CA4D2B' }}
           />
-          <span className="text-[10px] font-mono uppercase font-bold tracking-wider text-ink truncate">
+          <span className="text-[11px] font-mono font-medium text-ink-400 truncate">
             PRJ-{String(pId).slice(-4).toUpperCase()}
           </span>
         </div>
 
-        <Badge variant={statusVariant} size="sm">
+        <Badge variant={statusVariant} size="sm" className="capitalize">
           {project.status || 'active'}
         </Badge>
       </div>
 
       {/* Main Content */}
-      <div className="p-5 space-y-4 flex-1 flex flex-col justify-between">
-        <div className="space-y-2">
+      <div className="p-5 pt-3 space-y-4 flex-1 flex flex-col justify-between">
+        <div className="space-y-1.5">
           <Link
             to={`/projects/${pId}`}
-            className="text-lg font-heading font-extrabold text-ink hover:text-signal transition-colors flex items-start justify-between gap-2 leading-tight"
+            className="text-base font-heading font-bold text-ink hover:text-signal transition-colors flex items-start justify-between gap-2 leading-snug"
           >
             <span className="truncate">{project.name}</span>
-            <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5 stroke-[2.5]" />
+            <ArrowUpRight className="w-4 h-4 shrink-0 mt-0.5 text-ink-400 group-hover:text-signal transition-colors" />
           </Link>
-          <p className="text-xs text-ink-600 line-clamp-2 leading-relaxed font-medium">
+          <p className="text-xs text-ink-500 line-clamp-2 leading-relaxed">
             {project.description || 'No project brief provided.'}
           </p>
         </div>
 
-        {/* Sculpted Clay Progress Bar */}
-        <div className="space-y-1.5 pt-2">
-          <div className="flex items-center justify-between text-xs font-mono">
-            <span className="text-ink-600 font-bold uppercase text-[10px]">Completion</span>
-            <span className="font-bold text-ink tabular-nums">
+        {/* Clean Progress Bar */}
+        <div className="space-y-1.5 pt-1">
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-ink-500 font-medium">Progress</span>
+            <span className="font-mono font-semibold text-ink tabular-nums">
               {progressPercent}%
             </span>
           </div>
 
-          <div className="w-full h-3.5 bg-paper-100 border-2 border-ink rounded-xl shadow-clay-well overflow-hidden p-0.5">
+          <div className="w-full h-2 bg-paper-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-forest-500 rounded-lg border border-ink transition-all duration-300"
+              className="h-full bg-forest-500 rounded-full transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -87,9 +87,9 @@ export const ProjectCard = ({ project }) => {
       </div>
 
       {/* Footer Strip */}
-      <div className="px-5 py-3 border-t-2 border-ink bg-paper-50 flex items-center justify-between text-xs font-mono text-ink">
-        <div className="flex items-center gap-1.5 font-bold tabular-nums">
-          <CheckCircle2 className="w-4 h-4 text-forest-500 stroke-[2.25]" />
+      <div className="px-5 py-3 border-t border-paper-200 bg-paper-50/50 flex items-center justify-between text-xs text-ink-600">
+        <div className="flex items-center gap-1.5 font-medium tabular-nums">
+          <CheckCircle2 className="w-3.5 h-3.5 text-forest-500 stroke-[2]" />
           <span>
             {project.completedCount || 0}/{project.taskCount || 0} tasks
           </span>
@@ -98,7 +98,7 @@ export const ProjectCard = ({ project }) => {
         {members.length > 0 ? (
           <AvatarGroup users={members} max={3} size="xs" />
         ) : (
-          <span className="text-[10px] uppercase text-ink-500 font-bold">Unassigned</span>
+          <span className="text-[11px] text-ink-400">Unassigned</span>
         )}
       </div>
     </div>

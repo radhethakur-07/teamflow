@@ -97,36 +97,36 @@ export const DashboardPage = () => {
   return (
     <div className="space-y-8 text-left">
       {/* Top Control Header */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b-2 border-ink">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
-              Operations: {firstName}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-paper-200">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
+              Good to see you, {firstName}
             </h1>
             <Badge variant="signal" size="md">
               {workspace?.name || 'Workspace'}
             </Badge>
           </div>
-          <p className="text-xs font-mono font-medium text-ink-600">
-            LIVE DATABASE AGGREGATIONS & WORKSPACE THROUGHPUT
+          <p className="text-sm text-ink-500">
+            Real-time database aggregations and sprint progress across your workspace.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Tactile Clay Timeframe Tray */}
-          <div className="inline-flex items-center gap-1 p-1 bg-paper-100 border-2 border-ink rounded-2xl shadow-clay-well">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Clean Timeframe Switcher */}
+          <div className="inline-flex items-center gap-0.5 p-1 bg-paper-100 border border-paper-200 rounded-xl">
             {['7d', '30d', '90d', 'all'].map((tf) => (
               <button
                 key={tf}
                 type="button"
                 onClick={() => setTimeframe(tf)}
-                className={`px-3 py-1.5 rounded-xl text-[11px] font-mono font-bold uppercase transition-all ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   timeframe === tf
-                    ? 'bg-ochre-400 text-ink border-2 border-ink shadow-clay-xs'
-                    : 'bg-transparent text-ink-600 border-2 border-transparent hover:bg-white hover:text-ink'
+                    ? 'bg-white text-ink font-semibold shadow-xs'
+                    : 'text-ink-600 hover:text-ink'
                 }`}
               >
-                {tf === '7d' ? '7D' : tf === '30d' ? '30D' : tf === '90d' ? '90D' : 'ALL'}
+                {tf === '7d' ? '7D' : tf === '30d' ? '30D' : tf === '90d' ? '90D' : 'All'}
               </button>
             ))}
           </div>
@@ -155,9 +155,9 @@ export const DashboardPage = () => {
 
       {/* Explicit Analytics Error Banner */}
       {analyticsError && (
-        <div className="p-4 bg-crimson-50 border-2 border-ink rounded-2xl shadow-clay-sm flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 text-xs font-bold text-crimson-700">
-            <AlertCircle className="w-4 h-4 shrink-0 stroke-[2.5]" />
+        <div className="p-4 bg-crimson-50 border border-crimson-200 rounded-xl flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 text-xs font-medium text-crimson-700">
+            <AlertCircle className="w-4 h-4 shrink-0 stroke-[2]" />
             <span>{analyticsError}</span>
           </div>
           <Button variant="secondary" size="sm" onClick={fetchAnalytics}>
@@ -171,7 +171,7 @@ export const DashboardPage = () => {
         <StatWidget
           title="Active Projects"
           value={projects.filter((p) => p.status === 'active').length}
-          change={`${projects.length} TOTAL PROJECTS`}
+          change={`${projects.length} total projects`}
           trend="up"
           color="signal"
           icon={FolderKanban}
@@ -179,7 +179,7 @@ export const DashboardPage = () => {
         <StatWidget
           title="Completion Rate"
           value={`${completionRate}%`}
-          change={`${taskBreakdown.done || 0} OF ${taskBreakdown.total || 0} DONE`}
+          change={`${taskBreakdown.done || 0} of ${taskBreakdown.total || 0} completed`}
           trend={completionRate >= 50 ? 'up' : 'neutral'}
           color="forest"
           icon={CheckCircle2}
@@ -188,7 +188,7 @@ export const DashboardPage = () => {
           title="Overdue Tasks"
           value={overdueSummary.count}
           change={
-            overdueSummary.count === 0 ? 'ON SCHEDULE' : 'IMMEDIATE ACTION NEEDED'
+            overdueSummary.count === 0 ? 'All tasks on schedule' : 'Needs immediate attention'
           }
           trend={overdueSummary.count === 0 ? 'up' : 'down'}
           color={overdueSummary.count > 0 ? 'crimson' : 'ochre'}
@@ -197,30 +197,30 @@ export const DashboardPage = () => {
         <StatWidget
           title="Activity Velocity"
           value={activityVelocity}
-          change="AUDITED TEAM EVENTS"
+          change="Audited team events"
           trend="up"
           color="cobalt"
           icon={Flame}
         />
       </div>
 
-      {/* Workflow Distribution Ledger */}
-      <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
-        <div className="px-5 py-3.5 border-b-2 border-ink bg-ochre-100 flex flex-wrap items-center justify-between gap-2">
+      {/* Workflow Stage Distribution */}
+      <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
+        <div className="px-5 py-4 border-b border-paper-200 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-signal stroke-[2.5]" />
-            <h2 className="text-xs font-heading font-extrabold uppercase tracking-wider text-ink">
-              Workflow Stage Distribution ({taskBreakdown.total} Tasks)
+            <BarChart3 className="w-4 h-4 text-signal stroke-[2]" />
+            <h2 className="text-sm font-heading font-bold text-ink">
+              Workflow Stage Distribution ({taskBreakdown.total} tasks)
             </h2>
           </div>
-          <span className="text-[11px] font-mono font-bold text-ink bg-white border border-ink rounded-lg px-2 py-0.5 uppercase">
-            WINDOW: {timeframe.toUpperCase()}
+          <span className="text-xs font-mono text-ink-500 uppercase">
+            Window: {timeframe}
           </span>
         </div>
 
         <div className="p-5 space-y-4">
-          {/* Sculpted Multi-Stage Progress Track */}
-          <div className="w-full h-6 bg-paper-100 border-2 border-ink rounded-2xl shadow-clay-well overflow-hidden p-0.5 flex gap-0.5">
+          {/* Segmented Progress Bar */}
+          <div className="w-full h-3 bg-paper-100 rounded-full overflow-hidden flex gap-0.5">
             {taskBreakdown.total > 0 ? (
               <>
                 {taskBreakdown.done > 0 && (
@@ -228,7 +228,7 @@ export const DashboardPage = () => {
                     style={{
                       width: `${(taskBreakdown.done / taskBreakdown.total) * 100}%`,
                     }}
-                    className="bg-forest-500 rounded-lg border border-ink transition-all duration-300"
+                    className="bg-forest-500 transition-all duration-300 first:rounded-l-full last:rounded-r-full"
                     title={`Completed: ${taskBreakdown.done}`}
                   />
                 )}
@@ -237,7 +237,7 @@ export const DashboardPage = () => {
                     style={{
                       width: `${(taskBreakdown.review / taskBreakdown.total) * 100}%`,
                     }}
-                    className="bg-cobalt-500 rounded-lg border border-ink transition-all duration-300"
+                    className="bg-cobalt-500 transition-all duration-300 first:rounded-l-full last:rounded-r-full"
                     title={`In Review: ${taskBreakdown.review}`}
                   />
                 )}
@@ -246,7 +246,7 @@ export const DashboardPage = () => {
                     style={{
                       width: `${(taskBreakdown.inprogress / taskBreakdown.total) * 100}%`,
                     }}
-                    className="bg-ochre-400 rounded-lg border border-ink transition-all duration-300"
+                    className="bg-ochre-400 transition-all duration-300 first:rounded-l-full last:rounded-r-full"
                     title={`In Progress: ${taskBreakdown.inprogress}`}
                   />
                 )}
@@ -255,53 +255,51 @@ export const DashboardPage = () => {
                     style={{
                       width: `${(taskBreakdown.todo / taskBreakdown.total) * 100}%`,
                     }}
-                    className="bg-signal rounded-lg border border-ink transition-all duration-300"
+                    className="bg-signal transition-all duration-300 first:rounded-l-full last:rounded-r-full"
                     title={`To Do: ${taskBreakdown.todo}`}
                   />
                 )}
               </>
             ) : (
-              <div className="w-full flex items-center justify-center text-[10px] font-mono font-bold uppercase text-ink-500">
-                No tasks recorded in window
-              </div>
+              <div className="w-full flex items-center justify-center text-[11px] text-ink-400" />
             )}
           </div>
 
-          {/* 4-Card Tactile Legend */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-mono">
-            <div className="p-3 bg-peach-100 border-2 border-ink rounded-2xl shadow-clay-xs flex items-center justify-between gap-2">
+          {/* 4-Column Stage Summary */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-sm bg-signal border border-ink shrink-0" />
-                <span className="font-bold text-ink">TO DO</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-signal shrink-0" />
+                <span className="font-medium text-ink-700">To Do</span>
               </div>
-              <span className="font-extrabold text-ink tabular-nums">
+              <span className="font-mono font-semibold text-ink tabular-nums">
                 {taskBreakdown.todo}
               </span>
             </div>
-            <div className="p-3 bg-ochre-100 border-2 border-ink rounded-2xl shadow-clay-xs flex items-center justify-between gap-2">
+            <div className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-sm bg-ochre-400 border border-ink shrink-0" />
-                <span className="font-bold text-ink">IN PROG</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-ochre-400 shrink-0" />
+                <span className="font-medium text-ink-700">In Progress</span>
               </div>
-              <span className="font-extrabold text-ink tabular-nums">
+              <span className="font-mono font-semibold text-ink tabular-nums">
                 {taskBreakdown.inprogress}
               </span>
             </div>
-            <div className="p-3 bg-cobalt-100 border-2 border-ink rounded-2xl shadow-clay-xs flex items-center justify-between gap-2">
+            <div className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-sm bg-cobalt-500 border border-ink shrink-0" />
-                <span className="font-bold text-ink">REVIEW</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-cobalt-500 shrink-0" />
+                <span className="font-medium text-ink-700">In Review</span>
               </div>
-              <span className="font-extrabold text-ink tabular-nums">
+              <span className="font-mono font-semibold text-ink tabular-nums">
                 {taskBreakdown.review}
               </span>
             </div>
-            <div className="p-3 bg-forest-100 border-2 border-ink rounded-2xl shadow-clay-xs flex items-center justify-between gap-2">
+            <div className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-3 h-3 rounded-sm bg-forest-500 border border-ink shrink-0" />
-                <span className="font-bold text-ink">DONE</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-forest-500 shrink-0" />
+                <span className="font-medium text-ink-700">Completed</span>
               </div>
-              <span className="font-extrabold text-ink tabular-nums">
+              <span className="font-mono font-semibold text-ink tabular-nums">
                 {taskBreakdown.done}
               </span>
             </div>
@@ -309,41 +307,41 @@ export const DashboardPage = () => {
         </div>
       </div>
 
-      {/* Two Column Tactile Ledgers */}
+      {/* Two Column Overview */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Project Completion Ledger */}
-        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden flex flex-col">
-          <div className="px-5 py-3.5 border-b-2 border-ink bg-forest-100 flex items-center justify-between">
+        {/* Project Completion Progress */}
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden flex flex-col">
+          <div className="px-5 py-4 border-b border-paper-200 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-heading font-extrabold uppercase text-ink tracking-tight">
-                Project Progress Ledger
+              <h2 className="text-sm font-heading font-bold text-ink">
+                Project Progress
               </h2>
-              <p className="text-[11px] font-mono text-ink-600">
-                Completion percentage & overdue tracking
+              <p className="text-xs text-ink-500">
+                Completion percentage and overdue indicators
               </p>
             </div>
             <Link
               to="/projects"
-              className="text-xs font-mono font-bold uppercase text-ink hover:bg-ochre-400 inline-flex items-center gap-1 border-2 border-ink rounded-xl bg-white px-3 py-1 shadow-clay-xs transition-colors"
+              className="text-xs font-medium text-signal hover:text-signal-600 inline-flex items-center gap-1 transition-colors"
             >
               <span>Manage</span>
-              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
             </Link>
           </div>
 
-          <div className="divide-y-2 divide-ink flex-1">
+          <div className="divide-y divide-paper-200 flex-1">
             {projectMetrics.map((pm, idx) => (
               <div
                 key={pm.projectId || pm._id || pm.id || idx}
-                className="p-4 space-y-2 bg-white hover:bg-ochre-50/60 transition-colors"
+                className="p-4 space-y-2 hover:bg-paper-50/60 transition-colors"
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-2 min-w-0">
                     <span
-                      className="w-3 h-3 rounded-sm border border-ink shrink-0"
-                      style={{ backgroundColor: pm.color || '#FF521B' }}
+                      className="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={{ backgroundColor: pm.color || '#CA4D2B' }}
                     />
-                    <span className="font-heading font-extrabold text-ink truncate">
+                    <span className="font-heading font-semibold text-ink truncate">
                       {pm.name}
                     </span>
                     {pm.overdueTasks > 0 && (
@@ -352,14 +350,14 @@ export const DashboardPage = () => {
                       </Badge>
                     )}
                   </div>
-                  <span className="font-mono font-bold text-ink tabular-nums shrink-0">
+                  <span className="font-mono font-semibold text-ink tabular-nums shrink-0">
                     {pm.completionPercentage}% ({pm.completedTasks}/{pm.totalTasks})
                   </span>
                 </div>
 
-                <div className="w-full h-3 bg-paper-100 border-2 border-ink rounded-xl shadow-clay-well overflow-hidden p-0.5">
+                <div className="w-full h-2 bg-paper-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-forest-500 rounded-md border border-ink transition-all duration-300"
+                    className="h-full bg-forest-500 rounded-full transition-all duration-300"
                     style={{ width: `${pm.completionPercentage}%` }}
                   />
                 </div>
@@ -367,46 +365,46 @@ export const DashboardPage = () => {
             ))}
 
             {projectMetrics.length === 0 && (
-              <div className="p-8 text-center font-mono text-xs text-ink-500">
+              <div className="p-8 text-center text-xs text-ink-500">
                 No active projects indexed yet.
               </div>
             )}
           </div>
         </div>
 
-        {/* Team Workload Ledger */}
-        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden flex flex-col">
-          <div className="px-5 py-3.5 border-b-2 border-ink bg-cobalt-100 flex items-center justify-between">
+        {/* Team Workload */}
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden flex flex-col">
+          <div className="px-5 py-4 border-b border-paper-200 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-heading font-extrabold uppercase text-ink tracking-tight">
-                Team Workload & Capacity
+              <h2 className="text-sm font-heading font-bold text-ink">
+                Team Workload &amp; Capacity
               </h2>
-              <p className="text-[11px] font-mono text-ink-600">
-                Active queue versus closed tickets
+              <p className="text-xs text-ink-500">
+                Active queue versus completed deliverables
               </p>
             </div>
             <Link
               to="/members"
-              className="text-xs font-mono font-bold uppercase text-ink hover:bg-ochre-400 inline-flex items-center gap-1 border-2 border-ink rounded-xl bg-white px-3 py-1 shadow-clay-xs transition-colors"
+              className="text-xs font-medium text-signal hover:text-signal-600 inline-flex items-center gap-1 transition-colors"
             >
               <span>Roster</span>
-              <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+              <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
             </Link>
           </div>
 
-          <div className="divide-y-2 divide-ink flex-1">
+          <div className="divide-y divide-paper-200 flex-1">
             {teamWorkload.map((tw, idx) => (
               <div
                 key={tw.userId || tw._id || tw.email || idx}
-                className="p-4 flex items-center justify-between gap-3 hover:bg-cobalt-50/40 transition-colors"
+                className="p-4 flex items-center justify-between gap-3 hover:bg-paper-50/60 transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <Avatar name={tw.name} size="sm" />
                   <div className="min-w-0">
-                    <h4 className="text-xs font-heading font-extrabold text-ink truncate">
+                    <h4 className="text-xs font-heading font-semibold text-ink truncate">
                       {tw.name}
                     </h4>
-                    <p className="text-[11px] font-mono text-ink-500 truncate">
+                    <p className="text-[11px] text-ink-500 truncate">
                       {tw.email}
                     </p>
                   </div>
@@ -414,17 +412,17 @@ export const DashboardPage = () => {
 
                 <div className="flex items-center gap-2 shrink-0">
                   <Badge variant="ink" size="sm" title="Active pending tasks">
-                    {tw.activeCount ?? tw.active ?? 0} Active
+                    {tw.activeCount ?? tw.active ?? 0} active
                   </Badge>
                   <Badge variant="forest" size="sm" title="Completed tasks">
-                    {tw.completedCount ?? tw.completed ?? 0} Done
+                    {tw.completedCount ?? tw.completed ?? 0} done
                   </Badge>
                 </div>
               </div>
             ))}
 
             {teamWorkload.length === 0 && (
-              <div className="p-8 text-center font-mono text-xs text-ink-500">
+              <div className="p-8 text-center text-xs text-ink-500">
                 No team task assignments recorded yet.
               </div>
             )}
@@ -432,52 +430,53 @@ export const DashboardPage = () => {
         </div>
       </div>
 
-      {/* High Priority & Urgent Tasks Table */}
+      {/* Urgent & High Priority Queue */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between border-b-2 border-ink pb-2">
+        <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-display uppercase text-ink tracking-tight">
-              Urgent & High Priority Queue
+            <h2 className="text-base font-heading font-bold text-ink">
+              Urgent &amp; High Priority Tasks
             </h2>
-            <p className="text-xs font-mono text-ink-600">
-              Tickets requiring immediate review across workspace boards
+            <p className="text-xs text-ink-500">
+              Tickets requiring prompt review across workspace projects
             </p>
           </div>
 
           <Link
             to="/board"
-            className="text-xs font-mono font-bold uppercase text-ink hover:bg-ochre-400 inline-flex items-center gap-1 border-2 border-ink rounded-xl bg-white px-3 py-1.5 shadow-clay-xs transition-colors"
+            className="text-xs font-medium text-signal hover:text-signal-600 inline-flex items-center gap-1 transition-colors"
           >
             <span>Open Kanban Board</span>
-            <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+            <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
           </Link>
         </div>
 
-        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md divide-y-2 divide-ink overflow-hidden">
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs divide-y divide-paper-200 overflow-hidden">
           {urgentTasks.map((t) => (
             <div
               key={t._id || t.id}
-              className="p-4 flex items-center justify-between gap-4 hover:bg-peach-50 transition-colors"
+              className="p-4 flex items-center justify-between gap-4 hover:bg-paper-50/60 transition-colors"
             >
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <Badge
                     variant={t.priority === 'urgent' ? 'crimson' : 'ochre'}
                     size="sm"
+                    className="capitalize"
                   >
                     {t.priority}
                   </Badge>
-                  <span className="text-sm font-heading font-bold text-ink truncate">
+                  <span className="text-sm font-heading font-semibold text-ink truncate">
                     {t.title}
                   </span>
                 </div>
-                <p className="text-xs text-ink-600 line-clamp-1 font-medium">
+                <p className="text-xs text-ink-500 line-clamp-1">
                   {t.description || 'No description provided'}
                 </p>
               </div>
 
               <div className="shrink-0">
-                <Badge variant="ink" size="sm">
+                <Badge variant="ink" size="sm" className="capitalize">
                   {t.column}
                 </Badge>
               </div>
@@ -485,8 +484,8 @@ export const DashboardPage = () => {
           ))}
 
           {urgentTasks.length === 0 && (
-            <div className="py-10 text-center text-ink-500 font-mono text-xs">
-              Queue clear — no urgent or high-priority tasks pending.
+            <div className="py-10 text-center text-ink-500 text-xs">
+              You&apos;re clear &mdash; no urgent or high-priority tasks pending.
             </div>
           )}
         </div>

@@ -9,23 +9,23 @@ export const Card = ({
   ...props
 }) => {
   const elevations = {
-    none: 'border-2 border-ink bg-white rounded-2xl',
-    sm: 'border-2 border-ink bg-white rounded-2xl shadow-clay-sm',
-    md: 'border-2 border-ink bg-white rounded-2xl shadow-clay-md',
-    lg: 'border-2 border-ink bg-white rounded-3xl shadow-clay-lg',
+    none: 'border border-paper-200 bg-white rounded-xl',
+    sm: 'border border-paper-200 bg-white rounded-xl shadow-xs',
+    md: 'border border-paper-200 bg-white rounded-xl shadow-soft',
+    lg: 'border border-paper-200 bg-white rounded-2xl shadow-elevated',
   };
 
   const paddings = {
     none: 'p-0',
     sm: 'p-4',
     md: 'p-5',
-    lg: 'p-7',
+    lg: 'p-6',
   };
 
   return (
     <div
       className={cn(
-        'transition-transform duration-150 overflow-hidden',
+        'transition-shadow duration-150 overflow-hidden',
         elevations[elevation] || elevations.sm,
         paddings[padding] || paddings.md,
         className

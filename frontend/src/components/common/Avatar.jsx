@@ -11,11 +11,11 @@ export const Avatar = ({
   const [imgError, setImgError] = useState(false);
 
   const sizes = {
-    xs: 'w-6 h-6 text-[10px] rounded-lg',
-    sm: 'w-8 h-8 text-[10px] rounded-xl',
-    md: 'w-9 h-9 text-xs rounded-xl',
-    lg: 'w-11 h-11 text-sm rounded-xl',
-    xl: 'w-16 h-16 text-lg font-extrabold rounded-2xl',
+    xs: 'w-6 h-6 text-[10px]',
+    sm: 'w-8 h-8 text-xs',
+    md: 'w-9 h-9 text-xs',
+    lg: 'w-11 h-11 text-sm',
+    xl: 'w-16 h-16 text-lg font-bold',
   };
 
   const getInitials = (str) => {
@@ -35,14 +35,14 @@ export const Avatar = ({
           alt={name}
           onError={() => setImgError(true)}
           className={cn(
-            'object-cover border-2 border-ink bg-paper-100 shadow-clay-xs',
+            'rounded-full object-cover ring-1 ring-paper-200 bg-paper-100',
             sizes[size] || sizes.md
           )}
         />
       ) : (
         <div
           className={cn(
-            'bg-ochre-400 text-ink font-mono font-bold flex items-center justify-center border-2 border-ink shadow-clay-xs',
+            'rounded-full bg-peach-100 text-signal-700 font-heading font-bold flex items-center justify-center ring-1 ring-signal-200/70',
             sizes[size] || sizes.md
           )}
         >
@@ -53,10 +53,10 @@ export const Avatar = ({
       {status && (
         <span
           className={cn(
-            'absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-sm border-2 border-ink',
+            'absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ring-white',
             status === 'online' && 'bg-forest-500',
-            status === 'busy' && 'bg-signal',
-            status === 'offline' && 'bg-paper-300'
+            status === 'busy' && 'bg-signal-500',
+            status === 'offline' && 'bg-ink-400'
           )}
         />
       )}
@@ -81,13 +81,14 @@ export const AvatarGroup = ({
             src={user.avatar || user.avatarUrl}
             name={user.name}
             size={size}
+            className="ring-2 ring-white rounded-full"
           />
         </div>
       ))}
       {remainingCount > 0 && (
         <div
           className={cn(
-            'bg-ink text-white font-mono font-bold flex items-center justify-center border-2 border-ink rounded-lg text-[10px] tabular-nums shadow-clay-xs',
+            'rounded-full bg-paper-100 text-ink-700 font-mono font-semibold flex items-center justify-center ring-2 ring-white text-[10px] tabular-nums',
             size === 'xs' ? 'w-6 h-6' : size === 'sm' ? 'w-8 h-8' : 'w-9 h-9'
           )}
         >

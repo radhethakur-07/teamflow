@@ -43,21 +43,21 @@ export const WorkspaceSettingsPage = () => {
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
       {/* Header */}
-      <div className="pb-5 border-b-2 border-ink">
-        <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
+      <div className="pb-5 border-b border-paper-200">
+        <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
           Workspace Settings
         </h1>
-        <p className="text-xs font-mono font-medium text-ink-600 mt-1">
-          ORGANIZATION GOVERNANCE FOR {(workspace?.name || 'WORKSPACE').toUpperCase()}
+        <p className="text-sm text-ink-500 mt-1">
+          Manage settings and plan allocation for {workspace?.name || 'your workspace'}.
         </p>
       </div>
 
       <form onSubmit={handleSaveSettings} className="space-y-6">
         {/* General Settings */}
-        <Card padding="none" elevation="md">
-          <div className="px-5 py-3.5 bg-ochre-100 border-b-2 border-ink flex items-center justify-between">
-            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
-              Workspace Specification
+        <Card padding="none" elevation="sm">
+          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center justify-between">
+            <h3 className="font-heading font-semibold text-xs text-ink">
+              General Settings
             </h3>
             <Badge variant="signal" size="sm">
               Owner Tier
@@ -89,7 +89,7 @@ export const WorkspaceSettingsPage = () => {
             />
           </div>
 
-          <div className="px-5 py-3.5 border-t-2 border-ink bg-paper-50 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-paper-200 bg-paper-50/50 flex justify-end">
             <Button
               type="submit"
               variant="primary"
@@ -103,12 +103,12 @@ export const WorkspaceSettingsPage = () => {
         </Card>
 
         {/* Subscription & Tier */}
-        <Card padding="none" elevation="md">
-          <div className="px-5 py-3.5 bg-forest-100 border-b-2 border-ink flex items-center justify-between">
+        <Card padding="none" elevation="sm">
+          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-ink stroke-[2.5]" />
-              <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
-                Plan & Allocation
+              <CreditCard className="w-4 h-4 text-ink-600 stroke-[2]" />
+              <h3 className="font-heading font-semibold text-xs text-ink">
+                Plan &amp; Allocation
               </h3>
             </div>
             <Badge variant="forest" size="sm">
@@ -119,14 +119,14 @@ export const WorkspaceSettingsPage = () => {
           <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
             <div className="space-y-1">
               <div className="flex items-center gap-2.5">
-                <span className="font-display uppercase text-base text-ink">
+                <span className="font-heading font-bold capitalize text-base text-ink">
                   {workspace?.plan || 'Starter'} Tier
                 </span>
-                <span className="text-[11px] font-mono text-ink-600 font-bold">
-                  // UNLIMITED BOARDS
+                <span className="text-xs text-ink-500">
+                  &bull; Unlimited boards
                 </span>
               </div>
-              <p className="text-xs font-mono text-ink-600">
+              <p className="text-xs text-ink-600">
                 Active seats: <strong className="text-ink">{members.length}</strong> members
               </p>
             </div>

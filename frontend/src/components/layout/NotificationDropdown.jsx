@@ -11,11 +11,11 @@ export const NotificationDropdown = ({ isOpen, onClose }) => {
   if (!isOpen) return null;
 
   return (
-    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border-2 border-ink rounded-2xl shadow-clay-lg overflow-hidden z-50 text-left">
+    <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-white border border-paper-200 rounded-2xl shadow-elevated overflow-hidden z-50 text-left">
       {/* Header */}
-      <div className="flex items-center justify-between px-4 py-3 border-b-2 border-ink bg-ochre-100">
+      <div className="flex items-center justify-between px-4 py-3 border-b border-paper-200 bg-paper-50">
         <div className="flex items-center gap-2">
-          <span className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
+          <span className="font-heading font-bold text-xs text-ink">
             Notifications
           </span>
           {unreadCount > 0 && (
@@ -29,16 +29,16 @@ export const NotificationDropdown = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={markAllNotificationsRead}
-            className="text-[11px] font-mono font-bold uppercase text-ink hover:text-signal flex items-center gap-1 transition-colors"
+            className="text-xs font-medium text-signal hover:text-signal-600 flex items-center gap-1 transition-colors"
           >
-            <CheckCheck className="w-3.5 h-3.5 stroke-[2.5]" />
+            <CheckCheck className="w-3.5 h-3.5 stroke-[2]" />
             <span>Mark all read</span>
           </button>
         )}
       </div>
 
       {/* List */}
-      <div className="max-h-80 overflow-y-auto divide-y-2 divide-ink">
+      <div className="max-h-80 overflow-y-auto divide-y divide-paper-200">
         {notifications.length > 0 ? (
           notifications.map((n) => {
             const notifId = n._id || n.id;
@@ -55,30 +55,30 @@ export const NotificationDropdown = ({ isOpen, onClose }) => {
               <div
                 key={notifId}
                 onClick={() => markNotificationRead(notifId)}
-                className={`p-3.5 transition-colors cursor-pointer hover:bg-ochre-50 flex items-start gap-3 ${
-                  !n.read ? 'bg-peach-50' : 'bg-white'
+                className={`p-3.5 transition-colors cursor-pointer hover:bg-paper-50 flex items-start gap-3 ${
+                  !n.read ? 'bg-signal-50/50' : 'bg-white'
                 }`}
               >
                 <div
-                  className={`w-2.5 h-2.5 mt-1 rounded-sm border border-ink flex-shrink-0 ${
-                    !n.read ? 'bg-signal' : 'bg-paper-200'
+                  className={`w-2 h-2 mt-1.5 rounded-full flex-shrink-0 ${
+                    !n.read ? 'bg-signal' : 'bg-paper-300'
                   }`}
                 />
                 <div className="space-y-1 flex-1 min-w-0">
-                  <p className="text-xs font-heading font-bold text-ink leading-snug">
+                  <p className="text-xs font-heading font-semibold text-ink leading-snug">
                     {n.title}
                   </p>
                   <p className="text-xs text-ink-600 line-clamp-2 leading-relaxed">
                     {n.message}
                   </p>
-                  <div className="flex items-center gap-2 pt-1 text-[10px] font-mono text-ink-500">
+                  <div className="flex items-center gap-2 pt-0.5 text-[11px] font-mono text-ink-400">
                     <Clock className="w-3 h-3" />
                     <span>{notifTime}</span>
                     {n.link && (
                       <Link
                         to={n.link}
                         onClick={onClose}
-                        className="text-ink hover:text-signal underline inline-flex items-center gap-0.5 ml-auto font-bold uppercase"
+                        className="text-signal hover:underline inline-flex items-center gap-0.5 ml-auto font-sans font-medium"
                       >
                         <span>Open</span>
                         <ExternalLink className="w-2.5 h-2.5" />
@@ -90,20 +90,20 @@ export const NotificationDropdown = ({ isOpen, onClose }) => {
             );
           })
         ) : (
-          <div className="p-8 text-center text-xs font-mono text-ink-500">
-            Queue clear — zero notifications.
+          <div className="p-8 text-center text-xs text-ink-500">
+            You&apos;re all caught up — no new notifications.
           </div>
         )}
       </div>
 
       {/* Footer */}
-      <div className="p-2.5 border-t-2 border-ink bg-paper-100 text-center">
+      <div className="p-2.5 border-t border-paper-200 bg-paper-50 text-center">
         <Link
           to="/notifications"
           onClick={onClose}
-          className="text-xs font-heading font-bold uppercase tracking-wider text-ink hover:text-signal transition-colors"
+          className="text-xs font-medium text-signal hover:text-signal-600 transition-colors"
         >
-          View notification center &rarr;
+          View all notifications &rarr;
         </Link>
       </div>
     </div>

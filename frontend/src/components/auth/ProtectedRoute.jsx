@@ -9,16 +9,16 @@ export const ProtectedRoute = ({ children }) => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-paper-50 flex flex-col items-center justify-center p-4">
-        <div className="bg-ochre-100 border-2 border-ink rounded-3xl shadow-clay-lg p-7 text-center space-y-4 max-w-xs w-full">
-          <div className="w-14 h-14 bg-signal border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 text-ink flex items-center justify-center font-display text-xl mx-auto">
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-soft p-6 text-center space-y-3.5 max-w-xs w-full">
+          <div className="w-10 h-10 bg-signal rounded-xl text-white flex items-center justify-center font-heading font-bold text-base mx-auto animate-pulse">
             TF
           </div>
           <div className="space-y-1">
-            <h3 className="font-display text-sm uppercase tracking-wide text-ink">
-              Loading Workspace...
+            <h3 className="font-heading font-semibold text-sm text-ink">
+              Loading your workspace...
             </h3>
-            <p className="text-[11px] font-mono text-ink-600">
-              Validating session & syncing RBAC
+            <p className="text-xs text-ink-500">
+              Validating session and workspace permissions
             </p>
           </div>
         </div>

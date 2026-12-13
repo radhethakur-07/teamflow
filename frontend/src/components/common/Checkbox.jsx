@@ -41,25 +41,25 @@ export const Checkbox = React.forwardRef(
           />
           <div
             className={cn(
-              'w-5 h-5 rounded-md border-2 border-ink transition-all duration-100 flex items-center justify-center',
+              'w-4 h-4 rounded border transition-all duration-150 flex items-center justify-center',
               checked
-                ? 'bg-signal text-ink shadow-clay-xs'
-                : 'bg-white shadow-clay-well group-hover:bg-ochre-100 peer-focus-visible:ring-2 peer-focus-visible:ring-signal'
+                ? 'bg-signal border-signal text-white shadow-xs'
+                : 'bg-white border-paper-300 group-hover:border-signal/60 peer-focus-visible:ring-2 peer-focus-visible:ring-signal/30'
             )}
           >
-            {checked && <Check className="w-3.5 h-3.5 stroke-[3.25]" />}
+            {checked && <Check className="w-3 h-3 stroke-[3]" />}
           </div>
         </div>
 
         {(label || description) && (
           <div className="text-left">
             {label && (
-              <span className="text-sm font-bold text-ink leading-tight block">
+              <span className="text-sm font-medium text-ink leading-snug block">
                 {label}
               </span>
             )}
             {description && (
-              <p className="text-xs text-ink-600 mt-0.5">{description}</p>
+              <p className="text-xs text-ink-500 mt-0.5">{description}</p>
             )}
           </div>
         )}
@@ -85,7 +85,7 @@ export const Toggle = ({
         className
       )}
     >
-      {label && <span className="text-sm font-bold text-ink">{label}</span>}
+      {label && <span className="text-sm font-medium text-ink">{label}</span>}
       <button
         type="button"
         role="switch"
@@ -93,17 +93,21 @@ export const Toggle = ({
         disabled={disabled}
         onClick={() => onChange && onChange(!checked)}
         className={cn(
-          'w-14 h-8 rounded-xl border-2 border-ink shadow-clay-well transition-colors duration-100 relative p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal',
-          checked ? 'bg-forest-500' : 'bg-paper-200'
+          'w-11 h-6 rounded-full border transition-colors duration-150 relative p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40',
+          checked
+            ? 'bg-forest-500 border-forest-500'
+            : 'bg-paper-200 border-paper-300'
         )}
       >
         <span
           className={cn(
-            'w-5 h-5 rounded-lg border-2 border-ink bg-white shadow-clay-xs block transition-transform duration-150',
-            checked ? 'translate-x-6' : 'translate-x-0'
+            'w-4.5 h-4.5 w-4 h-4 rounded-full bg-white shadow-xs block transition-transform duration-150 mt-[1px]',
+            checked ? 'translate-x-5' : 'translate-x-0.5'
           )}
         />
       </button>
     </label>
   );
 };
+
+export default Checkbox;

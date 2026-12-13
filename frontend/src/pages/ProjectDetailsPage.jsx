@@ -110,8 +110,8 @@ export const ProjectDetailsPage = () => {
 
   if (!currentProject && isLoading) {
     return (
-      <div className="py-20 text-center font-mono text-xs text-ink-500">
-        LOADING PROJECT SPECIFICATION...
+      <div className="py-20 text-center text-xs text-ink-500">
+        Loading project specification...
       </div>
     );
   }
@@ -130,10 +130,10 @@ export const ProjectDetailsPage = () => {
         ]}
       />
 
-      {/* Project Tactile Header Card */}
-      <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
+      {/* Project Overview Card */}
+      <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
         {currentProject?.coverImage && (
-          <div className="h-44 w-full bg-paper-100 border-b-2 border-ink overflow-hidden">
+          <div className="h-44 w-full bg-paper-100 border-b border-paper-200 overflow-hidden">
             <img
               src={currentProject.coverImage}
               alt={currentProject.name}
@@ -144,13 +144,13 @@ export const ProjectDetailsPage = () => {
 
         <div className="p-6 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-3">
                 <span
-                  className="w-5 h-5 rounded-md border-2 border-ink shadow-clay-xs flex-shrink-0"
-                  style={{ backgroundColor: currentProject?.color || '#FF521B' }}
+                  className="w-3.5 h-3.5 rounded-full flex-shrink-0"
+                  style={{ backgroundColor: currentProject?.color || '#CA4D2B' }}
                 />
-                <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
+                <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
                   {currentProject?.name}
                 </h1>
                 <Badge
@@ -162,12 +162,13 @@ export const ProjectDetailsPage = () => {
                       : 'ink'
                   }
                   size="sm"
+                  className="capitalize"
                 >
                   {currentProject?.status || 'active'}
                 </Badge>
               </div>
 
-              <p className="text-sm font-medium text-ink-600 max-w-2xl leading-relaxed">
+              <p className="text-sm text-ink-600 max-w-2xl leading-relaxed">
                 {currentProject?.description || 'No description provided.'}
               </p>
             </div>
@@ -199,47 +200,47 @@ export const ProjectDetailsPage = () => {
             </div>
           </div>
 
-          {/* 4-Card Color-Blocked Ceramic Metrics */}
+          {/* 4-Card Summary Metrics */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div className="p-4 bg-forest-100 border-2 border-ink rounded-2xl shadow-clay-xs space-y-1">
-              <p className="text-[10px] font-mono uppercase font-bold text-ink-600 tracking-wider">
+            <div className="p-4 bg-paper-50/70 border border-paper-200 rounded-xl space-y-1">
+              <p className="text-xs font-medium text-ink-500">
                 Completion
               </p>
-              <p className="text-2xl font-display text-ink tabular-nums">
+              <p className="text-2xl font-heading font-bold text-ink tabular-nums">
                 {progressPercent}%
               </p>
             </div>
 
-            <div className="p-4 bg-ochre-100 border-2 border-ink rounded-2xl shadow-clay-xs space-y-1">
-              <p className="text-[10px] font-mono uppercase font-bold text-ink-600 tracking-wider">
+            <div className="p-4 bg-paper-50/70 border border-paper-200 rounded-xl space-y-1">
+              <p className="text-xs font-medium text-ink-500">
                 Task Ratio
               </p>
-              <p className="text-2xl font-display text-ink tabular-nums">
+              <p className="text-2xl font-heading font-bold text-ink tabular-nums">
                 {currentProject?.completedCount || 0}/{currentProject?.taskCount || 0}
               </p>
             </div>
 
-            <div className="p-4 bg-peach-100 border-2 border-ink rounded-2xl shadow-clay-xs space-y-1">
-              <p className="text-[10px] font-mono uppercase font-bold text-ink-600 tracking-wider">
+            <div className="p-4 bg-paper-50/70 border border-paper-200 rounded-xl space-y-1">
+              <p className="text-xs font-medium text-ink-500">
                 Target Due
               </p>
-              <p className="text-sm font-mono font-bold text-ink pt-1">
+              <p className="text-sm font-mono font-semibold text-ink pt-1.5">
                 {currentProject?.dueDate
                   ? new Date(currentProject.dueDate).toLocaleDateString()
-                  : 'FLEXIBLE'}
+                  : 'Flexible'}
               </p>
             </div>
 
-            <div className="p-4 bg-cobalt-100 border-2 border-ink rounded-2xl shadow-clay-xs space-y-1">
-              <p className="text-[10px] font-mono uppercase font-bold text-ink-600 tracking-wider">
+            <div className="p-4 bg-paper-50/70 border border-paper-200 rounded-xl space-y-1.5">
+              <p className="text-xs font-medium text-ink-500">
                 Assignees
               </p>
-              <div className="pt-0.5">
+              <div>
                 {memberList.length > 0 ? (
                   <AvatarGroup users={memberList} max={4} size="xs" />
                 ) : (
-                  <span className="text-xs font-mono font-bold text-ink-500">
-                    UNASSIGNED
+                  <span className="text-xs text-ink-400">
+                    Unassigned
                   </span>
                 )}
               </div>
@@ -260,30 +261,31 @@ export const ProjectDetailsPage = () => {
 
       {/* TAB 1: TASKS */}
       <TabPanel id="overview" activeTab={activeTab}>
-        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
-          <div className="divide-y-2 divide-ink">
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
+          <div className="divide-y divide-paper-200">
             {projectTasks.map((t) => (
               <div
                 key={t._id || t.id}
-                className="p-4 flex items-center justify-between gap-4 hover:bg-ochre-50/50 transition-colors"
+                className="p-4 flex items-center justify-between gap-4 hover:bg-paper-50/60 transition-colors"
               >
-                <div className="space-y-1 min-w-0">
-                  <h4 className="text-sm font-heading font-bold text-ink truncate">
+                <div className="space-y-0.5 min-w-0">
+                  <h4 className="text-sm font-heading font-semibold text-ink truncate">
                     {t.title}
                   </h4>
-                  <p className="text-xs text-ink-600 line-clamp-1 font-medium">
+                  <p className="text-xs text-ink-500 line-clamp-1">
                     {t.description || 'No description'}
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2.5 shrink-0">
+                <div className="flex items-center gap-2 shrink-0">
                   <Badge
                     variant={t.priority === 'urgent' ? 'crimson' : 'signal'}
                     size="sm"
+                    className="capitalize"
                   >
                     {t.priority}
                   </Badge>
-                  <Badge variant="ink" size="sm">
+                  <Badge variant="ink" size="sm" className="capitalize">
                     {t.column}
                   </Badge>
                 </div>
@@ -291,7 +293,7 @@ export const ProjectDetailsPage = () => {
             ))}
 
             {projectTasks.length === 0 && (
-              <div className="py-12 text-center text-ink-500 font-mono text-xs">
+              <div className="py-12 text-center text-ink-500 text-xs">
                 No tasks queued in this project. Open the Kanban board to add tasks.
               </div>
             )}
@@ -301,19 +303,19 @@ export const ProjectDetailsPage = () => {
 
       {/* TAB 2: AUDIT ACTIVITY HISTORY */}
       <TabPanel id="activities" activeTab={activeTab}>
-        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
-          <div className="px-5 py-3.5 border-b-2 border-ink bg-ochre-100 flex items-center gap-2">
-            <Activity className="w-4 h-4 text-signal stroke-[2.5]" />
-            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
-              Project Audit Log
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-paper-200 bg-paper-50/70 flex items-center gap-2">
+            <Activity className="w-4 h-4 text-signal stroke-[2]" />
+            <h3 className="font-heading font-bold text-xs text-ink">
+              Project Activity Log
             </h3>
           </div>
 
-          <div className="divide-y-2 divide-ink">
+          <div className="divide-y divide-paper-200">
             {activities.map((act) => (
               <div
                 key={act._id}
-                className="flex items-start gap-3 p-4 hover:bg-ochre-50/50 text-xs"
+                className="flex items-start gap-3 p-4 hover:bg-paper-50/60 text-xs"
               >
                 <Avatar
                   src={act.actorId?.avatarUrl}
@@ -321,16 +323,16 @@ export const ProjectDetailsPage = () => {
                   size="sm"
                 />
                 <div className="space-y-1 flex-1 min-w-0">
-                  <p className="text-ink font-medium">
-                    <strong className="font-heading font-bold">
+                  <p className="text-ink-700">
+                    <strong className="font-heading font-semibold text-ink">
                       {act.actorId?.name || 'User'}
                     </strong>{' '}
-                    executed{' '}
-                    <span className="font-mono bg-ochre-100 border border-ink rounded-md px-1.5 py-0.5 text-ink font-bold">
+                    performed{' '}
+                    <span className="font-mono bg-paper-100 rounded px-1.5 py-0.5 text-ink text-[11px] font-medium">
                       {act.action}
                     </span>
                   </p>
-                  <p className="text-[11px] font-mono text-ink-500">
+                  <p className="text-[11px] font-mono text-ink-400">
                     {new Date(act.createdAt).toLocaleString()}
                   </p>
                 </div>
@@ -338,7 +340,7 @@ export const ProjectDetailsPage = () => {
             ))}
 
             {activities.length === 0 && (
-              <div className="py-10 text-center text-ink-500 font-mono text-xs">
+              <div className="py-10 text-center text-ink-500 text-xs">
                 No activity logs recorded for this project yet.
               </div>
             )}
@@ -394,7 +396,7 @@ export const ProjectDetailsPage = () => {
             ]}
           />
 
-          <div className="flex items-center justify-end gap-2.5 pt-4 border-t-2 border-ink">
+          <div className="flex items-center justify-end gap-2.5 pt-4 border-t border-paper-200">
             <Button
               type="button"
               variant="secondary"
@@ -415,13 +417,13 @@ export const ProjectDetailsPage = () => {
         </form>
       </Modal>
 
-      {/* Delete Confirmation */}
+      {/* Delete Confirm Dialog */}
       <ConfirmDialog
         isOpen={isDeleteOpen}
         onClose={() => setIsDeleteOpen(false)}
         onConfirm={handleConfirmDelete}
         title="Delete Project?"
-        message={`Confirm deleting "${currentProject?.name}"? Associated tasks will be archived.`}
+        message={`All tasks and workflow lanes under "${currentProject?.name}" will be permanently deleted.`}
         confirmText="Delete Project"
         variant="danger"
         isLoading={isDeleting}

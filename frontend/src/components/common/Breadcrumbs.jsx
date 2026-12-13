@@ -1,23 +1,23 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Home } from 'lucide-react';
+import { Home, ChevronRight } from 'lucide-react';
 import { cn } from '../../utils/cn.js';
 
 export const Breadcrumbs = ({ items = [], className = '' }) => {
   return (
     <nav
       className={cn(
-        'inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-ink-600 border-2 border-ink rounded-xl bg-white px-3.5 py-2 shadow-clay-xs',
+        'inline-flex items-center gap-1.5 text-xs font-medium text-ink-500',
         className
       )}
       aria-label="Breadcrumb"
     >
       <Link
         to="/dashboard"
-        className="hover:text-signal transition-colors focus-visible:outline-none flex items-center"
+        className="hover:text-signal transition-colors focus-visible:outline-none flex items-center p-1 rounded-md hover:bg-paper-100"
         aria-label="Dashboard"
       >
-        <Home className="w-3.5 h-3.5 stroke-[2.25]" />
+        <Home className="w-3.5 h-3.5 stroke-[2]" />
       </Link>
 
       {items.map((item, index) => {
@@ -25,9 +25,9 @@ export const Breadcrumbs = ({ items = [], className = '' }) => {
 
         return (
           <React.Fragment key={index}>
-            <span className="text-ink font-bold">/</span>
+            <ChevronRight className="w-3.5 h-3.5 text-ink-400" />
             {isLast || !item.to ? (
-              <span className="font-bold text-ink truncate max-w-[220px]">
+              <span className="font-semibold text-ink truncate max-w-[220px]">
                 {item.label}
               </span>
             ) : (

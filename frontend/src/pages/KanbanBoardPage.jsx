@@ -140,10 +140,10 @@ export const KanbanBoardPage = () => {
   }, [selectedTask, workspace]);
 
   const columns = [
-    { id: 'todo', key: 'todo', title: 'To Do', headerBg: 'bg-signal text-ink' },
-    { id: 'inprogress', key: 'inprogress', title: 'In Progress', headerBg: 'bg-ochre-400 text-ink' },
-    { id: 'review', key: 'review', title: 'In Review', headerBg: 'bg-cobalt-500 text-white' },
-    { id: 'done', key: 'done', title: 'Completed', headerBg: 'bg-forest-500 text-white' },
+    { id: 'todo', key: 'todo', title: 'To Do', dotColor: 'bg-signal' },
+    { id: 'inprogress', key: 'inprogress', title: 'In Progress', dotColor: 'bg-ochre-400' },
+    { id: 'review', key: 'review', title: 'In Review', dotColor: 'bg-cobalt-500' },
+    { id: 'done', key: 'done', title: 'Completed', dotColor: 'bg-forest-500' },
   ];
 
   const currentProjectId = activeProject?._id || activeProject?.id;
@@ -267,10 +267,10 @@ export const KanbanBoardPage = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Top Board Toolbar */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b-2 border-ink">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-paper-200">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 bg-signal border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 text-ink flex items-center justify-center flex-shrink-0">
-            <Kanban className="w-5 h-5 stroke-[2.5]" />
+          <div className="w-10 h-10 bg-signal-50 text-signal rounded-xl flex items-center justify-center flex-shrink-0">
+            <Kanban className="w-5 h-5 stroke-[2]" />
           </div>
 
           <div>
@@ -280,7 +280,7 @@ export const KanbanBoardPage = () => {
                 const found = projects.find((p) => (p._id || p.id) === e.target.value);
                 if (found) setActiveProject(found);
               }}
-              className="font-display uppercase text-xl text-ink bg-transparent border-b-2 border-transparent hover:border-signal focus:outline-none cursor-pointer pr-6 tracking-tight"
+              className="font-heading font-bold text-xl text-ink bg-transparent hover:text-signal focus:outline-none cursor-pointer pr-4 transition-colors"
             >
               {projects.map((p) => {
                 const pId = p._id || p.id;
@@ -292,14 +292,14 @@ export const KanbanBoardPage = () => {
               })}
               {projects.length === 0 && <option value="">No Active Projects</option>}
             </select>
-            <p className="text-xs font-mono text-ink-600">
-              DRAG & DROP CARDS OR USE STAGE MENU — REAL-TIME PERSISTENCE
+            <p className="text-xs text-ink-500">
+              Drag cards between stages or use the task menu for real-time updates
             </p>
           </div>
         </div>
 
         {/* Filter & Action Controls */}
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <div className="w-48 sm:w-56">
             <Input
               leftIcon={Search}
@@ -312,7 +312,7 @@ export const KanbanBoardPage = () => {
           <select
             value={priorityFilter}
             onChange={(e) => setPriorityFilter(e.target.value)}
-            className="text-xs font-mono font-bold uppercase bg-white border-2 border-ink rounded-xl py-2.5 px-3 text-ink focus:outline-none shadow-clay-xs cursor-pointer"
+            className="text-xs font-medium bg-white border border-paper-200 hover:border-paper-300 rounded-lg py-2.5 px-3 text-ink focus:outline-none focus:border-signal shadow-xs cursor-pointer"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -333,7 +333,7 @@ export const KanbanBoardPage = () => {
       </div>
 
       {/* Kanban Board Columns Container */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-start pb-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-start pb-4">
         {columns.map((column) => {
           const colTasks = currentProjectTasks.filter((t) => {
             const c = t.column || 'todo';
@@ -358,23 +358,24 @@ export const KanbanBoardPage = () => {
                   moveTask(taskId, column.key);
                 }
               }}
-              className="bg-paper-100 border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden min-h-[540px] flex flex-col justify-between"
+              className="bg-paper-100/75 border border-paper-200 rounded-2xl min-h-[540px] flex flex-col justify-between overflow-hidden"
             >
               <div>
-                {/* Column Header Block */}
-                <div
-                  className={`flex items-center justify-between px-4 py-3 border-b-2 border-ink ${column.headerBg}`}
-                >
-                  <h3 className="font-display text-xs uppercase tracking-wider">
-                    {column.title}
-                  </h3>
-                  <span className="text-xs font-mono font-bold tabular-nums bg-white text-ink px-2 py-0.5 rounded-lg border border-ink shadow-clay-xs">
+                {/* Column Header */}
+                <div className="flex items-center justify-between px-4 py-3 border-b border-paper-200 bg-white/70">
+                  <div className="flex items-center gap-2">
+                    <span className={`w-2.5 h-2.5 rounded-full ${column.dotColor}`} />
+                    <h3 className="font-heading font-semibold text-xs text-ink">
+                      {column.title}
+                    </h3>
+                  </div>
+                  <span className="text-[11px] font-mono font-semibold tabular-nums bg-paper-100 text-ink-600 px-2 py-0.5 rounded-full">
                     {colTasks.length}
                   </span>
                 </div>
 
                 {/* Task Cards Column Droppable Area */}
-                <div className="p-3.5 space-y-3 min-h-[140px]">
+                <div className="p-3 space-y-2.5 min-h-[140px]">
                   {colTasks.map((task) => (
                     <TaskCard
                       key={task._id || task.id}
@@ -386,12 +387,12 @@ export const KanbanBoardPage = () => {
                   ))}
 
                   {colTasks.length === 0 && (
-                    <div className="py-14 border-2 border-dashed border-ink/40 rounded-2xl bg-paper-50 shadow-clay-well text-center flex flex-col items-center justify-center gap-1 text-ink-500">
-                      <span className="text-xs font-mono font-bold uppercase">
-                        EMPTY LANE
+                    <div className="py-12 border border-dashed border-paper-300 rounded-xl bg-white/40 text-center flex flex-col items-center justify-center gap-1 text-ink-400">
+                      <span className="text-xs font-medium">
+                        No tasks here
                       </span>
-                      <span className="text-[11px] font-medium">
-                        Drop tickets here
+                      <span className="text-[11px]">
+                        Drop cards into {column.title}
                       </span>
                     </div>
                   )}
@@ -399,14 +400,14 @@ export const KanbanBoardPage = () => {
               </div>
 
               {/* Bottom Quick-Add Button */}
-              <div className="p-3 border-t-2 border-ink bg-white">
+              <div className="p-2.5 border-t border-paper-200 bg-white/50">
                 <button
                   type="button"
                   onClick={() => setIsNewTaskModalOpen(true)}
-                  className="w-full py-2 px-3 border-2 border-dashed border-ink rounded-xl text-xs font-mono font-bold uppercase text-ink hover:bg-ochre-400 transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full py-2 px-3 rounded-lg text-xs font-medium text-ink-600 hover:text-ink hover:bg-white transition-colors flex items-center justify-center gap-1.5"
                 >
-                  <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-                  <span>Add Card</span>
+                  <Plus className="w-3.5 h-3.5 stroke-[2]" />
+                  <span>Add card</span>
                 </button>
               </div>
             </div>
@@ -419,18 +420,19 @@ export const KanbanBoardPage = () => {
         isOpen={Boolean(selectedTask)}
         onClose={() => setSelectedTask(null)}
         title={selectedTask?.title || 'Task Details'}
-        subtitle={`STAGE // ${selectedTask?.column?.toUpperCase() || 'TODO'}`}
+        subtitle={`Stage: ${selectedTask?.column || 'todo'}`}
         width="lg"
       >
         {selectedTask && (
           <div className="space-y-6 text-left">
             {/* Action Bar */}
-            <div className="flex items-center justify-between pb-4 border-b-2 border-ink">
+            <div className="flex items-center justify-between pb-4 border-b border-paper-200">
               <Badge
                 variant={selectedTask.priority === 'urgent' ? 'crimson' : 'signal'}
                 size="md"
+                className="capitalize"
               >
-                PRIORITY: {selectedTask.priority?.toUpperCase()}
+                {selectedTask.priority} priority
               </Badge>
 
               <Button
@@ -444,11 +446,11 @@ export const KanbanBoardPage = () => {
             </div>
 
             {/* Description */}
-            <div className="space-y-2">
-              <label className="text-[11px] font-mono font-bold text-ink uppercase tracking-wider block">
-                Specification / Notes
+            <div className="space-y-1.5">
+              <label className="text-xs font-heading font-semibold text-ink-800 block">
+                Description
               </label>
-              <p className="text-xs font-medium text-ink bg-paper-50 p-3.5 border-2 border-ink rounded-2xl shadow-clay-well leading-relaxed whitespace-pre-wrap">
+              <p className="text-xs text-ink-700 bg-paper-50 p-3.5 border border-paper-200 rounded-xl leading-relaxed whitespace-pre-wrap">
                 {selectedTask.description || 'No description provided.'}
               </p>
             </div>
@@ -457,12 +459,12 @@ export const KanbanBoardPage = () => {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <CheckSquare className="w-4 h-4 text-ink stroke-[2.5]" />
-                  <h4 className="text-xs font-heading font-extrabold text-ink uppercase tracking-wider">
-                    Subtasks Checklist
+                  <CheckSquare className="w-4 h-4 text-ink-600 stroke-[2]" />
+                  <h4 className="text-xs font-heading font-semibold text-ink">
+                    Checklist
                   </h4>
                 </div>
-                <span className="text-xs font-mono font-bold tabular-nums text-ink">
+                <span className="text-xs font-mono font-medium tabular-nums text-ink-500">
                   {(selectedTask.checklist || []).filter((c) => c.completed).length} /{' '}
                   {(selectedTask.checklist || []).length}
                 </span>
@@ -474,7 +476,7 @@ export const KanbanBoardPage = () => {
                   return (
                     <div
                       key={itemId}
-                      className="flex items-center justify-between p-2.5 bg-white border-2 border-ink rounded-xl shadow-clay-xs text-xs"
+                      className="flex items-center justify-between p-2.5 bg-paper-50/70 border border-paper-200 rounded-xl text-xs"
                     >
                       <Checkbox
                         label={item.title || item.text}
@@ -499,11 +501,11 @@ export const KanbanBoardPage = () => {
             </div>
 
             {/* Attachments Section */}
-            <div className="space-y-3 pt-4 border-t-2 border-ink">
+            <div className="space-y-3 pt-4 border-t border-paper-200">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Paperclip className="w-4 h-4 text-ink stroke-[2.5]" />
-                  <h4 className="text-xs font-heading font-extrabold text-ink uppercase tracking-wider">
+                  <Paperclip className="w-4 h-4 text-ink-600 stroke-[2]" />
+                  <h4 className="text-xs font-heading font-semibold text-ink">
                     Attachments ({attachments.length})
                   </h4>
                 </div>
@@ -539,18 +541,18 @@ export const KanbanBoardPage = () => {
                   return (
                     <div
                       key={attId}
-                      className="flex items-center justify-between p-2.5 bg-white border-2 border-ink rounded-2xl shadow-clay-xs hover:bg-ochre-50 transition-colors text-xs"
+                      className="flex items-center justify-between p-2.5 bg-paper-50/70 border border-paper-200 rounded-xl hover:bg-paper-100/50 transition-colors text-xs"
                     >
                       <div className="flex items-center gap-3 overflow-hidden">
                         {isImg ? (
                           <img
                             src={att.fileUrl}
                             alt={att.fileName}
-                            className="w-10 h-10 object-cover rounded-xl border-2 border-ink flex-shrink-0"
+                            className="w-10 h-10 object-cover rounded-lg border border-paper-200 flex-shrink-0"
                           />
                         ) : (
-                          <div className="w-10 h-10 bg-ochre-100 border-2 border-ink rounded-xl text-ink flex items-center justify-center flex-shrink-0">
-                            <FileText className="w-4 h-4 stroke-[2.25]" />
+                          <div className="w-10 h-10 bg-white border border-paper-200 rounded-lg text-ink-500 flex items-center justify-center flex-shrink-0">
+                            <FileText className="w-4 h-4 stroke-[2]" />
                           </div>
                         )}
 
@@ -559,13 +561,13 @@ export const KanbanBoardPage = () => {
                             href={att.fileUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-bold text-ink hover:text-signal truncate block transition-colors"
+                            className="font-medium text-ink hover:text-signal truncate block transition-colors"
                             title={att.fileName}
                           >
                             {att.fileName}
                           </a>
-                          <span className="text-[11px] font-mono text-ink-500">
-                            {formatFileSize(att.fileSize)} •{' '}
+                          <span className="text-[11px] font-mono text-ink-400">
+                            {formatFileSize(att.fileSize)} &bull;{' '}
                             {new Date(att.createdAt).toLocaleDateString()}
                           </span>
                         </div>
@@ -576,18 +578,18 @@ export const KanbanBoardPage = () => {
                           href={att.fileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-ink border border-ink rounded-xl bg-white hover:bg-ochre-400 transition-colors shadow-clay-xs"
+                          className="p-1.5 text-ink-500 hover:text-ink rounded-lg border border-paper-200 bg-white hover:bg-paper-50 transition-colors"
                           title="Open or download attachment"
                         >
-                          <ExternalLink className="w-3.5 h-3.5 stroke-[2.25]" />
+                          <ExternalLink className="w-3.5 h-3.5 stroke-[2]" />
                         </a>
                         <button
                           type="button"
                           onClick={() => handleDeleteAttachment(attId)}
-                          className="p-1.5 text-ink border border-ink rounded-xl bg-white hover:bg-crimson-500 hover:text-white transition-colors shadow-clay-xs"
+                          className="p-1.5 text-ink-500 hover:text-crimson-600 rounded-lg border border-paper-200 bg-white hover:bg-crimson-50 transition-colors"
                           title="Delete attachment"
                         >
-                          <Trash2 className="w-3.5 h-3.5 stroke-[2.25]" />
+                          <Trash2 className="w-3.5 h-3.5 stroke-[2]" />
                         </button>
                       </div>
                     </div>
@@ -595,7 +597,7 @@ export const KanbanBoardPage = () => {
                 })}
 
                 {attachments.length === 0 && !isLoadingAttachments && (
-                  <p className="text-xs font-mono text-ink-500 py-2">
+                  <p className="text-xs text-ink-400 py-1">
                     No files attached yet (max 10MB via Cloudinary).
                   </p>
                 )}
@@ -603,11 +605,11 @@ export const KanbanBoardPage = () => {
             </div>
 
             {/* Discussion Feed */}
-            <div className="space-y-3 pt-4 border-t-2 border-ink">
+            <div className="space-y-3 pt-4 border-t border-paper-200">
               <div className="flex items-center gap-2">
-                <MessageSquare className="w-4 h-4 text-ink stroke-[2.5]" />
-                <h4 className="text-xs font-heading font-extrabold text-ink uppercase tracking-wider">
-                  Discussion ({taskComments.length})
+                <MessageSquare className="w-4 h-4 text-ink-600 stroke-[2]" />
+                <h4 className="text-xs font-heading font-semibold text-ink">
+                  Comments ({taskComments.length})
                 </h4>
               </div>
 
@@ -615,25 +617,25 @@ export const KanbanBoardPage = () => {
                 {taskComments.map((c) => (
                   <div
                     key={c._id || c.id}
-                    className="p-3 bg-white border-2 border-ink rounded-2xl shadow-clay-xs space-y-1 text-xs"
+                    className="p-3 bg-paper-50/70 border border-paper-200 rounded-xl space-y-1 text-xs"
                   >
-                    <div className="flex items-center justify-between text-ink-600 text-[11px] font-mono">
-                      <span className="font-bold text-ink">
+                    <div className="flex items-center justify-between text-ink-500 text-[11px]">
+                      <span className="font-semibold text-ink">
                         {c.authorId?.name || 'Collaborator'}
                       </span>
-                      <span>
+                      <span className="font-mono">
                         {new Date(c.createdAt).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',
                         })}
                       </span>
                     </div>
-                    <p className="text-ink font-medium">{c.content}</p>
+                    <p className="text-ink-700 leading-relaxed">{c.content}</p>
                   </div>
                 ))}
 
                 {taskComments.length === 0 && !isLoadingComments && (
-                  <p className="text-xs font-mono text-ink-500 py-2">
+                  <p className="text-xs text-ink-400 py-1">
                     No comments posted yet.
                   </p>
                 )}

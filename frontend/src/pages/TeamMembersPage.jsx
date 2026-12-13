@@ -119,13 +119,13 @@ export const TeamMembersPage = () => {
   return (
     <div className="space-y-6 text-left">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b-2 border-ink">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-paper-200">
         <div>
-          <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
-            Team & Role Roster
+          <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
+            Team &amp; Roles
           </h1>
-          <p className="text-xs font-mono font-medium text-ink-600 mt-1">
-            WORKSPACE MEMBERSHIP, RBAC CLEARANCE TIERS, AND SQUADS
+          <p className="text-sm text-ink-500 mt-1">
+            Manage workspace membership, permissions, and functional squads.
           </p>
         </div>
 
@@ -174,28 +174,28 @@ export const TeamMembersPage = () => {
             />
           </div>
 
-          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
+          <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs text-ink">
-                <thead className="bg-ochre-100 border-b-2 border-ink uppercase font-mono font-bold text-[10px] tracking-wider text-ink">
+                <thead className="bg-paper-50 border-b border-paper-200 font-heading font-semibold text-xs text-ink-600">
                   <tr>
-                    <th className="py-3.5 px-4 sm:px-6 border-r-2 border-ink">Member</th>
-                    <th className="py-3.5 px-4 border-r-2 border-ink">Clearance Role</th>
-                    <th className="py-3.5 px-4 hidden sm:table-cell border-r-2 border-ink">
-                      State
+                    <th className="py-3.5 px-4 sm:px-6">Member</th>
+                    <th className="py-3.5 px-4">Role</th>
+                    <th className="py-3.5 px-4 hidden sm:table-cell">
+                      Status
                     </th>
                     <th className="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-ink">
+                <tbody className="divide-y divide-paper-200">
                   {filteredMembers.map((member) => {
                     const userObj = member.user || member;
                     const memberId = member._id || member.id;
                     const isOwner = member.role === 'workspace_owner';
 
                     return (
-                      <tr key={memberId} className="hover:bg-ochre-50/40 transition-colors">
-                        <td className="py-3.5 px-4 sm:px-6 border-r-2 border-ink">
+                      <tr key={memberId} className="hover:bg-paper-50/60 transition-colors">
+                        <td className="py-3.5 px-4 sm:px-6">
                           <div className="flex items-center gap-3">
                             <Avatar
                               src={userObj.avatarUrl || userObj.avatar}
@@ -203,31 +203,31 @@ export const TeamMembersPage = () => {
                               size="md"
                             />
                             <div>
-                              <div className="font-heading font-extrabold text-ink flex items-center gap-1.5">
+                              <div className="font-heading font-semibold text-ink flex items-center gap-1.5 text-sm">
                                 <span>{userObj.name}</span>
                                 {isOwner && (
                                   <Crown
-                                    className="w-3.5 h-3.5 text-signal inline stroke-[2.5]"
+                                    className="w-3.5 h-3.5 text-ochre-500 inline stroke-[2]"
                                     title="Workspace Owner"
                                   />
                                 )}
                               </div>
-                              <p className="text-[11px] font-mono text-ink-600">
+                              <p className="text-xs text-ink-500">
                                 {userObj.email}
                               </p>
                             </div>
                           </div>
                         </td>
 
-                        <td className="py-3.5 px-4 border-r-2 border-ink">
+                        <td className="py-3.5 px-4">
                           <Badge variant={getRoleBadgeVariant(member.role)} size="sm">
                             {formatRoleLabel(member.role)}
                           </Badge>
                         </td>
 
-                        <td className="py-3.5 px-4 hidden sm:table-cell border-r-2 border-ink">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-forest-700">
-                            <span className="w-2.5 h-2.5 rounded-full bg-forest-500 border border-ink" />
+                        <td className="py-3.5 px-4 hidden sm:table-cell">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium capitalize text-forest-700">
+                            <span className="w-2 h-2 rounded-full bg-forest-500" />
                             {member.status || 'active'}
                           </span>
                         </td>
@@ -239,14 +239,14 @@ export const TeamMembersPage = () => {
                               trigger={
                                 <button
                                   type="button"
-                                  className="p-1.5 border-2 border-ink rounded-xl bg-white text-ink hover:bg-ochre-400 transition-colors shadow-clay-xs"
+                                  className="p-1.5 rounded-lg text-ink-400 hover:text-ink hover:bg-paper-100 transition-colors"
                                   aria-label="Member actions"
                                 >
-                                  <MoreHorizontal className="w-4 h-4 stroke-[2.5]" />
+                                  <MoreHorizontal className="w-4 h-4 stroke-[2]" />
                                 </button>
                               }
                             >
-                              <div className="px-3 py-1.5 text-[10px] font-mono uppercase font-bold text-ink-500 border-b border-ink/20 mb-1">
+                              <div className="px-3 py-1.5 text-[11px] font-heading font-semibold text-ink-500 border-b border-paper-200 mb-1">
                                 Assign Role
                               </div>
                               <DropdownItem onClick={() => updateMemberRole(memberId, 'admin')}>
@@ -262,7 +262,7 @@ export const TeamMembersPage = () => {
                               >
                                 Team Member
                               </DropdownItem>
-                              <div className="border-t-2 border-ink my-1" />
+                              <div className="border-t border-paper-200 my-1" />
                               <DropdownItem
                                 onClick={() => removeMember(memberId)}
                                 danger
@@ -280,7 +280,7 @@ export const TeamMembersPage = () => {
                     <tr>
                       <td
                         colSpan={4}
-                        className="py-12 text-center font-mono text-xs text-ink-500"
+                        className="py-12 text-center text-xs text-ink-500"
                       >
                         No members match your filter criteria.
                       </td>
@@ -303,15 +303,15 @@ export const TeamMembersPage = () => {
             return (
               <div
                 key={teamId}
-                className="bg-white border-2 border-ink rounded-3xl shadow-clay-sm overflow-hidden flex flex-col justify-between"
+                className="bg-white border border-paper-200 rounded-2xl shadow-xs hover:shadow-soft transition-shadow overflow-hidden flex flex-col justify-between"
               >
                 <div className="p-5 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 bg-peach-100 border-2 border-ink rounded-xl shadow-clay-xs -rotate-3 flex items-center justify-center shrink-0">
-                        <FolderGit2 className="w-4 h-4 text-signal stroke-[2.5]" />
+                      <div className="w-8 h-8 bg-signal-50 text-signal rounded-lg flex items-center justify-center shrink-0">
+                        <FolderGit2 className="w-4 h-4 stroke-[2]" />
                       </div>
-                      <h3 className="font-heading font-extrabold uppercase text-sm text-ink">
+                      <h3 className="font-heading font-bold text-sm text-ink">
                         {team.name}
                       </h3>
                     </div>
@@ -319,23 +319,23 @@ export const TeamMembersPage = () => {
                     <button
                       type="button"
                       onClick={() => deleteTeam(teamId)}
-                      className="text-ink hover:text-crimson-600 border-2 border-ink rounded-xl p-1.5 hover:bg-crimson-50 transition-colors shadow-clay-xs"
+                      className="text-ink-400 hover:text-crimson-600 rounded-lg p-1.5 hover:bg-crimson-50 transition-colors"
                       title="Delete team"
                     >
-                      <Trash2 className="w-3.5 h-3.5 stroke-[2.25]" />
+                      <Trash2 className="w-3.5 h-3.5 stroke-[2]" />
                     </button>
                   </div>
 
-                  <p className="text-xs font-medium text-ink-600 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-ink-500 line-clamp-2 leading-relaxed">
                     {team.description || 'No description provided.'}
                   </p>
                 </div>
 
-                <div className="px-5 py-3 border-t-2 border-ink bg-paper-50 flex items-center justify-between text-[11px] font-mono font-bold text-ink">
-                  <span className="tabular-nums">{memberCount} MEMBERS</span>
+                <div className="px-5 py-3 border-t border-paper-200 bg-paper-50/50 flex items-center justify-between text-xs text-ink-600 font-medium">
+                  <span className="tabular-nums">{memberCount} members</span>
                   {team.leadId && (
-                    <span className="uppercase">
-                      LEAD: {team.leadId.name || 'Assigned'}
+                    <span>
+                      Lead: {team.leadId.name || 'Assigned'}
                     </span>
                   )}
                 </div>
@@ -378,7 +378,7 @@ export const TeamMembersPage = () => {
           />
 
           <Select
-            label="Workspace Clearance"
+            label="Workspace Role"
             value={inviteRole}
             onChange={(e) => setInviteRole(e.target.value)}
             options={[
@@ -388,7 +388,7 @@ export const TeamMembersPage = () => {
             ]}
           />
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-ink">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-paper-200">
             <Button
               type="button"
               variant="secondary"
@@ -434,7 +434,7 @@ export const TeamMembersPage = () => {
             onChange={(e) => setTeamDescription(e.target.value)}
           />
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t-2 border-ink">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-paper-200">
             <Button
               type="button"
               variant="secondary"

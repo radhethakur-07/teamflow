@@ -10,43 +10,43 @@ export const Badge = ({
   title,
 }) => {
   const baseStyles =
-    'inline-flex items-center font-mono font-bold uppercase tracking-wider rounded-lg border-2 border-ink shadow-clay-xs select-none';
+    'inline-flex items-center font-heading font-semibold rounded-md border select-none whitespace-nowrap';
 
   const variants = {
-    signal: 'bg-signal text-ink',
-    terracotta: 'bg-signal text-ink',
-    forest: 'bg-forest-100 text-forest-700',
-    sage: 'bg-forest-100 text-forest-700',
-    ochre: 'bg-ochre-400 text-ink',
-    mustard: 'bg-ochre-400 text-ink',
-    cobalt: 'bg-cobalt-100 text-cobalt-700',
-    lavender: 'bg-cobalt-100 text-cobalt-700',
-    peach: 'bg-peach-100 text-ink',
-    crimson: 'bg-crimson-500 text-white',
-    ink: 'bg-paper-100 text-ink',
-    charcoal: 'bg-paper-100 text-ink',
-    solid: 'bg-ink text-white',
+    signal: 'bg-signal-50 text-signal-700 border-signal-200',
+    terracotta: 'bg-signal-50 text-signal-700 border-signal-200',
+    forest: 'bg-forest-50 text-forest-700 border-forest-200',
+    sage: 'bg-forest-50 text-forest-700 border-forest-200',
+    ochre: 'bg-ochre-50 text-ochre-700 border-ochre-200',
+    mustard: 'bg-ochre-50 text-ochre-700 border-ochre-200',
+    cobalt: 'bg-cobalt-50 text-cobalt-700 border-cobalt-200',
+    lavender: 'bg-cobalt-50 text-cobalt-700 border-cobalt-200',
+    peach: 'bg-peach-50 text-signal-700 border-peach-200',
+    crimson: 'bg-crimson-50 text-crimson-700 border-crimson-200',
+    ink: 'bg-paper-100 text-ink-700 border-paper-200',
+    charcoal: 'bg-paper-100 text-ink-700 border-paper-200',
+    solid: 'bg-ink text-white border-ink',
   };
 
   const dotColors = {
-    signal: 'bg-ink',
-    terracotta: 'bg-ink',
+    signal: 'bg-signal-500',
+    terracotta: 'bg-signal-500',
     forest: 'bg-forest-500',
     sage: 'bg-forest-500',
-    ochre: 'bg-ink',
-    mustard: 'bg-ink',
+    ochre: 'bg-ochre-500',
+    mustard: 'bg-ochre-500',
     cobalt: 'bg-cobalt-500',
     lavender: 'bg-cobalt-500',
-    peach: 'bg-signal',
-    crimson: 'bg-white',
-    ink: 'bg-signal',
-    charcoal: 'bg-signal',
+    peach: 'bg-signal-500',
+    crimson: 'bg-crimson-500',
+    ink: 'bg-ink-500',
+    charcoal: 'bg-ink-500',
     solid: 'bg-ochre-400',
   };
 
   const sizes = {
-    sm: 'text-[10px] px-2 py-0.5 gap-1.5',
-    md: 'text-[11px] px-2.5 py-0.5 gap-1.5',
+    sm: 'text-[11px] px-2 py-0.5 gap-1.5',
+    md: 'text-xs px-2.5 py-0.5 gap-1.5',
     lg: 'text-xs px-3 py-1 gap-2',
   };
 
@@ -63,7 +63,7 @@ export const Badge = ({
       {dot && (
         <span
           className={cn(
-            'w-2 h-2 rounded-sm border border-ink shrink-0',
+            'w-1.5 h-1.5 rounded-full shrink-0',
             dotColors[variant] || dotColors.ink
           )}
         />

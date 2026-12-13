@@ -17,43 +17,34 @@ export const LandingPage = () => {
   const [activeTab, setActiveTab] = useState('board');
 
   return (
-    <div className="min-h-screen bg-paper-50 text-ink selection:bg-ochre-400 selection:text-ink">
-      {/* Sticky Clay-Brutalist Navigation Bar */}
-      <header className="sticky top-0 z-30 bg-paper-50 border-b-2 border-ink px-3 sm:px-6 md:px-10 py-3.5 flex items-center justify-between gap-2 sm:gap-4">
-        <Link to="/" className="flex items-center gap-2 sm:gap-3 shrink-0 group">
-          <div className="w-8 h-8 sm:w-9 sm:h-9 bg-signal border-2 border-ink rounded-xl shadow-clay-xs -rotate-3 group-hover:rotate-0 transition-transform text-ink flex items-center justify-center font-display text-sm sm:text-base">
+    <div className="min-h-screen bg-paper-50 text-ink">
+      {/* Clean Sticky Navigation */}
+      <header className="sticky top-0 z-30 bg-paper-50/95 backdrop-blur-sm border-b border-paper-200 px-4 sm:px-6 md:px-10 py-3.5 flex items-center justify-between gap-2 sm:gap-4">
+        <Link to="/" className="flex items-center gap-2.5 shrink-0">
+          <div className="w-8 h-8 bg-signal rounded-lg text-white flex items-center justify-center font-heading font-bold text-sm shadow-xs">
             TF
           </div>
-          <span className="font-display text-lg sm:text-xl uppercase tracking-tight text-ink">
+          <span className="font-heading font-bold text-lg text-ink tracking-tight">
             TeamFlow
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-2 text-xs font-heading font-bold uppercase tracking-wider text-ink">
-          <a
-            href="#workflow"
-            className="px-3 py-1.5 rounded-xl border-2 border-transparent hover:border-ink hover:bg-ochre-100 transition-colors"
-          >
-            Board Engine
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-ink-600">
+          <a href="#workflow" className="hover:text-ink transition-colors">
+            Workflow
           </a>
-          <a
-            href="#architecture"
-            className="px-3 py-1.5 rounded-xl border-2 border-transparent hover:border-ink hover:bg-peach-100 transition-colors"
-          >
-            Architecture
+          <a href="#features" className="hover:text-ink transition-colors">
+            Features
           </a>
-          <a
-            href="#comparison"
-            className="px-3 py-1.5 rounded-xl border-2 border-transparent hover:border-ink hover:bg-cobalt-100 transition-colors"
-          >
-            Specs
+          <a href="#comparison" className="hover:text-ink transition-colors">
+            Comparison
           </a>
           <Link
             to="/status"
-            className="px-3 py-1.5 rounded-xl border-2 border-ink bg-forest-100 hover:bg-forest-200 transition-colors inline-flex items-center gap-2 font-mono shadow-clay-xs"
+            className="hover:text-ink transition-colors inline-flex items-center gap-2"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-forest-500 border border-ink inline-block" />
-            <span>STATUS</span>
+            <span className="w-2 h-2 rounded-full bg-forest-500 inline-block" />
+            <span>Status</span>
           </Link>
         </nav>
 
@@ -66,73 +57,75 @@ export const LandingPage = () => {
           <Link to="/register">
             <Button variant="primary" size="sm" rightIcon={ArrowRight} className="whitespace-nowrap">
               <span className="sm:hidden">Start</span>
-              <span className="hidden sm:inline">Start Workspace</span>
+              <span className="hidden sm:inline">Get Started</span>
             </Button>
           </Link>
         </div>
       </header>
 
-      {/* First Viewport Maximalist Clay-Brutalist Hero */}
-      <section className="bg-paper-50 border-b-2 border-ink px-4 md:px-10 py-12 md:py-18 overflow-hidden">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left Thesis & Action Block */}
-          <div className="lg:col-span-7 text-left space-y-6">
-            <h1 className="text-4xl sm:text-5xl md:text-[3.4rem] font-display uppercase text-ink leading-[1.03] tracking-tight">
-              Execution without{' '}
-              <span className="inline-block bg-ochre-400 border-2 border-ink rounded-2xl px-3 py-0.5 shadow-clay-sm -rotate-1 mt-1">
-                visual noise.
-              </span>
+      {/* Hero Section */}
+      <section className="px-4 md:px-10 py-14 md:py-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          {/* Left Copy & CTA */}
+          <div className="lg:col-span-6 text-left space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-signal-50 border border-signal-200 text-xs font-medium text-signal-700">
+              <span className="w-1.5 h-1.5 rounded-full bg-signal" />
+              <span>Real-time workspace &amp; Kanban delivery</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl font-heading font-extrabold text-ink leading-[1.12] tracking-tight">
+              Keep every project moving{' '}
+              <span className="text-signal">without the clutter.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-ink-600 max-w-xl font-medium leading-relaxed">
-              TeamFlow fuses real-time Socket.IO Kanban boards, workspace chat, and live MongoDB telemetry inside tactile clay surfaces built for high-velocity engineering squads.
+            <p className="text-base sm:text-lg text-ink-600 max-w-xl leading-relaxed">
+              TeamFlow brings live Kanban boards, team messaging, milestone calendars, and real database analytics into a warm, focused workspace built for modern squads.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
               <Link to="/register">
                 <Button variant="primary" size="lg" rightIcon={ArrowRight} className="w-full sm:w-auto">
-                  Deploy Free Workspace
+                  Start Free Workspace
                 </Button>
               </Link>
               <Link to="/dashboard">
-                <Button variant="ochre" size="lg" className="w-full sm:w-auto">
+                <Button variant="secondary" size="lg" className="w-full sm:w-auto">
                   Open Live Workspace
                 </Button>
               </Link>
             </div>
 
-            {/* Color-Blocked Ceramic Guarantee Trio */}
-            <div className="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono font-bold text-ink">
-              <div className="flex items-center gap-2.5 p-3 bg-forest-100 border-2 border-ink rounded-2xl shadow-clay-xs">
-                <CheckCircle2 className="w-4 h-4 text-forest-700 shrink-0 stroke-[2.5]" />
-                <span>Socket.IO Room Sync</span>
+            <div className="pt-4 border-t border-paper-200 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-medium text-ink-600">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-forest-500 shrink-0 stroke-[2]" />
+                <span>Socket.IO Live Sync</span>
               </div>
-              <div className="flex items-center gap-2.5 p-3 bg-cobalt-100 border-2 border-ink rounded-2xl shadow-clay-xs">
-                <CheckCircle2 className="w-4 h-4 text-cobalt-700 shrink-0 stroke-[2.5]" />
-                <span>4-Tier Role Isolation</span>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-forest-500 shrink-0 stroke-[2]" />
+                <span>Role-Based Access</span>
               </div>
-              <div className="flex items-center gap-2.5 p-3 bg-peach-100 border-2 border-ink rounded-2xl shadow-clay-xs">
-                <CheckCircle2 className="w-4 h-4 text-signal-700 shrink-0 stroke-[2.5]" />
-                <span>Live Atlas Telemetry</span>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-forest-500 shrink-0 stroke-[2]" />
+                <span>Brevo OTP Verified</span>
               </div>
             </div>
           </div>
 
-          {/* Right: Interactive Tactile Clay Specimen Showcase */}
-          <div className="lg:col-span-5 relative pt-3">
-            {/* Overlapping Maximalist Corner Stamp */}
-            <div className="hidden sm:flex items-center gap-1.5 absolute -top-1 right-4 z-20 bg-ochre-400 border-2 border-ink rounded-xl px-3 py-1 shadow-clay-sm rotate-3 font-mono text-[10px] font-bold uppercase text-ink">
-              <span className="w-2 h-2 rounded-full bg-signal border border-ink" />
-              <span>SYNC &lt;100MS</span>
-            </div>
+          {/* Right: Clean Realistic Workspace Preview Window */}
+          <div className="lg:col-span-6">
+            <div className="bg-white border border-paper-200 rounded-2xl shadow-elevated overflow-hidden text-left">
+              {/* Top App Chrome + Tabs */}
+              <div className="bg-paper-50 px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-paper-200">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-signal-400" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-ochre-400" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-forest-500" />
+                  <span className="text-xs font-medium text-ink-500 ml-2">
+                    Core API Sprint
+                  </span>
+                </div>
 
-            <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-xl overflow-hidden text-left">
-              {/* Header Bar + Interactive Specimen Mode Tabs */}
-              <div className="bg-ink text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink">
-                <span className="font-mono text-[11px] font-bold text-ochre-400">
-                  TEAMFLOW://SPECIMEN
-                </span>
-                <div className="flex items-center gap-1 bg-ink-800 p-1 rounded-xl border border-paper-50/20">
+                <div className="flex items-center gap-1 bg-paper-100 p-1 rounded-lg border border-paper-200">
                   {[
                     { id: 'board', label: 'Board', icon: Kanban },
                     { id: 'analytics', label: 'Metrics', icon: BarChart3 },
@@ -145,13 +138,13 @@ export const LandingPage = () => {
                         key={tab.id}
                         type="button"
                         onClick={() => setActiveTab(tab.id)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg font-mono text-[10px] font-bold uppercase transition-all ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
                           active
-                            ? 'bg-ochre-400 text-ink shadow-clay-xs'
-                            : 'text-paper-200 hover:text-white'
+                            ? 'bg-white text-ink shadow-xs'
+                            : 'text-ink-500 hover:text-ink'
                         }`}
                       >
-                        <TabIcon className="w-3 h-3 stroke-[2.5]" />
+                        <TabIcon className="w-3.5 h-3.5 stroke-[2]" />
                         <span>{tab.label}</span>
                       </button>
                     );
@@ -159,44 +152,46 @@ export const LandingPage = () => {
                 </div>
               </div>
 
-              {/* Specimen Stage */}
-              <div className="p-4 sm:p-5 bg-paper-100 space-y-3 min-h-[296px] flex flex-col justify-between">
+              {/* Interactive Preview Stage */}
+              <div className="p-5 bg-paper-50/40 space-y-3 min-h-[296px] flex flex-col justify-between">
                 {activeTab === 'board' && (
                   <div className="space-y-3">
-                    <div className="bg-white border-2 border-ink rounded-2xl p-3.5 shadow-clay-sm space-y-2">
-                      <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase">
-                        <span className="bg-ochre-400 border border-ink rounded-lg px-2 py-0.5 text-ink">
-                          IN PROGRESS
+                    <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs space-y-2">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="bg-ochre-50 text-ochre-700 border border-ochre-200 rounded-md px-2 py-0.5 font-medium">
+                          In Progress
                         </span>
-                        <span className="text-ink-500 tabular-nums">DUE: NOV 12</span>
+                        <span className="text-ink-400 font-mono text-[11px] tabular-nums">
+                          Due Nov 12
+                        </span>
                       </div>
-                      <p className="text-sm font-heading font-extrabold text-ink">
+                      <p className="text-sm font-heading font-semibold text-ink">
                         Enforce cross-tenant workspace RBAC guard
                       </p>
-                      <div className="flex items-center justify-between pt-2 border-t border-ink/20 font-mono text-[10px] font-bold text-ink-600">
-                        <span>CHECKLIST 3/4</span>
-                        <span>ASSIGNEE: A. CHEN</span>
+                      <div className="flex items-center justify-between pt-2 border-t border-paper-200 text-xs text-ink-500">
+                        <span>Checklist 3/4</span>
+                        <span>A. Chen</span>
                       </div>
                     </div>
 
-                    <div className="bg-peach-100 border-2 border-ink rounded-2xl p-3.5 shadow-clay-sm space-y-2">
-                      <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase">
-                        <span className="bg-signal border border-ink rounded-lg px-2 py-0.5 text-ink">
-                          URGENT
+                    <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs space-y-2">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="bg-signal-50 text-signal-700 border border-signal-200 rounded-md px-2 py-0.5 font-medium">
+                          Urgent
                         </span>
-                        <span className="text-ink-600 tabular-nums">STAGE: REVIEW</span>
+                        <span className="text-ink-400 text-[11px]">Stage: Review</span>
                       </div>
-                      <p className="text-sm font-heading font-extrabold text-ink">
+                      <p className="text-sm font-heading font-semibold text-ink">
                         Optimize MongoDB velocity aggregation pipeline
                       </p>
                     </div>
 
-                    <div className="bg-forest-100 border-2 border-ink rounded-2xl p-3 shadow-clay-xs flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-ink line-through truncate">
-                        Wire Brevo OTP email verification & token rotation
+                    <div className="bg-forest-50/70 border border-forest-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-ink-600 line-through truncate">
+                        Wire Brevo OTP email verification &amp; token rotation
                       </span>
-                      <span className="font-mono text-[10px] font-bold bg-forest-500 text-white px-2 py-0.5 rounded-lg border border-ink shrink-0">
-                        DONE
+                      <span className="text-[11px] font-medium bg-forest-500 text-white px-2 py-0.5 rounded-md shrink-0">
+                        Done
                       </span>
                     </div>
                   </div>
@@ -205,34 +200,34 @@ export const LandingPage = () => {
                 {activeTab === 'analytics' && (
                   <div className="space-y-3">
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="bg-ochre-100 border-2 border-ink rounded-2xl p-3.5 shadow-clay-sm">
-                        <span className="font-mono text-[10px] font-bold uppercase text-ink-600 block">
-                          Completion
+                      <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs">
+                        <span className="text-xs font-medium text-ink-500 block">
+                          Completion Rate
                         </span>
-                        <span className="font-display text-3xl text-ink tabular-nums">
+                        <span className="font-heading font-bold text-3xl text-ink tabular-nums mt-1 block">
                           84%
                         </span>
                       </div>
-                      <div className="bg-cobalt-100 border-2 border-ink rounded-2xl p-3.5 shadow-clay-sm">
-                        <span className="font-mono text-[10px] font-bold uppercase text-ink-600 block">
+                      <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs">
+                        <span className="text-xs font-medium text-ink-500 block">
                           Sprint Velocity
                         </span>
-                        <span className="font-display text-3xl text-ink tabular-nums">
+                        <span className="font-heading font-bold text-3xl text-forest-600 tabular-nums mt-1 block">
                           42
                         </span>
                       </div>
                     </div>
 
-                    <div className="bg-white border-2 border-ink rounded-2xl p-4 shadow-clay-sm space-y-2.5">
-                      <div className="flex items-center justify-between font-mono text-[11px] font-bold">
-                        <span>WEEKLY COMPLETION TARGET</span>
-                        <span>38 / 45 TASKS</span>
+                    <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs space-y-2.5">
+                      <div className="flex items-center justify-between text-xs font-medium">
+                        <span className="text-ink">Weekly Sprint Target</span>
+                        <span className="font-mono text-ink-600">38 / 45 tasks</span>
                       </div>
-                      <div className="w-full h-4 bg-paper-100 border-2 border-ink rounded-xl shadow-clay-well p-0.5 overflow-hidden">
-                        <div className="h-full w-4/5 bg-forest-500 rounded-lg border border-ink" />
+                      <div className="w-full h-2.5 bg-paper-100 rounded-full overflow-hidden">
+                        <div className="h-full w-4/5 bg-forest-500 rounded-full" />
                       </div>
-                      <p className="text-[11px] font-mono text-ink-500">
-                        Calculated live from persisted Atlas collections.
+                      <p className="text-xs text-ink-500">
+                        Calculated in real time from persisted workspace collections.
                       </p>
                     </div>
                   </div>
@@ -240,34 +235,34 @@ export const LandingPage = () => {
 
                 {activeTab === 'chat' && (
                   <div className="space-y-3">
-                    <div className="bg-white border-2 border-ink rounded-2xl p-3 shadow-clay-sm max-w-[88%]">
-                      <span className="font-mono text-[10px] font-bold text-cobalt-600 uppercase block mb-0.5">
-                        MAYA LIN • CORE API
+                    <div className="bg-white border border-paper-200 rounded-2xl rounded-bl-sm p-3.5 shadow-xs max-w-[85%]">
+                      <span className="text-[11px] font-semibold text-cobalt-600 block mb-0.5">
+                        Maya Lin &bull; Core API
                       </span>
-                      <p className="text-xs font-medium text-ink">
-                        Cloudinary signed attachment drawer is pushed to staging. Ready for review!
+                      <p className="text-xs text-ink leading-relaxed">
+                        Cloudinary signed attachment drawer is live on staging. Ready for review!
                       </p>
                     </div>
 
-                    <div className="bg-ochre-400 border-2 border-ink rounded-2xl p-3 shadow-clay-sm max-w-[88%] ml-auto">
-                      <span className="font-mono text-[10px] font-bold text-ink uppercase block mb-0.5">
-                        ALEX CHEN • JUST NOW
+                    <div className="bg-signal text-white rounded-2xl rounded-br-sm p-3.5 shadow-xs max-w-[85%] ml-auto">
+                      <span className="text-[11px] font-medium text-white/80 block mb-0.5">
+                        Alex Chen &bull; Just now
                       </span>
-                      <p className="text-xs font-bold text-ink">
-                        Verified Socket room isolation — moving ticket to Completed.
+                      <p className="text-xs leading-relaxed">
+                        Verified Socket room isolation — moving the ticket to Completed now.
                       </p>
                     </div>
 
-                    <div className="bg-white border-2 border-ink rounded-xl px-3 py-2 shadow-clay-well font-mono text-[11px] text-ink-500 flex items-center justify-between">
-                      <span>2 teammates online in #core-api...</span>
-                      <span className="w-2.5 h-2.5 rounded-full bg-forest-500 border border-ink" />
+                    <div className="bg-white border border-paper-200 rounded-xl px-3.5 py-2 text-xs text-ink-500 flex items-center justify-between">
+                      <span>2 teammates online in #core-api</span>
+                      <span className="w-2 h-2 rounded-full bg-forest-500" />
                     </div>
                   </div>
                 )}
 
-                <div className="flex items-center justify-between font-mono text-[10px] font-bold text-ink-600 pt-1 px-1">
-                  <span>WORKSPACE://PRODUCTION</span>
-                  <span>MONGODB + SOCKET.IO</span>
+                <div className="flex items-center justify-between text-[11px] text-ink-400 pt-1">
+                  <span>Live workspace preview</span>
+                  <span>MongoDB Atlas &bull; Socket.IO</span>
                 </div>
               </div>
             </div>
@@ -275,148 +270,127 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* Maximalist Color-Blocked Architecture Grid */}
-      <section id="architecture" className="px-4 md:px-10 py-16 md:py-20 bg-white border-b-2 border-ink">
-        <div className="max-w-6xl mx-auto space-y-10 text-left">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b-2 border-ink pb-5">
-            <h2 className="text-3xl md:text-4xl font-display uppercase tracking-tight text-ink">
-              Engineered as a{' '}
-              <span className="inline-block bg-forest-100 border-2 border-ink rounded-xl px-2.5 py-0.5 shadow-clay-xs">
-                tactile tool.
-              </span>
-            </h2>
-            <p className="text-sm font-medium text-ink-600 max-w-md">
-              Built on React 18, Vite, Express, MongoDB Atlas, and Socket.IO with explicit reliability guarantees per layer.
-            </p>
+      {/* Core Features Grid */}
+      <section id="features" className="px-4 md:px-10 py-16 md:py-20 bg-white border-y border-paper-200">
+        <div id="workflow" className="max-w-6xl mx-auto space-y-10 text-left">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <h2 className="text-2xl md:text-3xl font-heading font-bold text-ink">
+                Everything a shipping team relies on
+              </h2>
+              <p className="text-sm text-ink-600 max-w-xl">
+                Built cleanly on React, Express, MongoDB Atlas, and Socket.IO so updates feel immediate and predictable.
+              </p>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-6 md:p-8 bg-peach-100 border-2 border-ink rounded-3xl shadow-clay-md space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 bg-signal border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 flex items-center justify-center text-ink">
-                  <Zap className="w-6 h-6 stroke-[2.5]" />
-                </div>
-                <span className="font-mono text-xs font-bold bg-white border-2 border-ink rounded-xl px-2.5 py-1 shadow-clay-xs text-ink">
-                  01 // REALTIME
-                </span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="p-6 bg-paper-50/60 hover:bg-white border border-paper-200 hover:shadow-soft rounded-2xl transition-all space-y-3">
+              <div className="w-10 h-10 bg-signal-50 text-signal rounded-xl flex items-center justify-center">
+                <Zap className="w-5 h-5 stroke-[2]" />
               </div>
-              <h3 className="text-xl font-heading font-extrabold uppercase text-ink">
-                Socket.IO Channel & Direct Sync
+              <h3 className="text-base font-heading font-bold text-ink">
+                Real-Time Channels
               </h3>
-              <p className="text-sm text-ink-700 leading-relaxed font-medium">
-                Authenticated WebSocket rooms propagate task moves, read receipts, presence indicators, and instant team messages without manual refreshes.
+              <p className="text-xs text-ink-600 leading-relaxed">
+                Authenticated WebSocket rooms propagate task moves, read receipts, presence indicators, and project messages without manual refreshes.
               </p>
             </div>
 
-            <div className="p-6 md:p-8 bg-forest-100 border-2 border-ink rounded-3xl shadow-clay-md space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 bg-forest-500 border-2 border-ink rounded-2xl shadow-clay-sm rotate-2 flex items-center justify-center text-white">
-                  <Database className="w-6 h-6 stroke-[2.5]" />
-                </div>
-                <span className="font-mono text-xs font-bold bg-white border-2 border-ink rounded-xl px-2.5 py-1 shadow-clay-xs text-ink">
-                  02 // TELEMETRY
-                </span>
+            <div className="p-6 bg-paper-50/60 hover:bg-white border border-paper-200 hover:shadow-soft rounded-2xl transition-all space-y-3">
+              <div className="w-10 h-10 bg-forest-50 text-forest-600 rounded-xl flex items-center justify-center">
+                <Database className="w-5 h-5 stroke-[2]" />
               </div>
-              <h3 className="text-xl font-heading font-extrabold uppercase text-ink">
-                Live Database Aggregations
+              <h3 className="text-base font-heading font-bold text-ink">
+                Database Analytics
               </h3>
-              <p className="text-sm text-ink-700 leading-relaxed font-medium">
-                Completion percentages, overdue flags, and workload breakdowns calculate directly against persisted MongoDB collections across custom windows.
+              <p className="text-xs text-ink-600 leading-relaxed">
+                Completion rates, overdue flags, and team capacity metrics calculate directly from live MongoDB aggregations across custom windows.
               </p>
             </div>
 
-            <div className="p-6 md:p-8 bg-cobalt-100 border-2 border-ink rounded-3xl shadow-clay-md space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 bg-cobalt-500 border-2 border-ink rounded-2xl shadow-clay-sm rotate-2 flex items-center justify-center text-white">
-                  <ShieldCheck className="w-6 h-6 stroke-[2.5]" />
-                </div>
-                <span className="font-mono text-xs font-bold bg-white border-2 border-ink rounded-xl px-2.5 py-1 shadow-clay-xs text-ink">
-                  03 // ACCESS CONTROL
-                </span>
+            <div className="p-6 bg-paper-50/60 hover:bg-white border border-paper-200 hover:shadow-soft rounded-2xl transition-all space-y-3">
+              <div className="w-10 h-10 bg-cobalt-50 text-cobalt-600 rounded-xl flex items-center justify-center">
+                <ShieldCheck className="w-5 h-5 stroke-[2]" />
               </div>
-              <h3 className="text-xl font-heading font-extrabold uppercase text-ink">
-                4-Tier Workspace Governance
+              <h3 className="text-base font-heading font-bold text-ink">
+                4-Tier Governance
               </h3>
-              <p className="text-sm text-ink-700 leading-relaxed font-medium">
-                Owner, Administrator, Project Manager, and Team Member boundaries isolate workspaces and enforce permission gates at every endpoint.
+              <p className="text-xs text-ink-600 leading-relaxed">
+                Owner, Administrator, Project Manager, and Member permissions isolate workspaces and protect sensitive endpoints cleanly.
               </p>
             </div>
 
-            <div className="p-6 md:p-8 bg-ochre-100 border-2 border-ink rounded-3xl shadow-clay-md space-y-4">
-              <div className="flex items-center justify-between">
-                <div className="w-12 h-12 bg-ochre-400 border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 flex items-center justify-center text-ink">
-                  <Upload className="w-6 h-6 stroke-[2.5]" />
-                </div>
-                <span className="font-mono text-xs font-bold bg-white border-2 border-ink rounded-xl px-2.5 py-1 shadow-clay-xs text-ink">
-                  04 // ASSETS
-                </span>
+            <div className="p-6 bg-paper-50/60 hover:bg-white border border-paper-200 hover:shadow-soft rounded-2xl transition-all space-y-3">
+              <div className="w-10 h-10 bg-ochre-50 text-ochre-600 rounded-xl flex items-center justify-center">
+                <Upload className="w-5 h-5 stroke-[2]" />
               </div>
-              <h3 className="text-xl font-heading font-extrabold uppercase text-ink">
-                Signed Cloudinary Uploads
+              <h3 className="text-base font-heading font-bold text-ink">
+                Cloud Attachments
               </h3>
-              <p className="text-sm text-ink-700 leading-relaxed font-medium">
-                Attach specs, screenshots, and deliverables up to 10MB directly inside task drawers with type checks and instant preview links.
+              <p className="text-xs text-ink-600 leading-relaxed">
+                Attach specs, mockups, and deliverables up to 10MB inside task drawers via signed Cloudinary uploads with instant previews.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Capabilities Comparison Ledger Table */}
+      {/* Clean Comparison Table */}
       <section id="comparison" className="px-4 md:px-10 py-16 md:py-20 bg-paper-50">
-        <div id="workflow" className="max-w-5xl mx-auto space-y-8 text-left">
-          <div className="space-y-2">
-            <h2 className="text-3xl font-display uppercase tracking-tight text-ink">
-              System Comparison
+        <div className="max-w-5xl mx-auto space-y-6 text-left">
+          <div className="space-y-1.5">
+            <h2 className="text-2xl font-heading font-bold text-ink">
+              Focused clarity vs legacy bloat
             </h2>
-            <p className="text-sm font-medium text-ink-600">
-              High operational clarity without configuration drag or enterprise tax.
+            <p className="text-sm text-ink-600">
+              Designed for speed and daily legibility without complex setup overhead.
             </p>
           </div>
 
-          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-lg overflow-hidden">
+          <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-paper-100 border-b-2 border-ink font-mono font-bold uppercase text-ink">
-                    <th className="p-4 border-r-2 border-ink">Capability</th>
-                    <th className="p-4 border-r-2 border-ink bg-ochre-400 text-ink">TeamFlow</th>
-                    <th className="p-4 border-r-2 border-ink text-ink-600">Legacy Trackers</th>
-                    <th className="p-4 text-ink-600">Ad-Hoc Docs</th>
+                  <tr className="bg-paper-50 border-b border-paper-200 font-heading font-semibold text-ink">
+                    <th className="p-4">Capability</th>
+                    <th className="p-4 bg-signal-50/70 text-signal-700">TeamFlow</th>
+                    <th className="p-4 text-ink-500">Legacy Trackers</th>
+                    <th className="p-4 text-ink-500">Ad-Hoc Docs</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-ink font-medium text-ink">
+                <tbody className="divide-y divide-paper-200 text-ink-700">
                   <tr>
-                    <td className="p-4 border-r-2 border-ink font-bold">Real-Time State</td>
-                    <td className="p-4 border-r-2 border-ink font-mono font-bold text-forest-700 bg-forest-50">
-                      Socket.IO Event Bus
+                    <td className="p-4 font-semibold text-ink">Real-Time Updates</td>
+                    <td className="p-4 bg-signal-50/30 font-semibold text-forest-700">
+                      Instant Socket.IO event sync
                     </td>
-                    <td className="p-4 border-r-2 border-ink text-ink-600">Polling / reload required</td>
-                    <td className="p-4 text-ink-600">Stale embedded blocks</td>
+                    <td className="p-4 text-ink-500">Manual refresh or slow polling</td>
+                    <td className="p-4 text-ink-500">Static embedded lists</td>
                   </tr>
                   <tr>
-                    <td className="p-4 border-r-2 border-ink font-bold">Interface System</td>
-                    <td className="p-4 border-r-2 border-ink font-mono font-bold text-ink bg-ochre-50">
-                      Clay-Brutalist Maximalism
+                    <td className="p-4 font-semibold text-ink">Daily Experience</td>
+                    <td className="p-4 bg-signal-50/30 font-semibold text-ink">
+                      Warm, distraction-free UI
                     </td>
-                    <td className="p-4 border-r-2 border-ink text-ink-600">Nested enterprise chrome</td>
-                    <td className="p-4 text-ink-600">Unstructured text walls</td>
+                    <td className="p-4 text-ink-500">Nested enterprise menus</td>
+                    <td className="p-4 text-ink-500">Unstructured text walls</td>
                   </tr>
                   <tr>
-                    <td className="p-4 border-r-2 border-ink font-bold">Provisioning Time</td>
-                    <td className="p-4 border-r-2 border-ink font-mono font-bold text-forest-700 bg-forest-50">
-                      Under 60 seconds
+                    <td className="p-4 font-semibold text-ink">Setup Time</td>
+                    <td className="p-4 bg-signal-50/30 font-semibold text-forest-700">
+                      Ready in under a minute
                     </td>
-                    <td className="p-4 border-r-2 border-ink text-ink-600">Workflow schema setup</td>
-                    <td className="p-4 text-ink-600">Manual template cloning</td>
+                    <td className="p-4 text-ink-500">Complex workflow schemas</td>
+                    <td className="p-4 text-ink-500">Manual template cloning</td>
                   </tr>
                   <tr>
-                    <td className="p-4 border-r-2 border-ink font-bold">Role Enforcement</td>
-                    <td className="p-4 border-r-2 border-ink font-mono font-bold text-cobalt-700 bg-cobalt-50">
+                    <td className="p-4 font-semibold text-ink">Access Isolation</td>
+                    <td className="p-4 bg-signal-50/30 font-semibold text-cobalt-700">
                       API-verified 4-tier RBAC
                     </td>
-                    <td className="p-4 border-r-2 border-ink text-ink-600">Complex permission matrices</td>
-                    <td className="p-4 text-ink-600">Workspace-wide binary roles</td>
+                    <td className="p-4 text-ink-500">Heavy permission matrices</td>
+                    <td className="p-4 text-ink-500">Broad binary sharing links</td>
                   </tr>
                 </tbody>
               </table>
@@ -425,16 +399,16 @@ export const LandingPage = () => {
         </div>
       </section>
 
-      {/* Dark Monumental Footer */}
-      <footer className="bg-ink text-paper-50 border-t-4 border-ink px-4 md:px-10 py-14 text-left">
+      {/* Clean Footer */}
+      <footer className="bg-ink text-paper-100 px-4 md:px-10 py-14 text-left">
         <div className="max-w-6xl mx-auto space-y-10">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-10 border-b-2 border-paper-50/20">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-10 border-b border-white/10">
             <div className="space-y-2 max-w-xl">
-              <h3 className="text-2xl md:text-4xl font-display uppercase tracking-tight text-white">
-                Ship projects in vivid clarity.
+              <h3 className="text-2xl md:text-3xl font-heading font-bold text-white">
+                Bring calm focus to your team&apos;s next sprint.
               </h3>
-              <p className="text-xs font-mono text-paper-200">
-                Full-stack React + Vite, Node.js, Express, MongoDB Atlas, and Socket.IO.
+              <p className="text-sm text-paper-300">
+                Built with React, Vite, Node.js, Express, MongoDB Atlas, and Socket.IO.
               </p>
             </div>
 
@@ -445,23 +419,23 @@ export const LandingPage = () => {
                 </Button>
               </Link>
               <Link to="/dashboard">
-                <Button variant="ochre" size="md">
+                <Button variant="secondary" size="md">
                   Open Dashboard
                 </Button>
               </Link>
             </div>
           </div>
 
-          <div className="text-xs font-mono text-paper-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <p>&copy; 2026 TEAMFLOW WORKSPACE SYSTEMS</p>
-            <div className="flex items-center gap-6 uppercase font-bold">
-              <Link to="/login" className="hover:text-signal transition-colors">
+          <div className="text-xs text-paper-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <p>&copy; 2026 TeamFlow Workspace Systems</p>
+            <div className="flex items-center gap-6 font-medium">
+              <Link to="/login" className="hover:text-white transition-colors">
                 Sign In
               </Link>
-              <Link to="/register" className="hover:text-signal transition-colors">
+              <Link to="/register" className="hover:text-white transition-colors">
                 Register
               </Link>
-              <Link to="/status" className="hover:text-signal transition-colors">
+              <Link to="/status" className="hover:text-white transition-colors">
                 System Status
               </Link>
             </div>

@@ -1,75 +1,64 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T14:00:00Z",
-  "title": "Design System: TeamFlow Clay-Brutalist Maximalism",
+  "generatedAt": "2026-12-13T14:35:00Z",
+  "title": "Design System: TeamFlow Warm Editorial Workspace",
   "extensions": {
     "colorMeta": {
       "signal": {
         "role": "primary",
-        "displayName": "Signal Vermilion",
-        "canonical": "#FF521B",
-        "tonalRamp": ["#FFF0EA", "#FFDCCE", "#FFB89E", "#FF7244", "#FF521B", "#E23E0A", "#B52E05"]
-      },
-      "ochre-400": {
-        "role": "secondary",
-        "displayName": "Butter-Amber Ochre",
-        "canonical": "#FFD23F",
-        "tonalRamp": ["#FFF9DF", "#FFF1B8", "#FFE37A", "#FFD23F", "#F0BA14", "#C79606"]
+        "displayName": "Warm Terracotta",
+        "canonical": "#CA4D2B",
+        "tonalRamp": ["#FDF3EF", "#FAE2D8", "#F4C2AE", "#E06A47", "#CA4D2B", "#B23E1F", "#8F3017"]
       },
       "paper-50": {
         "role": "neutral",
-        "displayName": "Putty Paper Canvas",
-        "canonical": "#F4EFE6",
-        "tonalRamp": ["#FFFFFF", "#F4EFE6", "#E7DFD1", "#D6CCB9", "#C2B6A1"]
+        "displayName": "Warm Ivory Canvas",
+        "canonical": "#FAF8F5",
+        "tonalRamp": ["#FFFFFF", "#FAF8F5", "#F3EFE8", "#E7E1D6", "#D6CEC0"]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Espresso Architectural Ink",
-        "canonical": "#141210",
-        "tonalRamp": ["#141210", "#26231F", "#39352E", "#4E4940", "#625C51"]
+        "displayName": "Warm Charcoal Ink",
+        "canonical": "#1C1917",
+        "tonalRamp": ["#1C1917", "#292524", "#44403C", "#57534E", "#78716C"]
       },
       "forest-500": {
         "role": "semantic",
-        "displayName": "Botanical Mint",
-        "canonical": "#16855A",
-        "tonalRamp": ["#E6F7EF", "#C4ECD9", "#8EDBB8", "#16855A", "#0A4F34"]
+        "displayName": "Botanical Sage",
+        "canonical": "#1F7A54",
+        "tonalRamp": ["#ECF7F1", "#D1EFE0", "#A7E0C5", "#1F7A54", "#114A32"]
+      },
+      "ochre-400": {
+        "role": "semantic",
+        "displayName": "Honey Amber",
+        "canonical": "#F59E0B",
+        "tonalRamp": ["#FFFBEB", "#FEF3C7", "#FDE68A", "#F59E0B", "#92400E"]
       },
       "cobalt-500": {
         "role": "semantic",
-        "displayName": "Editorial Sky Cobalt",
-        "canonical": "#1D5FD6",
-        "tonalRamp": ["#E9F2FF", "#CFE2FF", "#9EC5FE", "#1D5FD6", "#0E367D"]
-      },
-      "peach-100": {
-        "role": "semantic",
-        "displayName": "Matte Peach Clay",
-        "canonical": "#FFE0D6",
-        "tonalRamp": ["#FFF2EE", "#FFE0D6", "#FFC2AE", "#FF9A7B"]
+        "displayName": "Coastal Slate Teal",
+        "canonical": "#1D706B",
+        "tonalRamp": ["#EEF7F6", "#D5ECEA", "#ACD8D4", "#1D706B", "#114441"]
       },
       "crimson-500": {
         "role": "semantic",
-        "displayName": "Crimson Alert",
-        "canonical": "#D92D20",
-        "tonalRamp": ["#FEECEB", "#FAD4D1", "#D92D20", "#8A1810"]
+        "displayName": "Coral Alert",
+        "canonical": "#DC2626",
+        "tonalRamp": ["#FEF2F2", "#FEE2E2", "#DC2626", "#991B1B"]
       }
     },
     "typographyMeta": {
-      "display": { "displayName": "Archivo Black", "purpose": "Monumental hero statements and KPI numerals." },
-      "headline": { "displayName": "Archivo Bold/Extrabold", "purpose": "Page titles, modal headers, and buttons." },
-      "body": { "displayName": "Archivo Medium", "purpose": "Operational UI copy, descriptions, and chat bubbles." },
-      "label": { "displayName": "Martian Mono", "purpose": "Tabular metrics, timestamps, OTP boxes, and role stamps." },
-      "micro": { "displayName": "Martian Mono Compact", "purpose": "Dense counters, squircle tags, and 10px telemetry stamps." }
+      "display": { "displayName": "Plus Jakarta Sans Bold", "purpose": "Hero headings and page titles." },
+      "headline": { "displayName": "Plus Jakarta Sans Semibold", "purpose": "Section titles, card headings, and controls." },
+      "body": { "displayName": "DM Sans", "purpose": "Comfortable daily workspace UI copy and descriptions." },
+      "label": { "displayName": "Plus Jakarta Sans Medium", "purpose": "Form labels and navigation links." },
+      "micro": { "displayName": "JetBrains Mono", "purpose": "Tabular counters, OTP inputs, and timestamps." }
     },
     "shadows": [
-      { "name": "clay-xs", "value": "2px 2px 0px 0px #141210, inset 0px 2px 0px 0px rgba(255,255,255,0.65), inset 0px -2px 0px 0px rgba(20,18,16,0.12)", "purpose": "Small interactive chips, search trigger, badges, and task cards." },
-      { "name": "clay-sm", "value": "4px 4px 0px 0px #141210, inset 0px 3px 0px 0px rgba(255,255,255,0.8), inset 0px -3px 0px 0px rgba(20,18,16,0.10)", "purpose": "Buttons, stat widgets, project cards, and chat bubbles." },
-      { "name": "clay-md", "value": "5px 5px 0px 0px #141210, inset 0px 4px 0px 0px rgba(255,255,255,0.85), inset 0px -4px 0px 0px rgba(20,18,16,0.10)", "purpose": "Kanban columns, ledger panels, dropdowns, floating toasts." },
-      { "name": "clay-lg", "value": "7px 7px 0px 0px #141210, inset 0px 5px 0px 0px rgba(255,255,255,0.85), inset 0px -4px 0px 0px rgba(20,18,16,0.12)", "purpose": "Dashboard containers, chat workspace shell, popovers." },
-      { "name": "clay-xl", "value": "9px 9px 0px 0px #141210, inset 0px 5px 0px 0px rgba(255,255,255,0.85), inset 0px -5px 0px 0px rgba(20,18,16,0.12)", "purpose": "Modals, drawers, split auth poster cards, landing specimen." },
-      { "name": "clay-well", "value": "inset 3px 3px 0px 0px rgba(20,18,16,0.12), inset -2px -2px 0px 0px rgba(255,255,255,0.85)", "purpose": "Recessed form inputs, tab trays, and progress tracks." }
-    ],
-    "motion": [
-      { "name": "clay-spring", "value": "100ms ease-out", "purpose": "Crisp tactile press displacement and hover lift." }
+      { "name": "xs", "value": "0 1px 2px 0 rgba(28, 25, 23, 0.05)", "purpose": "Inputs, buttons, and cards." },
+      { "name": "soft", "value": "0 2px 8px -2px rgba(28, 25, 23, 0.07), 0 1px 3px -1px rgba(28, 25, 23, 0.04)", "purpose": "Interactive hover elevation and main auth cards." },
+      { "name": "elevated", "value": "0 10px 25px -5px rgba(28, 25, 23, 0.08), 0 4px 10px -4px rgba(28, 25, 23, 0.04)", "purpose": "Dropdowns, popovers, toasts, and hero showcase window." },
+      { "name": "modal", "value": "0 24px 48px -12px rgba(28, 25, 23, 0.16), 0 4px 16px -4px rgba(28, 25, 23, 0.06)", "purpose": "Modals, drawers, and command search palette." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -78,43 +67,8 @@
       { "name": "xl", "value": "1280px" }
     ]
   },
-  "components": [
-    {
-      "name": "Primary Clay Signal Button",
-      "kind": "button",
-      "refersTo": "button-primary",
-      "description": "High-contrast Signal Vermilion squircle button with tactile clay bevel and solid espresso offset shadow.",
-      "html": "<button class=\"ds-btn-primary\">NEW TASK</button>",
-      "css": ".ds-btn-primary { background: #FF521B; color: #141210; border: 2px solid #141210; border-radius: 12px; padding: 10px 18px; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 4px 4px 0 0 #141210, inset 0 3px 0 0 rgba(255,255,255,0.45), inset 0 -3px 0 0 rgba(120,25,0,0.38); transition: all 0.1s; cursor: pointer; }"
-    },
-    {
-      "name": "Sculpted Matte Card",
-      "kind": "card",
-      "refersTo": "card",
-      "description": "Rounded squircle container framed in 2px espresso ink with clay highlight bevel and solid offset drop.",
-      "html": "<div class=\"ds-card\">ACTIVE PROJECTS // 04</div>",
-      "css": ".ds-card { background: #FFFFFF; color: #141210; border: 2px solid #141210; border-radius: 16px; padding: 20px; box-shadow: 5px 5px 0 0 #141210, inset 0 4px 0 0 rgba(255,255,255,0.85), inset 0 -4px 0 0 rgba(20,18,16,0.10); }"
-    }
-  ],
   "narrative": {
-    "northStar": "Sculpted Matte Ceramic & Ink",
-    "overview": "Tactile claymorphism and vibrant matte maximalist blocking grounded in 2px espresso ink strokes and clean geometric clarity.",
-    "keyCharacteristics": [
-      "Squircle rounded-lg/xl/2xl/3xl clay forms replacing harsh flat 0px boxes",
-      "Layered inset top/bottom bevels combined with solid #141210 brutalist drop shadows",
-      "Vivid matte color blocks (Ochre, Mint, Sky Cobalt, Peach) with zero purple gradients or blur chrome"
-    ],
-    "rules": [
-      { "name": "The Zero-Purple & Zero-Gradient Rule", "body": "Never introduce purple, violet, neon glow, or gradient CSS background washes.", "section": "colors" },
-      { "name": "The Sculpted Clay & Ink Rule", "body": "Pair playful rounded-xl/2xl/3xl corners and recessed clay wells with crisp 2px #141210 outlines.", "section": "shapes" }
-    ],
-    "dos": [
-      "Do contrast vivid matte ceramic panels (ochre, forest, cobalt, peach) with clean white inset value windows.",
-      "Do use Martian Mono with tabular-nums for all metrics, dates, and status telemetry."
-    ],
-    "donts": [
-      "Don't add unnecessary rounded-full button clutter, neon glows, gradients, or backdrop-blur overlays.",
-      "Don't place uppercase eyebrow labels above page headings."
-    ]
+    "northStar": "Warm Editorial Workspace",
+    "overview": "Clean daylight SaaS design built with warm alabaster surfaces, terracotta coral, botanical sage, honey amber, Plus Jakarta Sans headings, and DM Sans copy."
   }
 }

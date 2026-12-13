@@ -152,7 +152,7 @@ export const NewTaskModal = ({ isOpen, onClose }) => {
           onChange={(e) => setDescription(e.target.value)}
         />
 
-        <div className="flex items-center justify-end gap-3 pt-4 border-t-2 border-ink">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-paper-200">
           <Button variant="secondary" onClick={onClose} type="button">
             Cancel
           </Button>

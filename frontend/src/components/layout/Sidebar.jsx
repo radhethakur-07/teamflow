@@ -73,29 +73,29 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
   const currentWsId = workspace?._id || workspace?.id;
 
   const sidebarContent = (
-    <div className="h-full flex flex-col justify-between bg-paper-100 border-r-2 border-ink select-none overflow-y-auto">
+    <div className="h-full flex flex-col justify-between bg-paper-100/75 border-r border-paper-200 select-none overflow-y-auto">
       {/* Top Section */}
-      <div className="space-y-5">
+      <div className="space-y-4">
         {/* Workspace Brand / Switcher Header */}
-        <div className="p-3 border-b-2 border-ink bg-white relative">
+        <div className="p-3 border-b border-paper-200 bg-white/80 relative">
           <div className="flex items-center justify-between gap-1.5">
             <button
               type="button"
               onClick={() => setIsWorkspaceMenuOpen(!isWorkspaceMenuOpen)}
-              className="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none hover:bg-ochre-50 rounded-xl p-1.5 transition-colors text-left w-full border-2 border-transparent hover:border-ink"
+              className="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none hover:bg-paper-100 rounded-lg p-1.5 transition-colors text-left w-full"
             >
-              <div className="w-8 h-8 bg-signal border-2 border-ink rounded-xl shadow-clay-xs -rotate-2 text-ink flex items-center justify-center font-display text-sm flex-shrink-0">
+              <div className="w-8 h-8 bg-signal rounded-lg text-white flex items-center justify-center font-heading font-bold text-sm flex-shrink-0 shadow-xs">
                 TF
               </div>
               {!isCollapsed && (
                 <div className="overflow-hidden flex-1">
                   <div className="flex items-center justify-between">
-                    <h2 className="text-xs font-heading font-extrabold uppercase text-ink truncate tracking-tight">
+                    <h2 className="text-xs font-heading font-bold text-ink truncate">
                       {workspace?.name || 'TeamFlow Workspace'}
                     </h2>
-                    <ChevronDown className="w-3.5 h-3.5 text-ink shrink-0 ml-1 stroke-[2.5]" />
+                    <ChevronDown className="w-3.5 h-3.5 text-ink-500 shrink-0 ml-1" />
                   </div>
-                  <p className="text-[10px] font-mono text-ink-500 truncate uppercase font-bold">
+                  <p className="text-[11px] text-ink-500 truncate capitalize">
                     {workspace?.plan || 'starter'} plan
                   </p>
                 </div>
@@ -106,24 +106,24 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="hidden md:flex text-ink bg-white hover:bg-ochre-400 border-2 border-ink rounded-xl shadow-clay-xs p-1 transition-colors shrink-0"
+              className="hidden md:flex text-ink-500 hover:text-ink hover:bg-paper-100 rounded-lg p-1.5 transition-colors shrink-0"
               aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             >
               {isCollapsed ? (
-                <ChevronRight className="w-4 h-4 stroke-[2.5]" />
+                <ChevronRight className="w-4 h-4 stroke-[2]" />
               ) : (
-                <ChevronLeft className="w-4 h-4 stroke-[2.5]" />
+                <ChevronLeft className="w-4 h-4 stroke-[2]" />
               )}
             </button>
           </div>
 
           {/* Workspace Switcher Dropdown */}
           {isWorkspaceMenuOpen && !isCollapsed && (
-            <div className="absolute top-full left-2 right-2 mt-2 bg-white border-2 border-ink rounded-2xl shadow-clay-md p-2 z-50 text-left">
-              <div className="text-[10px] font-mono uppercase font-bold text-ink-500 px-2 py-1 border-b border-ink/20 mb-1">
-                Workspaces
+            <div className="absolute top-full left-2 right-2 mt-1.5 bg-white border border-paper-200 rounded-xl shadow-elevated p-2 z-50 text-left">
+              <div className="text-[11px] font-heading font-semibold text-ink-500 px-2 py-1 mb-1">
+                Switch workspace
               </div>
-              <div className="max-h-48 overflow-y-auto space-y-1">
+              <div className="max-h-48 overflow-y-auto space-y-0.5">
                 {workspaces.map((wsItem) => {
                   const ws = wsItem.workspace || wsItem;
                   const id = ws._id || ws.id;
@@ -138,29 +138,29 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                         setIsWorkspaceMenuOpen(false);
                       }}
                       className={cn(
-                        'w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-bold transition-colors text-left border',
+                        'w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-colors text-left',
                         isCurrent
-                          ? 'bg-ochre-400 text-ink border-ink shadow-clay-xs'
-                          : 'text-ink border-transparent hover:bg-paper-100 hover:border-ink'
+                          ? 'bg-signal-50 text-signal-700 font-semibold'
+                          : 'text-ink hover:bg-paper-100'
                       )}
                     >
                       <span className="truncate">{ws.name}</span>
-                      {isCurrent && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                      {isCurrent && <Check className="w-3.5 h-3.5 stroke-[2.5]" />}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="border-t-2 border-ink mt-2 pt-2">
+              <div className="border-t border-paper-200 mt-1.5 pt-1.5">
                 <button
                   type="button"
                   onClick={() => {
                     setIsWorkspaceMenuOpen(false);
                     setIsCreateWsOpen(true);
                   }}
-                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-heading font-bold uppercase text-ink bg-ochre-400 hover:bg-ochre-500 border-2 border-ink shadow-clay-xs transition-colors text-left"
+                  className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-xs font-medium text-signal hover:bg-signal-50 transition-colors text-left"
                 >
-                  <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <Plus className="w-3.5 h-3.5 stroke-[2.25]" />
                   <span>New Workspace</span>
                 </button>
               </div>
@@ -169,7 +169,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
         </div>
 
         {/* Main Nav Links */}
-        <nav className="px-2.5 space-y-1">
+        <nav className="px-2.5 space-y-0.5">
           {navLinks.map((item) => {
             const Icon = item.icon;
             return (
@@ -179,18 +179,18 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                 onClick={onCloseMobile}
                 className={({ isActive }) =>
                   cn(
-                    'flex items-center gap-3 px-3 py-2 rounded-xl text-xs font-heading font-bold uppercase tracking-wide border-2 transition-all duration-100',
+                    'flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-all duration-150',
                     isActive
-                      ? 'bg-signal text-ink border-ink shadow-clay-signal'
-                      : 'text-ink-700 border-transparent hover:bg-white hover:text-ink hover:border-ink hover:shadow-clay-xs'
+                      ? 'bg-white text-signal font-semibold shadow-xs border border-paper-200'
+                      : 'text-ink-600 border border-transparent hover:bg-white/70 hover:text-ink'
                   )
                 }
                 title={isCollapsed ? item.label : undefined}
               >
-                <Icon className="w-4 h-4 flex-shrink-0 stroke-[2.25]" />
+                <Icon className="w-4 h-4 flex-shrink-0 stroke-[1.85]" />
                 {!isCollapsed && <span className="truncate">{item.label}</span>}
                 {!isCollapsed && item.badge && (
-                  <span className="ml-auto text-[10px] px-1.5 py-0.5 rounded-md font-mono font-bold tabular-nums bg-ink text-white border border-ink">
+                  <span className="ml-auto text-[11px] px-1.5 py-0.5 rounded-full font-mono font-semibold tabular-nums bg-signal-50 text-signal-700">
                     {item.badge}
                   </span>
                 )}
@@ -201,20 +201,20 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
 
         {/* Pinned Projects Section */}
         {!isCollapsed && (
-          <div className="px-3 space-y-2 pt-2 text-left border-t-2 border-ink mx-2">
-            <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider font-bold text-ink-500 pt-2">
+          <div className="px-3 space-y-2 pt-3 text-left border-t border-paper-200 mx-2">
+            <div className="flex items-center justify-between text-[11px] font-heading font-semibold text-ink-500">
               <span>Projects</span>
               <Link
                 to="/projects"
                 onClick={onCloseMobile}
-                className="text-ink hover:bg-ochre-400 border-2 border-ink rounded-lg bg-white p-0.5 shadow-clay-xs transition-colors"
+                className="text-ink-500 hover:text-signal hover:bg-white rounded p-0.5 transition-colors"
                 title="Add Project"
               >
-                <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+                <Plus className="w-3.5 h-3.5 stroke-[2]" />
               </Link>
             </div>
 
-            <div className="space-y-1">
+            <div className="space-y-0.5">
               {projects.slice(0, 5).map((p) => {
                 const pId = p._id || p.id;
                 return (
@@ -224,16 +224,16 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
                     onClick={onCloseMobile}
                     className={({ isActive }) =>
                       cn(
-                        'flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition-colors truncate border',
+                        'flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs transition-colors truncate',
                         isActive
-                          ? 'bg-white text-ink font-bold border-ink shadow-clay-xs'
-                          : 'text-ink-700 border-transparent hover:text-ink hover:bg-white/80 hover:border-ink'
+                          ? 'bg-white text-ink font-semibold shadow-xs border border-paper-200'
+                          : 'text-ink-600 hover:text-ink hover:bg-white/60'
                       )
                     }
                   >
                     <span
-                      className="w-2.5 h-2.5 rounded-sm border border-ink flex-shrink-0"
-                      style={{ backgroundColor: p.color || '#FF521B' }}
+                      className="w-2 h-2 rounded-full flex-shrink-0"
+                      style={{ backgroundColor: p.color || '#CA4D2B' }}
                     />
                     <span className="truncate">{p.name}</span>
                   </NavLink>
@@ -241,8 +241,8 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
               })}
 
               {projects.length === 0 && (
-                <p className="text-[11px] font-mono text-ink-500 px-2 py-1">
-                  No projects created
+                <p className="text-[11px] text-ink-400 px-2 py-1">
+                  No projects yet
                 </p>
               )}
             </div>
@@ -251,17 +251,17 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
       </div>
 
       {/* Bottom Footer Section */}
-      <div className="p-3 border-t-2 border-ink bg-paper-100 space-y-2.5">
+      <div className="p-3 border-t border-paper-200 space-y-2">
         <Link
           to="/status"
           onClick={onCloseMobile}
           className={cn(
-            'flex items-center gap-2 px-2.5 py-1.5 rounded-xl border border-transparent hover:border-ink hover:bg-white text-[11px] font-mono font-bold uppercase text-ink transition-colors',
+            'flex items-center gap-2 px-2.5 py-1.5 rounded-lg hover:bg-white text-xs font-medium text-ink-600 hover:text-ink transition-colors',
             isCollapsed && 'justify-center'
           )}
-          title="System Diagnostic"
+          title="System Status"
         >
-          <Activity className="w-3.5 h-3.5 text-forest-500 flex-shrink-0 stroke-[2.5]" />
+          <Activity className="w-3.5 h-3.5 text-forest-500 flex-shrink-0 stroke-[2]" />
           {!isCollapsed && <span>System Status</span>}
         </Link>
 
@@ -270,7 +270,7 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
           to="/settings/profile"
           onClick={onCloseMobile}
           className={cn(
-            'flex items-center gap-2.5 p-2 bg-white border-2 border-ink rounded-2xl shadow-clay-xs hover:bg-ochre-100 transition-colors',
+            'flex items-center gap-2.5 p-2 bg-white border border-paper-200 rounded-xl shadow-xs hover:border-paper-300 transition-colors',
             isCollapsed && 'justify-center p-1.5'
           )}
         >
@@ -282,10 +282,10 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
           />
           {!isCollapsed && (
             <div className="text-left overflow-hidden">
-              <p className="text-xs font-heading font-extrabold text-ink truncate">
+              <p className="text-xs font-heading font-semibold text-ink truncate">
                 {currentUser?.name || 'Member'}
               </p>
-              <p className="text-[10px] font-mono text-ink-500 truncate">
+              <p className="text-[11px] text-ink-500 truncate">
                 {currentUser?.email}
               </p>
             </div>
@@ -357,10 +357,10 @@ export const Sidebar = ({ isCollapsed, onToggleCollapse, isMobileOpen, onCloseMo
       {isMobileOpen && (
         <div className="md:hidden fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-ink/75"
+            className="fixed inset-0 bg-ink/40"
             onClick={onCloseMobile}
           />
-          <div className="relative w-64 max-w-xs flex-1 h-full rounded-r-3xl overflow-hidden shadow-clay-xl">
+          <div className="relative w-64 max-w-xs flex-1 h-full shadow-modal">
             {sidebarContent}
           </div>
         </div>

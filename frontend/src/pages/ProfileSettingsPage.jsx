@@ -33,7 +33,7 @@ export const ProfileSettingsPage = () => {
   const [inAppNotifications, setInAppNotifications] = useState(
     user?.preferences?.inAppNotifications ?? true
   );
-  const [theme, setTheme] = useState(user?.preferences?.theme || 'brutalist');
+  const [theme, setTheme] = useState(user?.preferences?.theme || 'editorial');
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -53,7 +53,7 @@ export const ProfileSettingsPage = () => {
         setEmailComments(user.preferences.emailComments ?? true);
         setEmailDueSoon(user.preferences.emailDueSoon ?? true);
         setInAppNotifications(user.preferences.inAppNotifications ?? true);
-        setTheme(user.preferences.theme || 'brutalist');
+        setTheme(user.preferences.theme || 'editorial');
       }
     }
   }, [user]);
@@ -111,21 +111,21 @@ export const ProfileSettingsPage = () => {
   return (
     <div className="space-y-6 text-left max-w-3xl mx-auto">
       {/* Header */}
-      <div className="pb-5 border-b-2 border-ink">
-        <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
-          Profile & Credentials
+      <div className="pb-5 border-b border-paper-200">
+        <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
+          Profile Settings
         </h1>
-        <p className="text-xs font-mono font-medium text-ink-600 mt-1">
-          IDENTITY METADATA, ALERT PREFERENCES, AND PASSWORD SECURITY
+        <p className="text-sm text-ink-500 mt-1">
+          Update your identity, notification channels, and account password.
         </p>
       </div>
 
       <form onSubmit={handleSaveProfile} className="space-y-6">
         {/* Avatar Section */}
-        <Card padding="none" elevation="md">
-          <div className="px-5 py-3.5 bg-ochre-100 border-b-2 border-ink">
-            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
-              Avatar & Visual Identity
+        <Card padding="none" elevation="sm">
+          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200">
+            <h3 className="font-heading font-semibold text-xs text-ink">
+              Avatar &amp; Visual Identity
             </h3>
           </div>
 
@@ -138,7 +138,7 @@ export const ProfileSettingsPage = () => {
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
               />
-              <p className="text-[11px] font-mono text-ink-500">
+              <p className="text-xs text-ink-400">
                 Supports direct PNG, JPG, or WebP asset URLs.
               </p>
             </div>
@@ -146,10 +146,10 @@ export const ProfileSettingsPage = () => {
         </Card>
 
         {/* General Details */}
-        <Card padding="none" elevation="md">
-          <div className="px-5 py-3.5 bg-cobalt-100 border-b-2 border-ink">
-            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
-              Personal Record
+        <Card padding="none" elevation="sm">
+          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200">
+            <h3 className="font-heading font-semibold text-xs text-ink">
+              Personal Details
             </h3>
           </div>
 
@@ -167,7 +167,7 @@ export const ProfileSettingsPage = () => {
                 type="email"
                 value={email}
                 disabled
-                helperText="Contact a workspace admin to migrate email."
+                helperText="Contact a workspace admin to change your email."
               />
             </div>
 
@@ -179,7 +179,7 @@ export const ProfileSettingsPage = () => {
             />
 
             <Textarea
-              label="Engineering Bio"
+              label="Bio"
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Outline current responsibilities or active initiatives..."
@@ -189,15 +189,15 @@ export const ProfileSettingsPage = () => {
         </Card>
 
         {/* Notification Preferences */}
-        <Card padding="none" elevation="md">
-          <div className="px-5 py-3.5 bg-forest-100 border-b-2 border-ink flex items-center gap-2">
-            <BellRing className="w-4 h-4 text-forest-700 stroke-[2.5]" />
-            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
-              Notification Rules
+        <Card padding="none" elevation="sm">
+          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center gap-2">
+            <BellRing className="w-4 h-4 text-signal stroke-[2]" />
+            <h3 className="font-heading font-semibold text-xs text-ink">
+              Notification Preferences
             </h3>
           </div>
 
-          <div className="divide-y-2 divide-ink">
+          <div className="divide-y divide-paper-200">
             <div className="p-4 bg-white">
               <Checkbox
                 checked={emailTaskAssigned}
@@ -235,7 +235,7 @@ export const ProfileSettingsPage = () => {
             </div>
           </div>
 
-          <div className="px-5 py-3.5 border-t-2 border-ink bg-paper-50 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-paper-200 bg-paper-50/50 flex justify-end">
             <Button
               type="submit"
               variant="primary"
@@ -243,7 +243,7 @@ export const ProfileSettingsPage = () => {
               leftIcon={Save}
               isLoading={isLoading}
             >
-              Save Profile & Preferences
+              Save Profile &amp; Preferences
             </Button>
           </div>
         </Card>
@@ -251,11 +251,11 @@ export const ProfileSettingsPage = () => {
 
       {/* Security Credentials Section */}
       <form onSubmit={handleUpdatePassword}>
-        <Card padding="none" elevation="md">
-          <div className="px-5 py-3.5 bg-peach-100 border-b-2 border-ink flex items-center gap-2">
-            <Lock className="w-4 h-4 text-ink stroke-[2.5]" />
-            <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
-              Password Rotation
+        <Card padding="none" elevation="sm">
+          <div className="px-5 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center gap-2">
+            <Lock className="w-4 h-4 text-ink-600 stroke-[2]" />
+            <h3 className="font-heading font-semibold text-xs text-ink">
+              Change Password
             </h3>
           </div>
 
@@ -279,7 +279,7 @@ export const ProfileSettingsPage = () => {
             />
           </div>
 
-          <div className="px-5 py-3.5 border-t-2 border-ink bg-paper-50 flex justify-end">
+          <div className="px-5 py-3.5 border-t border-paper-200 bg-paper-50/50 flex justify-end">
             <Button
               type="submit"
               variant="secondary"

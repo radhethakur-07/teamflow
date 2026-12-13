@@ -24,7 +24,7 @@ export const Select = React.forwardRef(
         {label && (
           <label
             htmlFor={selectId}
-            className="block text-[11px] font-heading font-extrabold uppercase tracking-wider text-ink"
+            className="block text-xs font-heading font-semibold text-ink-800"
           >
             {label}
           </label>
@@ -35,10 +35,10 @@ export const Select = React.forwardRef(
             ref={ref}
             id={selectId}
             className={cn(
-              'w-full appearance-none rounded-xl bg-paper-50 text-ink border-2 py-2.5 pl-3.5 pr-9 text-sm font-semibold transition-all duration-100 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed cursor-pointer',
+              'w-full appearance-none rounded-lg bg-white text-ink border py-2.5 pl-3.5 pr-9 text-sm transition-colors duration-150 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed cursor-pointer shadow-xs',
               error
-                ? 'border-crimson-500 bg-crimson-50 shadow-[2px_2px_0px_#D92D20]'
-                : 'border-ink shadow-clay-well focus:bg-white focus:shadow-clay-xs',
+                ? 'border-crimson-500 focus:ring-2 focus:ring-crimson-500/20'
+                : 'border-paper-200 hover:border-paper-300 focus:border-signal focus:ring-2 focus:ring-signal/15',
               className
             )}
             {...props}
@@ -51,15 +51,13 @@ export const Select = React.forwardRef(
               ))}
           </select>
 
-          <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-ink">
-            <ChevronDown className="w-4 h-4 stroke-[2.5]" />
+          <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-ink-500">
+            <ChevronDown className="w-4 h-4 stroke-[2]" />
           </div>
         </div>
 
         {error ? (
-          <p className="text-xs font-mono font-bold text-crimson-600">
-            ERR: {error}
-          </p>
+          <p className="text-xs font-medium text-crimson-600">{error}</p>
         ) : helperText ? (
           <p className="text-xs text-ink-500">{helperText}</p>
         ) : null}

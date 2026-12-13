@@ -16,27 +16,27 @@ export const Button = ({
   ...props
 }) => {
   const baseStyles =
-    'inline-flex items-center justify-center font-heading font-extrabold uppercase tracking-wider rounded-xl border-2 border-ink transition-all duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-paper-50 disabled:opacity-50 disabled:cursor-not-allowed select-none';
+    'inline-flex items-center justify-center font-heading font-semibold rounded-lg border transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/40 focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed select-none';
 
   const variants = {
     primary:
-      'bg-signal hover:bg-signal-600 text-ink shadow-clay-signal hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
+      'bg-signal hover:bg-signal-600 border-signal text-white shadow-xs active:scale-[0.99]',
     secondary:
-      'bg-white hover:bg-ochre-100 text-ink shadow-clay-sm hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
+      'bg-white hover:bg-paper-50 border-paper-200 hover:border-paper-300 text-ink shadow-xs active:scale-[0.99]',
     ochre:
-      'bg-ochre-400 hover:bg-ochre-500 text-ink shadow-clay-sm hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
+      'bg-ochre-100 hover:bg-ochre-200 border-ochre-200 text-ochre-700 shadow-xs active:scale-[0.99]',
     ink:
-      'bg-ink hover:bg-ink-800 text-white shadow-clay-ink hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
+      'bg-ink hover:bg-ink-800 border-ink text-white shadow-xs active:scale-[0.99]',
     ghost:
-      'bg-transparent border-transparent hover:border-ink hover:bg-paper-100 text-ink rounded-xl active:translate-y-[1px]',
+      'bg-transparent border-transparent hover:bg-paper-100 text-ink-700 hover:text-ink',
     danger:
-      'bg-crimson-500 hover:bg-crimson-600 text-white shadow-clay-sm hover:-translate-x-[1px] hover:-translate-y-[1px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-clay-pressed',
+      'bg-crimson-500 hover:bg-crimson-600 border-crimson-500 text-white shadow-xs active:scale-[0.99]',
   };
 
   const sizes = {
-    sm: 'text-[11px] px-3.5 py-2 gap-1.5',
-    md: 'text-xs px-4.5 px-5 py-2.5 gap-2',
-    lg: 'text-sm px-6 py-3.5 gap-2.5',
+    sm: 'text-xs px-3.5 py-2 gap-1.5',
+    md: 'text-sm px-4 py-2.5 gap-2',
+    lg: 'text-sm px-6 py-3 gap-2',
   };
 
   return (
@@ -48,13 +48,13 @@ export const Button = ({
       {...props}
     >
       {isLoading ? (
-        <Loader2 className="w-4 h-4 animate-spin text-current stroke-[2.5]" />
+        <Loader2 className="w-4 h-4 animate-spin text-current" />
       ) : LeftIcon ? (
-        <LeftIcon className="w-4 h-4 text-current stroke-[2.25]" />
+        <LeftIcon className="w-4 h-4 text-current stroke-[2]" />
       ) : null}
       <span>{children}</span>
       {!isLoading && RightIcon ? (
-        <RightIcon className="w-4 h-4 text-current stroke-[2.25]" />
+        <RightIcon className="w-4 h-4 text-current stroke-[2]" />
       ) : null}
     </button>
   );

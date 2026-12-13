@@ -27,76 +27,67 @@ export const StatWidget = ({
   const isNegative = trend === 'down' || (typeof trend === 'string' && trend.startsWith('-'));
 
   const iconVariants = {
-    signal: { icon: 'bg-signal text-ink', shell: 'bg-peach-100' },
-    terracotta: { icon: 'bg-signal text-ink', shell: 'bg-peach-100' },
-    forest: { icon: 'bg-forest-500 text-white', shell: 'bg-forest-100' },
-    sage: { icon: 'bg-forest-500 text-white', shell: 'bg-forest-100' },
-    ochre: { icon: 'bg-ochre-400 text-ink', shell: 'bg-ochre-100' },
-    mustard: { icon: 'bg-ochre-400 text-ink', shell: 'bg-ochre-100' },
-    cobalt: { icon: 'bg-cobalt-500 text-white', shell: 'bg-cobalt-100' },
-    lavender: { icon: 'bg-cobalt-500 text-white', shell: 'bg-cobalt-100' },
-    crimson: { icon: 'bg-crimson-500 text-white', shell: 'bg-crimson-50' },
-    ink: { icon: 'bg-ink text-white', shell: 'bg-paper-100' },
-    charcoal: { icon: 'bg-ink text-white', shell: 'bg-paper-100' },
+    signal: 'bg-signal-50 text-signal',
+    terracotta: 'bg-signal-50 text-signal',
+    forest: 'bg-forest-50 text-forest-600',
+    sage: 'bg-forest-50 text-forest-600',
+    ochre: 'bg-ochre-50 text-ochre-600',
+    mustard: 'bg-ochre-50 text-ochre-600',
+    cobalt: 'bg-cobalt-50 text-cobalt-600',
+    lavender: 'bg-cobalt-50 text-cobalt-600',
+    crimson: 'bg-crimson-50 text-crimson-600',
+    ink: 'bg-paper-100 text-ink-700',
+    charcoal: 'bg-paper-100 text-ink-700',
   };
 
-  const palette = iconVariants[activeVariant] || iconVariants.signal;
-
   return (
-    <Card
-      padding="none"
-      elevation="sm"
-      className={cn('flex flex-col justify-between overflow-hidden p-4 space-y-3', palette.shell)}
-    >
-      {/* Top Label Strip */}
+    <Card padding="md" elevation="sm" className="flex flex-col justify-between space-y-3 hover:border-paper-300 transition-colors">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-ink truncate">
+        <span className="text-xs font-medium text-ink-500 truncate">
           {title}
         </span>
         {Icon && (
           <div
             className={cn(
-              'w-9 h-9 border-2 border-ink rounded-xl shadow-clay-xs -rotate-3 flex items-center justify-center shrink-0',
-              palette.icon
+              'w-8 h-8 rounded-lg flex items-center justify-center shrink-0',
+              iconVariants[activeVariant] || iconVariants.signal
             )}
           >
-            <Icon className="w-4 h-4 stroke-[2.5]" />
+            <Icon className="w-4 h-4 stroke-[2]" />
           </div>
         )}
       </div>
 
-      {/* Center Value Window */}
-      <div className="px-3.5 py-3 flex items-baseline justify-between gap-2 bg-white border-2 border-ink rounded-2xl shadow-clay-xs">
-        <span className="text-3xl font-display text-ink tracking-tight tabular-nums leading-none">
+      <div className="flex items-baseline justify-between gap-2">
+        <span className="text-2xl sm:text-3xl font-heading font-bold text-ink tracking-tight tabular-nums leading-none">
           {displayValue}
         </span>
 
         {trend && (
           <span
             className={cn(
-              'inline-flex items-center gap-0.5 text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-lg border border-ink',
+              'inline-flex items-center gap-0.5 text-[11px] font-medium px-2 py-0.5 rounded-full',
               isPositive
-                ? 'bg-forest-100 text-forest-700'
+                ? 'bg-forest-50 text-forest-700'
                 : isNegative
                 ? 'bg-crimson-50 text-crimson-700'
-                : 'bg-paper-100 text-ink'
+                : 'bg-paper-100 text-ink-600'
             )}
           >
             {isPositive ? (
-              <ArrowUpRight className="w-3 h-3 stroke-[2.5]" />
+              <ArrowUpRight className="w-3 h-3 stroke-[2]" />
             ) : isNegative ? (
-              <ArrowDownRight className="w-3 h-3 stroke-[2.5]" />
+              <ArrowDownRight className="w-3 h-3 stroke-[2]" />
             ) : (
-              <Minus className="w-3 h-3 stroke-[2.5]" />
+              <Minus className="w-3 h-3 stroke-[2]" />
             )}
             {trend}
           </span>
         )}
       </div>
 
-      {/* Bottom Footnote */}
       {activeLabel && (
-        <div className="text-[11px] font-mono font-bold text-ink-600 truncate px-0.5">
+        <div className="text-xs text-ink-500 truncate">
           {activeLabel}
         </div>
       )}

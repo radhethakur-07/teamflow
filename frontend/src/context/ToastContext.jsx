@@ -34,29 +34,29 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={toast}>
       {children}
-      {/* Brutalist Toast Viewport */}
-      <div className="fixed bottom-5 right-5 z-[10000] flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+      {/* Toast Notification Viewport */}
+      <div className="fixed bottom-5 right-5 z-[10000] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0">
         {toasts.map((t) => {
           const typeConfigs = {
             success: {
               icon: CheckCircle2,
-              accent: 'bg-forest-500 text-white',
-              bg: 'bg-white text-ink',
+              iconWrap: 'bg-forest-50 text-forest-600',
+              border: 'border-forest-200',
             },
             error: {
               icon: XCircle,
-              accent: 'bg-crimson-500 text-white',
-              bg: 'bg-white text-ink',
+              iconWrap: 'bg-crimson-50 text-crimson-600',
+              border: 'border-crimson-200',
             },
             warning: {
               icon: AlertTriangle,
-              accent: 'bg-ochre-400 text-ink',
-              bg: 'bg-white text-ink',
+              iconWrap: 'bg-ochre-50 text-ochre-600',
+              border: 'border-ochre-200',
             },
             info: {
               icon: Info,
-              accent: 'bg-cobalt-500 text-white',
-              bg: 'bg-white text-ink',
+              iconWrap: 'bg-cobalt-50 text-cobalt-600',
+              border: 'border-cobalt-200',
             },
           };
 
@@ -66,27 +66,25 @@ export const ToastProvider = ({ children }) => {
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto flex items-stretch border-2 border-ink rounded-2xl overflow-hidden shadow-clay-md ${config.bg}`}
+              className={`pointer-events-auto flex items-center gap-3 p-3.5 bg-white border ${config.border} rounded-xl shadow-elevated text-left`}
               role="status"
             >
               <div
-                className={`w-11 flex items-center justify-center border-r-2 border-ink shrink-0 ${config.accent}`}
+                className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${config.iconWrap}`}
               >
-                <Icon className="w-5 h-5 stroke-[2.25]" />
+                <Icon className="w-4 h-4 stroke-[2.25]" />
               </div>
-              <div className="flex-1 px-3.5 py-3 flex items-center justify-between gap-2 text-left">
-                <p className="text-xs font-bold text-ink leading-snug">
-                  {t.message}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => removeToast(t.id)}
-                  className="text-ink hover:bg-ochre-100 rounded-lg border border-transparent hover:border-ink p-1 transition-colors shrink-0"
-                  aria-label="Close notification"
-                >
-                  <X className="w-4 h-4 stroke-[2.5]" />
-                </button>
-              </div>
+              <p className="flex-1 text-xs font-medium text-ink leading-snug">
+                {t.message}
+              </p>
+              <button
+                type="button"
+                onClick={() => removeToast(t.id)}
+                className="text-ink-400 hover:text-ink hover:bg-paper-100 rounded-md p-1 transition-colors shrink-0"
+                aria-label="Close notification"
+              >
+                <X className="w-3.5 h-3.5 stroke-[2]" />
+              </button>
             </div>
           );
         })}

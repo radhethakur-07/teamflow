@@ -105,12 +105,12 @@ export const MyTasksPage = () => {
   return (
     <div className="space-y-6 text-left max-w-5xl mx-auto">
       {/* Page Header */}
-      <div className="pb-5 border-b-2 border-ink">
-        <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
-          My Assigned Queue
+      <div className="pb-5 border-b border-paper-200">
+        <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
+          My Tasks
         </h1>
-        <p className="text-xs font-mono font-medium text-ink-600 mt-1">
-          DIRECT ASSIGNMENTS & UPCOMING DEADLINES ACROSS WORKSPACE PROJECTS
+        <p className="text-sm text-ink-500 mt-1">
+          Direct assignments and upcoming deadlines across your workspace projects.
         </p>
       </div>
 
@@ -120,14 +120,14 @@ export const MyTasksPage = () => {
           {/* Quick Create Task Form */}
           <form
             onSubmit={handleCreatePersonalTask}
-            className="flex items-center gap-2 p-2.5 bg-white border-2 border-ink rounded-2xl shadow-clay-sm"
+            className="flex items-center gap-2 p-2 bg-white border border-paper-200 rounded-xl shadow-xs"
           >
             <input
               type="text"
               placeholder="Quick-add task and press Enter..."
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
-              className="flex-1 bg-transparent px-3 py-1.5 text-sm font-medium text-ink placeholder:text-ink-400 focus:outline-none"
+              className="flex-1 bg-transparent px-3 py-1.5 text-sm text-ink placeholder:text-ink-400 focus:outline-none"
             />
             <Button
               type="submit"
@@ -164,10 +164,10 @@ export const MyTasksPage = () => {
           </div>
 
           {/* Task Items */}
-          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden divide-y-2 divide-ink">
+          <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden divide-y divide-paper-200">
             {isLoading && myTasksList.length === 0 ? (
-              <div className="py-12 text-center font-mono text-xs text-ink-500">
-                SYNCING ASSIGNMENTS...
+              <div className="py-12 text-center text-xs text-ink-500">
+                Loading your assignments...
               </div>
             ) : (
               filteredTasks.map((task) => {
@@ -177,39 +177,39 @@ export const MyTasksPage = () => {
                 return (
                   <div
                     key={taskId}
-                    className="p-4 flex items-center justify-between hover:bg-ochre-50/50 transition-colors gap-3"
+                    className="p-4 flex items-center justify-between hover:bg-paper-50/60 transition-colors gap-3"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
                       <button
                         type="button"
                         onClick={() => handleToggleTaskStatus(task)}
-                        className={`w-6 h-6 border-2 border-ink rounded-lg shadow-clay-xs flex items-center justify-center transition-colors shrink-0 ${
+                        className={`w-5 h-5 rounded-full border flex items-center justify-center transition-colors shrink-0 ${
                           isDone
-                            ? 'bg-forest-500 text-white'
-                            : 'bg-white hover:bg-ochre-100'
+                            ? 'bg-forest-500 border-forest-500 text-white'
+                            : 'bg-white border-paper-300 hover:border-forest-500'
                         }`}
                         aria-label="Toggle task status"
                       >
-                        {isDone && <Check className="w-3.5 h-3.5 stroke-[3]" />}
+                        {isDone && <Check className="w-3 h-3 stroke-[3]" />}
                       </button>
 
                       <div className="space-y-0.5 overflow-hidden">
                         <p
-                          className={`text-sm font-heading font-bold truncate ${
+                          className={`text-sm font-medium truncate ${
                             isDone ? 'line-through text-ink-400' : 'text-ink'
                           }`}
                         >
                           {task.title}
                         </p>
-                        <div className="flex items-center gap-3 text-[11px] font-mono text-ink-600">
+                        <div className="flex items-center gap-3 text-xs text-ink-500">
                           {task.projectId?.name && (
-                            <span className="font-bold text-ink uppercase">
+                            <span className="font-medium text-ink-600">
                               {task.projectId.name}
                             </span>
                           )}
                           {task.dueDate && (
                             <span className="flex items-center gap-1 tabular-nums">
-                              <Clock className="w-3 h-3 stroke-[2.25]" />
+                              <Clock className="w-3 h-3 stroke-[2]" />
                               {new Date(task.dueDate).toLocaleDateString()}
                             </span>
                           )}
@@ -221,6 +221,7 @@ export const MyTasksPage = () => {
                       <Badge
                         variant={task.priority === 'urgent' ? 'crimson' : 'ochre'}
                         size="sm"
+                        className="capitalize"
                       >
                         {task.priority || 'medium'}
                       </Badge>
@@ -231,7 +232,7 @@ export const MyTasksPage = () => {
             )}
 
             {!isLoading && filteredTasks.length === 0 && (
-              <div className="py-12 text-center text-ink-500 font-mono text-xs">
+              <div className="py-12 text-center text-ink-500 text-xs">
                 No tasks in this view.
               </div>
             )}
@@ -240,28 +241,28 @@ export const MyTasksPage = () => {
 
         {/* Sidebar Widget: Upcoming Deadlines */}
         <div className="space-y-4">
-          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md overflow-hidden">
-            <div className="px-4 py-3.5 bg-ochre-400 border-b-2 border-ink flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-ink stroke-[2.5]" />
-              <h3 className="font-heading font-extrabold uppercase text-xs tracking-wider text-ink">
+          <div className="bg-white border border-paper-200 rounded-2xl shadow-xs overflow-hidden">
+            <div className="px-4 py-3.5 bg-paper-50/70 border-b border-paper-200 flex items-center gap-2">
+              <Calendar className="w-4 h-4 text-ochre-600 stroke-[2]" />
+              <h3 className="font-heading font-bold text-xs text-ink">
                 Upcoming Deadlines
               </h3>
             </div>
 
-            <div className="divide-y-2 divide-ink">
+            <div className="divide-y divide-paper-200">
               {upcomingDeadlines.map((t) => (
                 <div
                   key={t._id || t.id}
-                  className="p-3.5 space-y-1.5 text-xs bg-white hover:bg-peach-50 transition-colors"
+                  className="p-3.5 space-y-1.5 text-xs bg-white hover:bg-paper-50/50 transition-colors"
                 >
-                  <p className="font-heading font-bold text-ink line-clamp-1">
+                  <p className="font-heading font-semibold text-ink line-clamp-1">
                     {t.title}
                   </p>
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-crimson-600 font-bold tabular-nums">
-                      DUE: {new Date(t.dueDate).toLocaleDateString()}
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="text-crimson-600 font-medium font-mono tabular-nums">
+                      Due {new Date(t.dueDate).toLocaleDateString()}
                     </span>
-                    <Badge variant="ink" size="sm">
+                    <Badge variant="ink" size="sm" className="capitalize">
                       {t.priority}
                     </Badge>
                   </div>
@@ -269,8 +270,8 @@ export const MyTasksPage = () => {
               ))}
 
               {upcomingDeadlines.length === 0 && (
-                <p className="text-xs font-mono text-ink-500 py-8 text-center">
-                  No impending deadlines queued.
+                <p className="text-xs text-ink-400 py-8 text-center">
+                  No upcoming deadlines queued.
                 </p>
               )}
             </div>

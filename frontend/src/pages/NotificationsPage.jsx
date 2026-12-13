@@ -43,13 +43,13 @@ export const NotificationsPage = () => {
   return (
     <div className="space-y-6 text-left max-w-4xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b-2 border-ink">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-paper-200">
         <div>
-          <h1 className="text-2xl md:text-3xl font-display uppercase text-ink tracking-tight">
-            Notification Log
+          <h1 className="text-2xl md:text-3xl font-heading font-bold text-ink">
+            Notifications
           </h1>
-          <p className="text-xs font-mono font-medium text-ink-600 mt-1">
-            REAL-TIME EVENT STREAM, MENTIONS, AND TASK ASSIGNMENTS
+          <p className="text-sm text-ink-500 mt-1">
+            Real-time mentions, task assignments, and activity updates.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export const NotificationsPage = () => {
       />
 
       {/* Notification List */}
-      <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-md divide-y-2 divide-ink overflow-hidden">
+      <div className="bg-white border border-paper-200 rounded-2xl shadow-xs divide-y divide-paper-200 overflow-hidden">
         {filteredNotifications.length > 0 ? (
           filteredNotifications.map((n) => {
             const Icon = getTypeIcon(n.type);
@@ -98,32 +98,32 @@ export const NotificationsPage = () => {
               <div
                 key={notifId}
                 onClick={() => markNotificationRead(notifId)}
-                className={`p-4 flex items-start gap-4 hover:bg-ochre-50 transition-colors cursor-pointer ${
-                  !n.read ? 'bg-peach-50' : 'bg-white'
+                className={`p-4 flex items-start gap-4 hover:bg-paper-50/70 transition-colors cursor-pointer ${
+                  !n.read ? 'bg-signal-50/40' : 'bg-white'
                 }`}
               >
                 <div
-                  className={`w-10 h-10 border-2 border-ink rounded-xl shadow-clay-xs -rotate-2 flex items-center justify-center flex-shrink-0 ${
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${
                     !n.read
-                      ? 'bg-signal text-ink'
-                      : 'bg-paper-100 text-ink'
+                      ? 'bg-signal-50 text-signal'
+                      : 'bg-paper-100 text-ink-500'
                   }`}
                 >
-                  <Icon className="w-4 h-4 stroke-[2.5]" />
+                  <Icon className="w-4 h-4 stroke-[2]" />
                 </div>
 
                 <div className="space-y-1 flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-heading font-extrabold text-ink">
+                    <p className="text-sm font-heading font-semibold text-ink">
                       {n.title}
                     </p>
-                    <span className="text-[11px] font-mono text-ink-500 flex items-center gap-1 shrink-0">
-                      <Clock className="w-3 h-3 stroke-[2.25]" />
+                    <span className="text-[11px] font-mono text-ink-400 flex items-center gap-1 shrink-0">
+                      <Clock className="w-3 h-3 stroke-[2]" />
                       {notifTime}
                     </span>
                   </div>
 
-                  <p className="text-xs font-medium text-ink-600 leading-relaxed">
+                  <p className="text-xs text-ink-600 leading-relaxed">
                     {n.message}
                   </p>
 
@@ -131,9 +131,9 @@ export const NotificationsPage = () => {
                     <div className="pt-1">
                       <Link
                         to={n.link}
-                        className="inline-flex items-center gap-1 text-[11px] font-mono font-bold uppercase text-ink hover:text-signal underline"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-signal hover:underline"
                       >
-                        <span>Inspect resource</span>
+                        <span>Open resource</span>
                         <ExternalLink className="w-3 h-3" />
                       </Link>
                     </div>
@@ -141,17 +141,17 @@ export const NotificationsPage = () => {
                 </div>
 
                 {!n.read && (
-                  <span className="w-2.5 h-2.5 rounded-full bg-signal border border-ink flex-shrink-0 mt-1.5" />
+                  <span className="w-2 h-2 rounded-full bg-signal flex-shrink-0 mt-2" />
                 )}
               </div>
             );
           })
         ) : (
-          <div className="p-10 bg-paper-50">
+          <div className="p-10 bg-paper-50/40">
             <EmptyState
               icon={Bell}
-              title="Queue clear"
-              description="No notifications matching this filter."
+              title="All caught up"
+              description="No notifications match this filter."
             />
           </div>
         )}

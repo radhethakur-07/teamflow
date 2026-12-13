@@ -37,42 +37,42 @@ export const Drawer = ({
 
   const drawerContent = (
     <div className="fixed inset-0 z-[9998] overflow-hidden">
-      {/* Opaque Scrim */}
+      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-ink/75"
+        className="fixed inset-0 bg-ink/40 transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="fixed inset-y-0 right-0 flex pl-6 sm:pl-8 max-w-full">
+      <div className="fixed inset-y-0 right-0 flex pl-8 max-w-full">
         <div
           className={cn(
-            'w-screen bg-paper-50 flex flex-col border-l-2 border-ink rounded-l-3xl overflow-hidden shadow-[-8px_0px_0px_0px_#141210]',
+            'w-screen bg-white flex flex-col border-l border-paper-200 shadow-modal',
             resolvedWidth
           )}
           role="dialog"
           aria-modal="true"
         >
           {/* Header */}
-          <div className="px-6 py-4 bg-ochre-100 border-b-2 border-ink flex items-start justify-between gap-4">
+          <div className="px-6 py-4 bg-paper-50/70 border-b border-paper-200 flex items-start justify-between gap-4">
             <div className="text-left">
               {title && (
-                <h3 className="text-lg font-display uppercase tracking-tight text-ink">
+                <h3 className="text-lg font-heading font-bold text-ink">
                   {title}
                 </h3>
               )}
               {resolvedSubtitle && (
-                <p className="text-xs font-mono text-ink-600 mt-1">{resolvedSubtitle}</p>
+                <p className="text-xs font-mono text-ink-500 mt-0.5">{resolvedSubtitle}</p>
               )}
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="bg-white border-2 border-ink rounded-xl text-ink hover:bg-signal p-1.5 shadow-clay-xs active:translate-x-[1px] active:translate-y-[1px] active:shadow-clay-pressed focus-visible:outline-none transition-all"
+              className="text-ink-400 hover:text-ink hover:bg-paper-100 rounded-lg p-1.5 transition-colors focus-visible:outline-none"
               aria-label="Close drawer"
             >
-              <X className="w-4 h-4 stroke-[2.5]" />
+              <X className="w-4 h-4 stroke-[2]" />
             </button>
           </div>
 
@@ -83,7 +83,7 @@ export const Drawer = ({
 
           {/* Footer */}
           {footer && (
-            <div className="p-4 border-t-2 border-ink bg-white">
+            <div className="p-4 border-t border-paper-200 bg-paper-50">
               {footer}
             </div>
           )}

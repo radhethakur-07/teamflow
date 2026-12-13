@@ -5,66 +5,63 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bg-canvas: #F4EFE6;
-    --bg-well: #E7DFD1;
+    --bg-canvas: #FAF8F5;
     --bg-surface: #FFFFFF;
-    --ink: #141210;
-    --signal: #FF521B;
+    --border-subtle: #E7E1D6;
+    --ink: #1C1917;
+    --accent: #CA4D2B;
   }
 
   * {
-    border-color: #141210;
+    border-color: #E7E1D6;
   }
 
   body {
-    background-color: #F4EFE6;
-    color: #141210;
-    font-family: 'Archivo', system-ui, sans-serif;
-    caret-color: #FF521B;
+    background-color: #FAF8F5;
+    color: #1C1917;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    caret-color: #CA4D2B;
     -webkit-font-smoothing: antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Archivo', sans-serif;
-    color: #141210;
-    letter-spacing: -0.025em;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: #1C1917;
+    letter-spacing: -0.02em;
   }
 
   code, pre, kbd {
-    font-family: 'Martian Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
   }
 
   :focus-visible {
-    outline: 2.5px solid #FF521B;
+    outline: 2px solid #CA4D2B;
     outline-offset: 2px;
   }
 }
 
-/* Tactile selection accent */
 ::selection {
-  background-color: #FFD23F;
-  color: #141210;
+  background-color: #FAE2D8;
+  color: #8F3017;
 }
 
-/* Chunky sculpted scrollbar */
+/* Subtle clean scrollbar */
 ::-webkit-scrollbar {
-  width: 11px;
-  height: 11px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #E7DFD1;
-  border-left: 2px solid #141210;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #141210;
-  border: 2px solid #E7DFD1;
-  border-radius: 8px;
+  background: #D6CEC0;
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF521B;
+  background: #AFA595;
 }
 
 .tabular-nums {

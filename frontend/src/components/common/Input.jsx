@@ -27,7 +27,7 @@ export const Input = React.forwardRef(
         {label && (
           <label
             htmlFor={inputId}
-            className="block text-[11px] font-heading font-extrabold uppercase tracking-wider text-ink"
+            className="block text-xs font-heading font-semibold text-ink-800"
           >
             {label}
           </label>
@@ -35,8 +35,8 @@ export const Input = React.forwardRef(
 
         <div className="relative">
           {LeftIcon && (
-            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink z-10">
-              <LeftIcon className="w-4 h-4 stroke-[2.25]" />
+            <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink-400 z-10">
+              <LeftIcon className="w-4 h-4 stroke-[1.85]" />
             </div>
           )}
 
@@ -46,12 +46,12 @@ export const Input = React.forwardRef(
             type={type}
             disabled={disabled}
             className={cn(
-              'w-full rounded-xl bg-paper-50 text-ink border-2 py-2.5 text-sm font-semibold transition-all duration-100 placeholder:text-ink-400 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed',
+              'w-full rounded-lg bg-white text-ink border py-2.5 text-sm transition-colors duration-150 placeholder:text-ink-400 focus:outline-none disabled:bg-paper-100 disabled:text-ink-500 disabled:cursor-not-allowed shadow-xs',
               LeftIcon ? 'pl-10' : 'pl-3.5',
               RightIcon || rightElement ? 'pr-10' : 'pr-3.5',
               error
-                ? 'border-crimson-500 bg-crimson-50 shadow-[2px_2px_0px_#D92D20]'
-                : 'border-ink shadow-clay-well focus:bg-white focus:shadow-clay-xs',
+                ? 'border-crimson-500 focus:ring-2 focus:ring-crimson-500/20'
+                : 'border-paper-200 hover:border-paper-300 focus:border-signal focus:ring-2 focus:ring-signal/15',
               className
             )}
             {...props}
@@ -64,22 +64,20 @@ export const Input = React.forwardRef(
           ) : RightIcon ? (
             <div
               className={cn(
-                'absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink z-10',
+                'absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink-400 z-10',
                 onRightIconClick
-                  ? 'cursor-pointer hover:text-signal transition-colors'
+                  ? 'cursor-pointer hover:text-ink transition-colors'
                   : 'pointer-events-none'
               )}
               onClick={onRightIconClick}
             >
-              <RightIcon className="w-4 h-4 stroke-[2.25]" />
+              <RightIcon className="w-4 h-4 stroke-[1.85]" />
             </div>
           ) : null}
         </div>
 
         {error ? (
-          <p className="text-xs font-mono font-bold text-crimson-600">
-            ERR: {error}
-          </p>
+          <p className="text-xs font-medium text-crimson-600">{error}</p>
         ) : helperText ? (
           <p className="text-xs text-ink-500">{helperText}</p>
         ) : null}

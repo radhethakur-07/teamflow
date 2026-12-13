@@ -11,10 +11,10 @@ export const TaskCard = ({
   columns = [],
 }) => {
   const priorityConfigs = {
-    urgent: { label: 'URGENT', variant: 'crimson' },
-    high: { label: 'HIGH', variant: 'signal' },
-    medium: { label: 'MEDIUM', variant: 'ochre' },
-    low: { label: 'LOW', variant: 'ink' },
+    urgent: { label: 'Urgent', variant: 'crimson' },
+    high: { label: 'High', variant: 'signal' },
+    medium: { label: 'Medium', variant: 'ochre' },
+    low: { label: 'Low', variant: 'ink' },
   };
 
   const taskId = task._id || task.id;
@@ -35,9 +35,9 @@ export const TaskCard = ({
         }
       }}
       onClick={onClick}
-      className="group relative bg-white border-2 border-ink rounded-2xl p-3.5 shadow-clay-xs hover:shadow-clay-sm hover:-translate-x-[1px] hover:-translate-y-[1px] transition-all duration-100 cursor-pointer text-left space-y-3"
+      className="group relative bg-white border border-paper-200 rounded-xl p-3.5 shadow-xs hover:shadow-soft hover:border-paper-300 transition-all duration-150 cursor-pointer text-left space-y-2.5"
     >
-      {/* Card Header: Priority Stamp & Move Menu */}
+      {/* Card Header: Priority & Move Menu */}
       <div className="flex items-center justify-between gap-2">
         <Badge variant={priority.variant} size="sm">
           {priority.label}
@@ -50,14 +50,14 @@ export const TaskCard = ({
               trigger={
                 <button
                   type="button"
-                  className="p-1 rounded-xl border border-transparent hover:border-ink hover:bg-ochre-100 text-ink transition-colors focus-visible:outline-none"
+                  className="p-1 rounded-md text-ink-400 hover:text-ink hover:bg-paper-100 transition-colors focus-visible:outline-none"
                   aria-label="Task actions"
                 >
-                  <MoreHorizontal className="w-4 h-4 stroke-[2.25]" />
+                  <MoreHorizontal className="w-4 h-4 stroke-[2]" />
                 </button>
               }
             >
-              <div className="px-2.5 py-1 text-[10px] font-mono uppercase font-bold text-ink-500 border-b border-ink/20 mb-1">
+              <div className="px-2.5 py-1 text-[11px] font-heading font-semibold text-ink-500 border-b border-paper-200 mb-1">
                 Move Stage
               </div>
               {columns.map((col) => (
@@ -74,17 +74,17 @@ export const TaskCard = ({
       </div>
 
       {/* Task Title */}
-      <h4 className="text-sm font-heading font-bold text-ink group-hover:text-signal transition-colors line-clamp-2 leading-snug">
+      <h4 className="text-sm font-heading font-semibold text-ink group-hover:text-signal transition-colors line-clamp-2 leading-snug">
         {task.title}
       </h4>
 
-      {/* Rounded Clay Tag Chips */}
+      {/* Tag Labels */}
       {task.tags && task.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {task.tags.map((tag, i) => (
             <span
               key={i}
-              className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg bg-ochre-50 text-ink border border-ink"
+              className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-paper-100 text-ink-600"
             >
               #{tag}
             </span>
@@ -93,18 +93,18 @@ export const TaskCard = ({
       )}
 
       {/* Footer: Due date, checklist, comments & Assignees */}
-      <div className="pt-2.5 border-t-2 border-ink flex items-center justify-between gap-2 text-xs font-mono text-ink">
+      <div className="pt-2.5 border-t border-paper-200 flex items-center justify-between gap-2 text-xs text-ink-500">
         <div className="flex items-center gap-3 tabular-nums">
           {task.dueDate && (
-            <span className="flex items-center gap-1 text-[11px] font-bold text-ink">
-              <Calendar className="w-3.5 h-3.5 stroke-[2.25]" />
+            <span className="flex items-center gap-1 text-[11px] font-medium">
+              <Calendar className="w-3.5 h-3.5 stroke-[1.85]" />
               <span>{String(task.dueDate).slice(5, 10)}</span>
             </span>
           )}
 
           {totalChecklist > 0 && (
-            <span className="flex items-center gap-1 text-[11px] font-bold text-forest-700">
-              <CheckSquare className="w-3.5 h-3.5 stroke-[2.25]" />
+            <span className="flex items-center gap-1 text-[11px] font-medium text-forest-600">
+              <CheckSquare className="w-3.5 h-3.5 stroke-[1.85]" />
               <span>
                 {completedChecklist}/{totalChecklist}
               </span>
@@ -112,15 +112,23 @@ export const TaskCard = ({
           )}
 
           {task.commentsCount > 0 && (
-            <span className="flex items-center gap-1 text-[11px] font-bold text-ink">
-              <MessageSquare className="w-3.5 h-3.5 stroke-[2.25]" />
+            <span className="flex items-center gap-1 text-[11px] font-medium">
+              <MessageSquare className="w-3.5 h-3.5 stroke-[1.85]" />
               <span>{task.commentsCount}</span>
             </span>
           )}
         </div>
 
         {assignees.length > 0 && (
-          <AvatarGroup users={assignees} max={2} size="xs" />
+          <AvatarGroup
+            users={assignees.map((a) => ({
+              id: a._id || a.id,
+              name: a.name || a.email || 'User',
+              avatar: a.avatarUrl || a.avatar,
+            }))}
+            max={2}
+            size="xs"
+          />
         )}
       </div>
     </div>

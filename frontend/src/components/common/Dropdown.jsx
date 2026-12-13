@@ -36,7 +36,7 @@ export const Dropdown = ({
       {isOpen && (
         <div
           className={cn(
-            'absolute z-50 mt-2 min-w-[210px] bg-white p-1.5 border-2 border-ink rounded-2xl shadow-clay-md focus:outline-none',
+            'absolute z-50 mt-2 min-w-[200px] bg-white p-1.5 border border-paper-200 rounded-xl shadow-elevated focus:outline-none',
             alignments[align] || alignments.right,
             className
           )}
@@ -61,14 +61,14 @@ export const DropdownItem = ({
       type="button"
       onClick={onClick}
       className={cn(
-        'w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-heading font-bold transition-colors text-left focus-visible:outline-none',
+        'w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors text-left focus-visible:outline-none',
         danger
           ? 'text-crimson-600 hover:bg-crimson-50'
-          : 'text-ink hover:bg-ochre-100',
+          : 'text-ink-700 hover:text-ink hover:bg-paper-100',
         className
       )}
     >
-      {Icon && <Icon className="w-4 h-4 flex-shrink-0 stroke-[2.25]" />}
+      {Icon && <Icon className="w-4 h-4 flex-shrink-0 stroke-[1.85]" />}
       <span>{children}</span>
     </button>
   );

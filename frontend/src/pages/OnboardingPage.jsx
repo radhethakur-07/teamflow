@@ -38,20 +38,24 @@ export const OnboardingPage = () => {
   return (
     <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-xl space-y-6">
-        {/* Tactile Clay Step Pill Strip */}
-        <div className="grid grid-cols-3 gap-2.5 p-1.5 bg-paper-100 border-2 border-ink rounded-2xl shadow-clay-well">
+        {/* Clean Step Progress Bar */}
+        <div className="grid grid-cols-3 gap-2 p-1.5 bg-paper-100 border border-paper-200 rounded-xl">
           {[1, 2, 3].map((s) => (
             <div
               key={s}
-              className={`py-2.5 px-3 rounded-xl border-2 border-ink flex items-center justify-center gap-2 font-mono text-xs font-bold uppercase transition-all ${
+              className={`py-2 px-3 rounded-lg flex items-center justify-center gap-2 text-xs font-medium transition-all ${
                 s === step
-                  ? 'bg-ochre-400 text-ink shadow-clay-xs -translate-y-[1px]'
+                  ? 'bg-white text-ink font-semibold shadow-xs'
                   : s < step
-                  ? 'bg-forest-500 text-white shadow-clay-xs'
-                  : 'bg-white text-ink-500'
+                  ? 'bg-forest-50 text-forest-700'
+                  : 'text-ink-500'
               }`}
             >
-              {s < step ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : <span>0{s}</span>}
+              {s < step ? (
+                <Check className="w-3.5 h-3.5 stroke-[2.5] text-forest-600" />
+              ) : (
+                <span className="font-mono text-[11px]">{s}</span>
+              )}
               <span className="hidden sm:inline">
                 {s === 1 ? 'Workspace' : s === 2 ? 'Profile' : 'Invites'}
               </span>
@@ -59,15 +63,15 @@ export const OnboardingPage = () => {
           ))}
         </div>
 
-        <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-xl overflow-hidden">
-          <div className="px-6 py-5 bg-ochre-100 border-b-2 border-ink text-left">
-            <h1 className="text-2xl font-display uppercase text-ink tracking-tight">
+        <div className="bg-white border border-paper-200 rounded-2xl shadow-soft overflow-hidden">
+          <div className="px-6 py-5 bg-paper-50/70 border-b border-paper-200 text-left">
+            <h1 className="text-xl font-heading font-bold text-ink">
               {step === 1 && 'Name your workspace'}
               {step === 2 && 'Configure team structure'}
               {step === 3 && 'Invite collaborators'}
             </h1>
-            <p className="text-xs font-mono font-medium text-ink-600 mt-1">
-              STEP {step} OF 3 — Editable anytime under Workspace Settings.
+            <p className="text-xs text-ink-500 mt-1">
+              Step {step} of 3 &mdash; Editable anytime in Workspace Settings.
             </p>
           </div>
 
@@ -84,18 +88,18 @@ export const OnboardingPage = () => {
                 />
 
                 <div className="space-y-1.5">
-                  <label className="block text-[11px] font-heading font-bold uppercase tracking-wider text-ink">
+                  <label className="block text-xs font-heading font-semibold text-ink-800">
                     Workspace Route Slug
                   </label>
-                  <div className="flex border-2 border-ink rounded-2xl overflow-hidden bg-paper-50 shadow-clay-well text-xs font-mono">
-                    <span className="px-3.5 py-2.5 text-ink-600 bg-paper-100 border-r-2 border-ink font-bold">
+                  <div className="flex border border-paper-200 rounded-lg overflow-hidden bg-paper-50 text-xs font-mono">
+                    <span className="px-3.5 py-2.5 text-ink-500 bg-paper-100 border-r border-paper-200 font-medium">
                       teamflow.app/
                     </span>
                     <input
                       type="text"
                       readOnly
                       value={workspaceName.toLowerCase().replace(/[^a-z0-9]/g, '-')}
-                      className="flex-1 px-3 py-2.5 bg-transparent text-ink font-bold focus:outline-none"
+                      className="flex-1 px-3 py-2.5 bg-transparent text-ink font-medium focus:outline-none"
                     />
                   </div>
                 </div>
@@ -103,7 +107,7 @@ export const OnboardingPage = () => {
                 <Button
                   variant="primary"
                   size="md"
-                  className="w-full mt-4"
+                  className="w-full mt-2"
                   rightIcon={ArrowRight}
                   onClick={() => setStep(2)}
                   disabled={!workspaceName.trim()}
@@ -159,8 +163,8 @@ export const OnboardingPage = () => {
             {/* STEP 3 */}
             {step === 3 && (
               <div className="space-y-4">
-                <div className="space-y-2">
-                  <label className="block text-[11px] font-heading font-bold uppercase tracking-wider text-ink">
+                <div className="space-y-1.5">
+                  <label className="block text-xs font-heading font-semibold text-ink-800">
                     Invite Teammates by Email
                   </label>
                   <div className="flex gap-2">
@@ -179,36 +183,31 @@ export const OnboardingPage = () => {
                 </div>
 
                 {/* Pending Invites List */}
-                <div className="space-y-2">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-ink-600 block">
+                <div className="space-y-1.5">
+                  <span className="text-xs font-medium text-ink-500 block">
                     Pending Queue ({inviteEmails.length})
                   </span>
-                  <div className="divide-y-2 divide-ink border-2 border-ink rounded-2xl overflow-hidden bg-paper-50 shadow-clay-well">
+                  <div className="divide-y divide-paper-200 border border-paper-200 rounded-xl overflow-hidden bg-paper-50/50">
                     {inviteEmails.map((email) => (
                       <div
                         key={email}
                         className="p-3 flex items-center justify-between text-xs text-ink"
                       >
-                        <span className="font-mono font-bold">{email}</span>
+                        <span className="font-mono">{email}</span>
                         <button
                           type="button"
                           onClick={() => handleRemoveInvite(email)}
-                          className="text-ink hover:text-crimson-600 rounded-lg border border-transparent hover:border-ink p-1 transition-colors"
+                          className="text-ink-400 hover:text-crimson-600 rounded-md p-1 transition-colors"
                           aria-label={`Remove ${email}`}
                         >
-                          <Trash2 className="w-4 h-4 stroke-[2.25]" />
+                          <Trash2 className="w-3.5 h-3.5 stroke-[2]" />
                         </button>
                       </div>
                     ))}
-                    {inviteEmails.length === 0 && (
-                      <div className="p-4 text-center text-xs font-mono text-ink-500">
-                        No pending invites added.
-                      </div>
-                    )}
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 pt-4 border-t-2 border-ink">
+                <div className="flex items-center gap-3 pt-2">
                   <Button variant="secondary" onClick={() => setStep(2)} className="flex-1">
                     Back
                   </Button>
@@ -218,7 +217,7 @@ export const OnboardingPage = () => {
                     className="flex-1"
                     rightIcon={ArrowRight}
                   >
-                    Launch Workspace
+                    Enter TeamFlow
                   </Button>
                 </div>
               </div>

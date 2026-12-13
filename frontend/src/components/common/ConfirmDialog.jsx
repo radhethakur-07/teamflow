@@ -16,31 +16,31 @@ export const ConfirmDialog = ({
 }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} maxWidth="sm" showClose={!isLoading}>
-      <div className="flex flex-col items-start text-left space-y-5">
+      <div className="flex flex-col items-start text-left space-y-4">
         <div className="flex items-center gap-3.5">
           <div
-            className={`w-12 h-12 border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 flex items-center justify-center shrink-0 ${
+            className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
               variant === 'danger'
-                ? 'bg-crimson-500 text-white'
-                : 'bg-ochre-400 text-ink'
+                ? 'bg-crimson-50 text-crimson-600'
+                : 'bg-ochre-50 text-ochre-600'
             }`}
           >
             {variant === 'danger' ? (
-              <Trash2 className="w-6 h-6 stroke-[2.25]" />
+              <Trash2 className="w-5 h-5 stroke-[2]" />
             ) : (
-              <AlertTriangle className="w-6 h-6 stroke-[2.25]" />
+              <AlertTriangle className="w-5 h-5 stroke-[2]" />
             )}
           </div>
-          <h4 className="font-display text-lg uppercase tracking-tight text-ink leading-tight">
+          <h4 className="font-heading font-bold text-base text-ink leading-snug">
             {title}
           </h4>
         </div>
 
-        <p className="text-xs font-medium text-ink-600 leading-relaxed border-t-2 border-ink pt-3 w-full">
+        <p className="text-sm text-ink-600 leading-relaxed w-full">
           {message}
         </p>
 
-        <div className="flex items-center gap-3 w-full pt-1">
+        <div className="flex items-center gap-3 w-full pt-2">
           <Button
             variant="secondary"
             className="flex-1"

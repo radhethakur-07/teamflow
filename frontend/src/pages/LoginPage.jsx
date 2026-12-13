@@ -10,6 +10,7 @@ import {
   AlertCircle,
   RefreshCw,
   ArrowLeft,
+  CheckCircle2,
 } from 'lucide-react';
 import { useToast } from '../context/ToastContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -119,102 +120,86 @@ export const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-8 px-4 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Left Maximalist Clay Showcase Poster */}
-        <div className="hidden lg:flex lg:col-span-5 bg-ochre-400 border-2 border-ink rounded-3xl shadow-clay-xl p-7 flex-col justify-between text-left relative overflow-hidden">
-          <div className="space-y-5 relative z-10">
-            <Link to="/" className="inline-flex items-center gap-3 group">
-              <div className="w-11 h-11 bg-signal border-2 border-ink rounded-2xl shadow-clay-sm -rotate-3 group-hover:rotate-0 transition-transform text-ink flex items-center justify-center font-display text-lg">
+    <div className="min-h-screen bg-paper-50 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
+      <div className="sm:mx-auto w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        {/* Left Warm Editorial Overview */}
+        <div className="hidden lg:flex lg:col-span-5 bg-paper-100/80 border border-paper-200 rounded-2xl p-8 flex-col justify-between text-left min-h-[470px]">
+          <div className="space-y-6">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <div className="w-9 h-9 bg-signal rounded-lg text-white flex items-center justify-center font-heading font-bold text-base shadow-xs">
                 TF
               </div>
-              <span className="font-display text-2xl uppercase text-ink tracking-tight">
+              <span className="font-heading font-bold text-xl text-ink tracking-tight">
                 TeamFlow
               </span>
             </Link>
 
-            <div className="space-y-2.5 pt-2">
-              <span className="inline-block font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg border-2 border-ink bg-white shadow-clay-xs">
-                LIVE COLLABORATION BUS
-              </span>
-              <h2 className="text-3xl font-display uppercase text-ink leading-[1.03] tracking-tight">
-                Built for high-velocity teams.
+            <div className="space-y-2.5">
+              <h2 className="text-2xl font-heading font-bold text-ink leading-snug">
+                Built for calm, high-velocity collaboration.
               </h2>
-              <p className="text-xs font-semibold text-ink-800 leading-relaxed">
-                Pick up right where your squad left off across real-time Kanban boards, sprint analytics, and project channels.
+              <p className="text-sm text-ink-600 leading-relaxed">
+                Sign in to access your active Kanban pipelines, workspace channels, and delivery analytics.
               </p>
             </div>
           </div>
 
-          {/* Stacked Clay Preview Cards */}
-          <div className="space-y-3 relative z-10 pt-6">
-            <div className="bg-white border-2 border-ink rounded-2xl p-3.5 shadow-clay-sm -rotate-1 space-y-1.5">
-              <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase">
-                <span className="bg-forest-100 border border-ink rounded-md px-1.5 py-0.5 text-forest-700">
-                  SOCKET READY
-                </span>
-                <span className="text-ink-500">99.98%</span>
+          <div className="space-y-3 pt-6">
+            <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-forest-500 mt-0.5 shrink-0 stroke-[2.25]" />
+              <div>
+                <p className="text-xs font-heading font-semibold text-ink">
+                  Real-time room synchronization
+                </p>
+                <p className="text-xs text-ink-500 mt-0.5">
+                  Task updates &amp; comments sync live across team sessions.
+                </p>
               </div>
-              <p className="text-xs font-heading font-extrabold text-ink">
-                Instant Kanban column mutations across connected tabs
-              </p>
             </div>
 
-            <div className="bg-peach-100 border-2 border-ink rounded-2xl p-3.5 shadow-clay-sm rotate-1 space-y-1">
-              <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase">
-                <span className="bg-signal border border-ink rounded-md px-1.5 py-0.5 text-ink">
-                  RBAC GUARD
-                </span>
-                <span className="text-ink">4 TIERS</span>
+            <div className="bg-white border border-paper-200 rounded-xl p-4 shadow-xs flex items-start gap-3">
+              <CheckCircle2 className="w-4 h-4 text-signal mt-0.5 shrink-0 stroke-[2.25]" />
+              <div>
+                <p className="text-xs font-heading font-semibold text-ink">
+                  Workspace role isolation
+                </p>
+                <p className="text-xs text-ink-500 mt-0.5">
+                  4-tier access control backed by verified email OTP checks.
+                </p>
               </div>
-              <p className="text-xs font-bold text-ink">
-                Isolated tenant scopes & Brevo OTP verification
-              </p>
             </div>
           </div>
         </div>
 
-        {/* Right Form Card */}
+        {/* Right Sign-In Form Card */}
         <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
           <div className="flex lg:hidden items-center justify-between">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <div className="w-10 h-10 bg-signal border-2 border-ink rounded-xl shadow-clay-xs -rotate-3 text-ink flex items-center justify-center font-display text-lg">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <div className="w-8 h-8 bg-signal rounded-lg text-white flex items-center justify-center font-heading font-bold text-sm">
                 TF
               </div>
-              <span className="font-display text-2xl uppercase text-ink tracking-tight">
+              <span className="font-heading font-bold text-xl text-ink tracking-tight">
                 TeamFlow
               </span>
             </Link>
-            <span className="font-mono text-[11px] font-bold uppercase px-2.5 py-1 rounded-xl border-2 border-ink bg-ochre-100 shadow-clay-xs">
-              AUTH // GATE
-            </span>
           </div>
 
-          <div className="bg-white border-2 border-ink rounded-3xl shadow-clay-xl overflow-hidden">
-            {/* Card Header Bar */}
-            <div className="px-6 py-5 bg-ochre-100 border-b-2 border-ink text-left flex items-center justify-between gap-3">
-              <div>
-                <h1 className="text-xl font-display uppercase text-ink tracking-tight">
-                  {step === 'credentials'
-                    ? 'Sign in to workspace'
-                    : 'Two-Factor Verification'}
-                </h1>
-                <p className="text-xs font-medium text-ink-600 mt-1">
-                  {step === 'credentials'
-                    ? 'Enter your credentials to open projects, boards, and chat.'
-                    : `Enter the 6-digit code dispatched to ${email}.`}
-                </p>
-              </div>
-              <span className="hidden sm:inline-block font-mono text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg border-2 border-ink bg-white shadow-clay-xs shrink-0">
-                AUTH // GATE
-              </span>
+          <div className="bg-white border border-paper-200 rounded-2xl shadow-soft overflow-hidden">
+            <div className="px-6 py-5 border-b border-paper-200 bg-paper-50/60 text-left">
+              <h1 className="text-xl font-heading font-bold text-ink">
+                {step === 'credentials' ? 'Welcome back' : 'Two-factor verification'}
+              </h1>
+              <p className="text-xs text-ink-500 mt-1">
+                {step === 'credentials'
+                  ? 'Enter your credentials to open your projects, boards, and chat.'
+                  : `Enter the 6-digit code dispatched to ${email}.`}
+              </p>
             </div>
 
             <div className="p-6 sm:p-8 space-y-5 text-left">
-              {/* Error Banner */}
               {formError && (
-                <div className="p-3.5 bg-crimson-50 border-2 border-ink rounded-2xl shadow-clay-xs flex items-start gap-2.5 text-xs font-semibold text-crimson-700">
-                  <AlertCircle className="w-4 h-4 text-crimson-600 shrink-0 mt-0.5 stroke-[2.5]" />
+                <div className="p-3.5 bg-crimson-50 border border-crimson-200 rounded-xl flex items-start gap-2.5 text-xs font-medium text-crimson-700">
+                  <AlertCircle className="w-4 h-4 text-crimson-600 shrink-0 mt-0.5 stroke-[2]" />
                   <div className="leading-relaxed">{formError}</div>
                 </div>
               )}
@@ -252,13 +237,13 @@ export const LoginPage = () => {
                         type="button"
                         tabIndex={-1}
                         onClick={() => setShowPassword(!showPassword)}
-                        className="text-ink hover:text-signal transition-colors focus:outline-none p-1"
+                        className="text-ink-400 hover:text-ink transition-colors focus:outline-none p-1"
                         aria-label={showPassword ? 'Hide password' : 'Show password'}
                       >
                         {showPassword ? (
-                          <EyeOff className="w-4 h-4 stroke-[2.25]" />
+                          <EyeOff className="w-4 h-4 stroke-[2]" />
                         ) : (
-                          <Eye className="w-4 h-4 stroke-[2.25]" />
+                          <Eye className="w-4 h-4 stroke-[2]" />
                         )}
                       </button>
                     }
@@ -274,7 +259,7 @@ export const LoginPage = () => {
                     />
                     <Link
                       to="/forgot-password"
-                      className="font-mono font-bold uppercase text-[11px] text-ink hover:text-signal underline"
+                      className="font-medium text-signal hover:text-signal-600 transition-colors"
                     >
                       Forgot password?
                     </Link>
@@ -293,12 +278,12 @@ export const LoginPage = () => {
                 </form>
               ) : (
                 <form onSubmit={handleOtpSubmit} className="space-y-4">
-                  <div className="flex items-center gap-3 p-3.5 bg-ochre-50 border-2 border-ink rounded-2xl shadow-clay-xs">
-                    <div className="w-10 h-10 bg-ochre-400 border-2 border-ink rounded-xl shadow-clay-xs flex items-center justify-center shrink-0">
-                      <KeyRound className="w-5 h-5 text-ink stroke-[2.25]" />
+                  <div className="flex items-center gap-3 p-3.5 bg-ochre-50 border border-ochre-200 rounded-xl">
+                    <div className="w-9 h-9 bg-ochre-100 text-ochre-700 rounded-lg flex items-center justify-center shrink-0">
+                      <KeyRound className="w-4 h-4 stroke-[2]" />
                     </div>
-                    <p className="text-xs font-medium text-ink leading-snug">
-                      Confirmation code sent to <strong className="font-mono">{email}</strong>.
+                    <p className="text-xs text-ink-700 leading-snug">
+                      Confirmation code sent to <strong className="font-mono text-ink">{email}</strong>.
                     </p>
                   </div>
 
@@ -313,7 +298,7 @@ export const LoginPage = () => {
                       setOtp(cleaned);
                       if (formError) setFormError('');
                     }}
-                    className="font-mono text-center tracking-[0.35em] text-lg font-bold"
+                    className="font-mono text-center tracking-[0.35em] text-lg font-semibold"
                     required
                     autoFocus
                   />
@@ -326,19 +311,19 @@ export const LoginPage = () => {
                     disabled={otp.length !== 6}
                     className="w-full"
                   >
-                    Verify & Continue
+                    Verify &amp; Continue
                   </Button>
 
-                  <div className="flex items-center justify-between text-xs pt-2 font-mono font-bold">
+                  <div className="flex items-center justify-between text-xs pt-2 font-medium">
                     <button
                       type="button"
                       onClick={() => {
                         setStep('credentials');
                         setFormError('');
                       }}
-                      className="inline-flex items-center gap-1 uppercase text-ink hover:text-signal"
+                      className="inline-flex items-center gap-1 text-ink-600 hover:text-ink"
                     >
-                      <ArrowLeft className="w-3.5 h-3.5 stroke-[2.5]" />
+                      <ArrowLeft className="w-3.5 h-3.5" />
                       <span>Back</span>
                     </button>
 
@@ -346,9 +331,9 @@ export const LoginPage = () => {
                       type="button"
                       onClick={handleResendOtp}
                       disabled={resendCooldown > 0 || isLoading}
-                      className="inline-flex items-center gap-1 uppercase text-ink hover:text-signal disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="inline-flex items-center gap-1 text-signal hover:text-signal-600 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <RefreshCw className="w-3 h-3 stroke-[2.5]" />
+                      <RefreshCw className="w-3 h-3" />
                       <span>
                         {resendCooldown > 0
                           ? `Resend in ${resendCooldown}s`
@@ -359,11 +344,11 @@ export const LoginPage = () => {
                 </form>
               )}
 
-              <div className="text-center text-xs font-medium text-ink-600 pt-4 border-t-2 border-ink">
+              <div className="text-center text-xs text-ink-500 pt-4 border-t border-paper-200">
                 No workspace yet?{' '}
                 <Link
                   to="/register"
-                  className="font-heading font-extrabold uppercase text-ink hover:text-signal underline"
+                  className="font-semibold text-signal hover:text-signal-600 transition-colors"
                 >
                   Create an account
                 </Link>

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-13T09:01:51.424Z",
+        "reason": "user confirmed: explicit TeamFlow design specification requires Plus Jakarta Sans and DM Sans"
+      }
+    ]
+  }
+}

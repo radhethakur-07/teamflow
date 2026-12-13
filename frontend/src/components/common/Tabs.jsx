@@ -5,7 +5,7 @@ export const Tabs = ({
   tabs = [],
   activeTab,
   onChange,
-  variant = 'clay',
+  variant = 'pill',
   className = '',
 }) => {
   const isUnderline = variant === 'underline';
@@ -14,8 +14,8 @@ export const Tabs = ({
     <div
       className={cn(
         isUnderline
-          ? 'flex items-center gap-6 border-b-2 border-ink overflow-x-auto'
-          : 'inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl border-2 border-ink bg-paper-100 shadow-clay-well',
+          ? 'flex items-center gap-6 border-b border-paper-200 overflow-x-auto'
+          : 'inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-paper-100 border border-paper-200',
         className
       )}
       role="tablist"
@@ -33,21 +33,21 @@ export const Tabs = ({
               aria-selected={isActive}
               onClick={() => onChange(tab.id)}
               className={cn(
-                'flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-heading font-extrabold uppercase tracking-wider border-2 transition-all duration-100 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal',
+                'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-heading font-semibold transition-all duration-150 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal/30',
                 isActive
-                  ? 'bg-ochre-400 text-ink border-ink shadow-clay-xs'
-                  : 'bg-transparent text-ink-600 border-transparent hover:bg-white hover:text-ink hover:border-ink'
+                  ? 'bg-white text-ink shadow-xs'
+                  : 'text-ink-600 hover:text-ink hover:bg-white/60'
               )}
             >
-              {Icon && <Icon className="w-3.5 h-3.5 stroke-[2.25]" />}
+              {Icon && <Icon className="w-3.5 h-3.5 stroke-[2]" />}
               <span>{tab.label}</span>
               {tab.badge !== undefined && (
                 <span
                   className={cn(
-                    'text-[10px] px-1.5 py-0.5 rounded-md font-mono font-bold tabular-nums border border-ink',
+                    'text-[11px] px-1.5 py-0.5 rounded-full font-mono font-semibold tabular-nums',
                     isActive
-                      ? 'bg-ink text-white'
-                      : 'bg-white text-ink'
+                      ? 'bg-signal-50 text-signal-700'
+                      : 'bg-paper-200 text-ink-700'
                   )}
                 >
                   {tab.badge}
@@ -65,16 +65,16 @@ export const Tabs = ({
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
             className={cn(
-              'flex items-center gap-2 py-3 text-xs font-heading font-extrabold uppercase tracking-wider border-b-4 transition-colors duration-100 -mb-[2px] select-none focus-visible:outline-none',
+              'flex items-center gap-2 py-2.5 text-xs font-heading font-semibold border-b-2 transition-colors duration-150 -mb-px select-none focus-visible:outline-none',
               isActive
-                ? 'border-signal text-ink'
+                ? 'border-signal text-signal'
                 : 'border-transparent text-ink-500 hover:text-ink'
             )}
           >
-            {Icon && <Icon className="w-4 h-4 stroke-[2.25]" />}
+            {Icon && <Icon className="w-4 h-4 stroke-[2]" />}
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-paper-100 border border-ink text-ink font-mono font-bold tabular-nums">
+              <span className="text-[11px] px-1.5 py-0.5 rounded-full bg-paper-100 text-ink-700 font-mono font-semibold tabular-nums">
                 {tab.badge}
               </span>
             )}

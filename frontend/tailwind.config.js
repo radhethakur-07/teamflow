@@ -8,88 +8,82 @@ export default {
     extend: {
       colors: {
         paper: {
-          50: '#F4EFE6',   // Warm putty canvas
-          100: '#E7DFD1',  // Sunken ceramic tray
-          200: '#D6CCB9',  // Sculpted well border / divider
-          300: '#C2B6A1',  // Muted clay fill
-          400: '#9E927E',
+          50: '#FAF8F5',   // Warm ivory canvas
+          100: '#F3EFE8',  // Soft sand tint (sidebar & wells)
+          200: '#E7E1D6',  // Hairline borders & subtle dividers
+          300: '#D6CEC0',  // Muted border hover
+          400: '#AFA595',
         },
         ink: {
-          DEFAULT: '#141210', // Espresso-jet architectural ink
-          900: '#141210',
-          800: '#26231F',
-          700: '#39352E',
-          600: '#4E4940',     // High-contrast secondary copy
-          500: '#625C51',     // Accessible muted label (>= 5:1 on #F4EFE6)
-          400: '#716A5D',     // Placeholders (>= 4.5:1 on white)
+          DEFAULT: '#1C1917', // Warm espresso charcoal
+          900: '#1C1917',
+          800: '#292524',
+          700: '#44403C',
+          600: '#57534E',     // Secondary readable body
+          500: '#78716C',     // Muted metadata
+          400: '#A8A29E',     // Placeholders & subtle icons
         },
         signal: {
-          DEFAULT: '#FF521B', // Signal Vermilion Clay
-          50: '#FFF0EA',
-          100: '#FFDCCE',
-          200: '#FFB89E',
-          400: '#FF7244',
-          500: '#FF521B',
-          600: '#E23E0A',
-          700: '#B52E05',
+          DEFAULT: '#CA4D2B', // Warm editorial terracotta (AA contrast with white)
+          50: '#FDF3EF',
+          100: '#FAE2D8',
+          200: '#F4C2AE',
+          400: '#E06A47',
+          500: '#CA4D2B',
+          600: '#B23E1F',
+          700: '#8F3017',
         },
         ochre: {
-          50: '#FFF9DF',
-          100: '#FFF1B8',
-          200: '#FFE37A',
-          400: '#FFD23F',     // Vivid Ceramic Butter-Amber
-          500: '#F0BA14',
-          600: '#C79606',
-          700: '#967000',
+          50: '#FFFBEB',
+          100: '#FEF3C7',
+          200: '#FDE68A',
+          400: '#F59E0B',     // Warm honey amber
+          500: '#D97706',
+          600: '#B45309',
+          700: '#92400E',
         },
         forest: {
-          50: '#E6F7EF',
-          100: '#C4ECD9',     // Mint Ceramic Fill
-          200: '#8EDBB8',
-          500: '#16855A',     // Deep Botanical Clay
-          600: '#106A47',
-          700: '#0A4F34',
+          50: '#ECF7F1',
+          100: '#D1EFE0',     // Soft sage tint
+          200: '#A7E0C5',
+          500: '#1F7A54',     // Deep botanical sage
+          600: '#176243',
+          700: '#114A32',
         },
         cobalt: {
-          50: '#E9F2FF',
-          100: '#CFE2FF',     // Sky Ceramic Fill
-          200: '#9EC5FE',
-          500: '#1D5FD6',     // Editorial Cobalt Clay
-          600: '#144AA8',
-          700: '#0E367D',
+          50: '#EEF7F6',
+          100: '#D5ECEA',     // Calm coastal teal tint
+          200: '#ACD8D4',
+          500: '#1D706B',     // Muted editorial teal
+          600: '#165955',
+          700: '#114441',
         },
         peach: {
-          50: '#FFF2EE',
-          100: '#FFE0D6',     // Matte Peach Clay
-          200: '#FFC2AE',
-          400: '#FF9A7B',
+          50: '#FDF4F0',
+          100: '#FBE5DC',
+          200: '#F5C7B6',
+          400: '#E89275',
         },
         crimson: {
-          50: '#FEECEB',
-          100: '#FAD4D1',
-          200: '#F5ABA5',
-          500: '#D92D20',
-          600: '#B42318',
-          700: '#8A1810',
+          50: '#FEF2F2',
+          100: '#FEE2E2',
+          200: '#FECACA',
+          500: '#DC2626',
+          600: '#B91C1C',
+          700: '#991B1B',
         },
       },
       fontFamily: {
-        display: ['"Archivo Black"', 'sans-serif'],
-        heading: ['"Archivo"', 'sans-serif'],
-        sans: ['"Archivo"', 'system-ui', 'sans-serif'],
-        mono: ['"Martian Mono"', 'monospace'],
+        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        // Hybrid Claymorphism + Brutalist Offset Shadows (outer ink drop + inner specular/bottom clay bevels)
-        'clay-xs': '2px 2px 0px 0px #141210, inset 0px 2px 0px 0px rgba(255,255,255,0.65), inset 0px -2px 0px 0px rgba(20,18,16,0.12)',
-        'clay-sm': '4px 4px 0px 0px #141210, inset 0px 3px 0px 0px rgba(255,255,255,0.8), inset 0px -3px 0px 0px rgba(20,18,16,0.10)',
-        'clay-md': '5px 5px 0px 0px #141210, inset 0px 4px 0px 0px rgba(255,255,255,0.85), inset 0px -4px 0px 0px rgba(20,18,16,0.10)',
-        'clay-lg': '7px 7px 0px 0px #141210, inset 0px 5px 0px 0px rgba(255,255,255,0.85), inset 0px -4px 0px 0px rgba(20,18,16,0.12)',
-        'clay-xl': '9px 9px 0px 0px #141210, inset 0px 5px 0px 0px rgba(255,255,255,0.85), inset 0px -5px 0px 0px rgba(20,18,16,0.12)',
-        'clay-well': 'inset 3px 3px 0px 0px rgba(20,18,16,0.12), inset -2px -2px 0px 0px rgba(255,255,255,0.85)',
-        'clay-signal': '4px 4px 0px 0px #141210, inset 0px 3px 0px 0px rgba(255,255,255,0.45), inset 0px -3px 0px 0px rgba(120,25,0,0.38)',
-        'clay-ink': '4px 4px 0px 0px #FF521B, inset 0px 3px 0px 0px rgba(255,255,255,0.22), inset 0px -3px 0px 0px rgba(0,0,0,0.65)',
-        'clay-pressed': '0px 0px 0px 0px #141210, inset 2px 2px 0px 0px rgba(20,18,16,0.28)',
+        'xs': '0 1px 2px 0 rgba(28, 25, 23, 0.05)',
+        'soft': '0 2px 8px -2px rgba(28, 25, 23, 0.07), 0 1px 3px -1px rgba(28, 25, 23, 0.04)',
+        'elevated': '0 10px 25px -5px rgba(28, 25, 23, 0.08), 0 4px 10px -4px rgba(28, 25, 23, 0.04)',
+        'modal': '0 24px 48px -12px rgba(28, 25, 23, 0.16), 0 4px 16px -4px rgba(28, 25, 23, 0.06)',
       },
     },
   },
